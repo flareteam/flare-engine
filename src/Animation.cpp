@@ -393,7 +393,13 @@ bool Animation::isFrame(short frame) {
 	if (type == ANIMTYPE_BACK_FORTH && (reverse_playback || times_played > 0))
 		return false;
 
-	return sub_frame == static_cast<short>(getLastSubFrame(static_cast<short>(frame)));
+	short last_sub_frame = static_cast<short>(getLastSubFrame(static_cast<short>(frame)));
+
+	// check if advancing the frame would go beyond the target sub frame, because high speed may cause the target to be skipped
+	if (static_cast<short>(sub_frame_f + speed) > last_sub_frame)
+		return true;
+
+	return sub_frame == last_sub_frame;
 }
 
 int Animation::getTimesPlayed() {
