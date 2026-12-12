@@ -189,6 +189,23 @@ public:
 	{}
 };
 
+class ImageLoadJob {
+public:
+	SDL_mutex* mutex;
+	SDL_cond* all_done;
+	std::vector<QueuedImage>* queue;
+	size_t next_job;
+	size_t jobs_done;
+
+	ImageLoadJob()
+		: mutex(NULL)
+		, all_done(NULL)
+		, queue(NULL)
+		, next_job(0)
+		, jobs_done(0)
+	{}
+};
+
 
 /** Provide abstract interface for FLARE engine rendering devices.
  *

@@ -750,41 +750,6 @@ unsigned short SDLHardwareRenderDevice::getRefreshRate() {
 	return static_cast<unsigned short>(mode.refresh_rate);
 }
 
-namespace {
-	struct ImageLoadJob {
-		SDL_mutex* mutex;
-		SDL_cond* all_done;
-		std::vector<QueuedImage>* queue;
-		size_t next_job;
-		int jobs_done;
-	};
-
-	int imageLoadWorker(void* data) {
-		ImageLoadJob* job = static_cast<ImageLoadJob*>(data);
-
-		while (true) {
-			SDL_LockMutex(job->mutex);
-			if (job->next_job >= job->queue->size()) {
-				SDL_UnlockMutex(job->mutex);
-				break;
-			}
-			size_t index = job->next_job++;
-			SDL_UnlockMutex(job->mutex);
-
-			QueuedImage* image = &(*job->queue)[index];
-			image->surface = IMG_Load(image->loc_filename.c_str());
-
-			SDL_LockMutex(job->mutex);
-			job->jobs_done++;
-			if (job->jobs_done == (int)job->queue->size()) {
-				SDL_CondSignal(job->all_done);
-			}
-			SDL_UnlockMutex(job->mutex);
-		}
-		return 0;
-	}
-}
-
 void SDLHardwareRenderDevice::loadQueuedImages() {
 	if (image_queue.empty()) return;
 
@@ -792,18 +757,20 @@ void SDLHardwareRenderDevice::loadQueuedImages() {
 	job.mutex = SDL_CreateMutex();
 	job.all_done = SDL_CreateCond();
 	job.queue = &image_queue;
-	job.next_job = 0;
-	job.jobs_done = 0;
 
 	std::vector<SDL_Thread*> threads;
 	if (settings->enable_threaded_image_load) {
-		int worker_count = SDL_GetCPUCount();
-			if (worker_count > (int)image_queue.size()) worker_count = (int)image_queue.size();
-		if (worker_count < 1) worker_count = 1;
+		size_t worker_count = static_cast<size_t>(SDL_GetCPUCount());
 
-		for (int i = 0; i < worker_count; ++i) {
+		if (worker_count > image_queue.size())
+			worker_count = image_queue.size();
+
+		if (worker_count < 1)
+			worker_count = 1;
+
+		for (size_t i = 0; i < worker_count; ++i) {
 			char thread_name[64];
-			SDL_snprintf(thread_name, sizeof(thread_name), "Image loader %d", i);
+			SDL_snprintf(thread_name, sizeof(thread_name), "Image loader %lu", i);
 			SDL_Thread* thread = SDL_CreateThread(imageLoadWorker, thread_name, &job);
 			if (thread) threads.push_back(thread);
 		}
@@ -815,7 +782,7 @@ void SDLHardwareRenderDevice::loadQueuedImages() {
 	if (!threads.empty()) {
 		// wait until all queued images have been loaded by the workers
 		SDL_LockMutex(job.mutex);
-		while (job.jobs_done < (int)image_queue.size()) {
+		while (job.jobs_done < image_queue.size()) {
 			SDL_CondWait(job.all_done, job.mutex);
 		}
 		SDL_UnlockMutex(job.mutex);
@@ -859,3 +826,27 @@ void SDLHardwareRenderDevice::loadQueuedImages() {
 	image_queue.clear();
 }
 
+int SDLHardwareRenderDevice::imageLoadWorker(void* data) {
+	ImageLoadJob* job = static_cast<ImageLoadJob*>(data);
+
+	while (true) {
+		SDL_LockMutex(job->mutex);
+		if (job->next_job >= job->queue->size()) {
+			SDL_UnlockMutex(job->mutex);
+			break;
+		}
+		size_t index = job->next_job++;
+		SDL_UnlockMutex(job->mutex);
+
+		QueuedImage* image = &(*job->queue)[index];
+		image->surface = IMG_Load(image->loc_filename.c_str());
+
+		SDL_LockMutex(job->mutex);
+		job->jobs_done++;
+		if (job->jobs_done == job->queue->size()) {
+			SDL_CondSignal(job->all_done);
+		}
+		SDL_UnlockMutex(job->mutex);
+	}
+	return 0;
+}
