@@ -487,12 +487,6 @@ void MenuBook::render() {
 	Menu::render();
 
 	closeButton->render();
-	for (unsigned i=0; i<text.size(); i++) {
-		if (!camp->checkRequirementsInVector(text[i].requires_status))
-			continue;
-
-		render_device->render(text[i].sprite);
-	}
 	for (size_t i = 0; i < images.size(); ++i) {
 		if (!camp->checkRequirementsInVector(images[i].requires_status))
 			continue;
@@ -504,6 +498,12 @@ void MenuBook::render() {
 			icons->setIcon(images[i].icon, Point(images[i].dest.x + window_area.x, images[i].dest.y + window_area.y));
 			icons->render();
 		}
+	}
+	for (unsigned i=0; i<text.size(); i++) {
+		if (!camp->checkRequirementsInVector(text[i].requires_status))
+			continue;
+
+		render_device->render(text[i].sprite);
 	}
 	for (size_t i = 0; i < buttons.size(); ++i) {
 		buttons[i].button->render();
