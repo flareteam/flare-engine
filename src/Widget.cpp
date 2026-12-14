@@ -217,6 +217,9 @@ Widget* TabList::getNext(bool inner, uint8_t dir) {
 		}
 	}
 
+	if (current == -1)
+		return NULL;
+
 	widgets.at(current)->in_focus = true;
 	return widgets.at(current);
 }
@@ -274,6 +277,9 @@ Widget* TabList::getPrev(bool inner, uint8_t dir) {
 			}
 		}
 	}
+
+	if (current == -1)
+		return NULL;
 
 	widgets.at(current)->in_focus = true;
 	return widgets.at(current);
