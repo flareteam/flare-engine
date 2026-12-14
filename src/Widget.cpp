@@ -18,8 +18,10 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 */
 
 #include "InputState.h"
+#include "MessageEngine.h"
 #include "SharedResources.h"
 #include "Settings.h"
+#include "TooltipManager.h"
 #include "Utils.h"
 #include "Widget.h"
 
@@ -75,20 +77,35 @@ TabList::TabList()
 	, ACTIVATE(Input::ACCEPT)
 	, prev_tablist(NULL)
 	, next_tablist(NULL)
+	, parent_tablist(NULL)
+	, cancel_prompt_text(msg->get("Back"))
 	, enable_activate(true)
 	, is_inner_tablist(false)
+	, show_prompts(true)
 {
 	scroll_timer.setDuration(settings->max_frames_per_sec / 4);
 }
 
+TabList* TabList::active_tablist = NULL;
+
 TabList::~TabList() {
+	if (active_tablist == this)
+		active_tablist = NULL;
 }
 
 
 void TabList::lock() {
 	locked = true;
+	if (active_tablist == this)
+		active_tablist = NULL;
 	if (current_is_valid())
 		widgets.at(current)->defocus();
+}
+
+TabList* TabList::getOwner() {
+	if (is_inner_tablist && parent_tablist)
+		return parent_tablist;
+	return this;
 }
 
 void TabList::unlock() {
@@ -106,8 +123,13 @@ void TabList::add(Widget* widget) {
 			widgets.end(),
 			widget
 										  );
-	if (find == widgets.end())
+	if (find == widgets.end()) {
+		TabList* inner = widget->getTabList();
+		if (inner && inner->getParentTabList() == NULL)
+			inner->parent_tablist = this;
+
 		widgets.push_back(widget);
+	}
 }
 
 void TabList::remove(Widget* widget) {
@@ -117,8 +139,13 @@ void TabList::remove(Widget* widget) {
 			widget
 										  );
 
-	if (find != widgets.end())
+	if (find != widgets.end()) {
+		TabList* inner = (*find)->getTabList();
+		if (inner && inner->parent_tablist == this)
+			inner->parent_tablist = NULL;
+
 		widgets.erase(find);
+	}
 }
 
 void TabList::clear() {
@@ -127,6 +154,8 @@ void TabList::clear() {
 }
 
 void TabList::setCurrent(Widget* widget) {
+	active_tablist = getOwner();
+
 	if (!widget) {
 		current = -1;
 		return;
@@ -169,6 +198,8 @@ bool TabList::previous_is_valid() {
 }
 
 Widget* TabList::getNext(bool inner, uint8_t dir) {
+	active_tablist = getOwner();
+
 	if (widgets.empty()) {
 		if (next_tablist && next_tablist->size() > 0) {
 			defocus();
@@ -225,6 +256,8 @@ Widget* TabList::getNext(bool inner, uint8_t dir) {
 }
 
 Widget* TabList::getPrev(bool inner, uint8_t dir) {
+	active_tablist = getOwner();
+
 	if (widgets.empty()) {
 		if (prev_tablist && prev_tablist->size() > 0) {
 			defocus();
@@ -454,6 +487,17 @@ void TabList::defocus() {
 	}
 
 	current = -1;
+
+	if (active_tablist == this)
+		active_tablist = NULL;
+}
+
+bool TabList::hasFocus() {
+	for (unsigned i = 0; i < widgets.size(); ++i) {
+		if (widgets.at(i)->in_focus)
+			return true;
+	}
+	return false;
 }
 
 void TabList::setPrevTabList(TabList *tl) {
@@ -530,6 +574,28 @@ void TabList::logic() {
 		}
 	}
 
+	// Show a button prompt for the focused widget when not using a mouse.
+	// Only the active (focused) tablist shows the prompt; inner tablists
+	// delegate ownership to their parent list, so only one list prompts.
+	// If no list owns the prompt slot (active_tablist == NULL), the first
+	// focused list claims it so that others (e.g. an inner scrollbox list)
+	// can't also push prompts in the same frame.
+	if (show_prompts && !inpt->usingMouse() && !inpt->usingTouchscreen() && current_is_valid()) {
+		if (active_tablist == NULL && hasFocus()) {
+			active_tablist = getOwner();
+		}
+		if (active_tablist == this || active_tablist->hasFocus() == false) {
+			Widget* w = widgets[getCurrent()];
+			if (w->hasPrompt()) {
+				tooltipm->promptPush(Input::ACCEPT, w->getPromptText());
+				if (w->getExtraPromptInputKey() != -1) {
+					tooltipm->promptPush(w->getExtraPromptInputKey(), w->getExtraPromptText());
+				}
+			}
+			tooltipm->promptPush(Input::CANCEL, cancel_prompt_text);
+		}
+	}
+
 	// If mouse is clicked, defocus current tabindex item
 	if (inpt->usingMouse() && inpt->pressing[Input::MAIN1] && !inpt->lock[Input::MAIN1] && current_is_valid() && !Utils::isWithinRect(widgets[getCurrent()]->pos, inpt->mouse)) {
 		defocus();
@@ -557,5 +623,9 @@ void TabList::setHorizontalKeys(int left_key, int right_key) {
 
 void TabList::setActivateKey(int activate_key) {
 	ACTIVATE = activate_key;
+}
+
+void TabList::setCancelPromptText(const std::string& text) {
+	cancel_prompt_text = text;
 }
 

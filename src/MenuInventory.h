@@ -31,6 +31,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "MenuItemStorage.h"
 #include "Utils.h"
 #include "WidgetLabel.h"
+#include "WidgetSlot.h"
 
 class BonusData;
 class GameSlotPreview;
@@ -140,6 +141,7 @@ public:
 	void disableEquipmentSlot(size_t slot_type);
 
 	bool canActivateItem(ItemID item);
+	WidgetSlot::ACTIVATE_ACTION getActivateAction(ItemID item);
 
 	int getEquippedSetCount(size_t set_id);
 

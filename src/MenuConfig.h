@@ -311,6 +311,8 @@ public:
 	WidgetLabel                * joystick_deadzone_lb;
 	WidgetCheckBox             * joystick_rumble_cb;
 	WidgetLabel                * joystick_rumble_lb;
+	WidgetHorizontalList       * joystick_prompts_lstb;
+	WidgetLabel                * joystick_prompts_lb;
 	WidgetCheckBox             * touch_controls_cb;
 	WidgetLabel                * touch_controls_lb;
 	WidgetSlider               * touch_scale_sl;

@@ -75,6 +75,7 @@ MenuActionBar::MenuActionBar()
 	tablist = TabList();
 	tablist.setScrollType(Widget::SCROLL_HORIZONTAL);
 	tablist.setHorizontalKeys(Input::MENU_PAGE_PREV, Input::MENU_PAGE_NEXT);
+	tablist.show_prompts = false;
 	tablist.lock();
 
 	for (unsigned i=0; i<MENU_COUNT; i++) {

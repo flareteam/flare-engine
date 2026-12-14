@@ -123,6 +123,7 @@ void MenuConfirm::logic() {
 				inpt->lock[Input::CANCEL] = true;
 
 			visible = false;
+			tablist.defocus();
 			clicked_confirm = false;
 			clicked_cancel = true;
 		}

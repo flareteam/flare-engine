@@ -26,6 +26,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "CommonIncludes.h"
 #include "EngineSettings.h"
 #include "InputState.h"
+#include "MessageEngine.h"
 #include "RenderDevice.h"
 #include "SharedResources.h"
 #include "SoundManager.h"
@@ -164,5 +165,13 @@ void WidgetCheckBox::checkTooltip(const Point& mouse) {
 		Point new_mouse(mouse.x + local_frame.x - local_offset.x, mouse.y + local_frame.y - local_offset.y);
 		tooltipm->push(tip_data, new_mouse, TooltipData::STYLE_FLOAT);
 	}
+}
+
+std::string WidgetCheckBox::getPromptText() const {
+	return msg->get("Toggle");
+}
+
+bool WidgetCheckBox::hasPrompt() const {
+	return enabled;
 }
 

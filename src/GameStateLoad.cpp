@@ -40,6 +40,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "SharedGameResources.h"
 #include "SharedResources.h"
 #include "Settings.h"
+#include "TooltipManager.h"
 #include "UtilsFileSystem.h"
 #include "UtilsMath.h"
 #include "UtilsParsing.h"
@@ -86,6 +87,8 @@ GameStateLoad::GameStateLoad() : GameState()
 	, gameslot_align(Utils::ALIGN_FRAME_TOPLEFT)
 	, nav_mode(NAV_MODE_DEFAULT)
 {
+	// use the menu input prompt position/alignment settings
+	tooltipm->is_ingame = false;
 
 	if (items == NULL)
 		items = new ItemManager();
@@ -768,6 +771,11 @@ void GameStateLoad::logic() {
 					default:
 						break;
 				}
+			}
+
+			// the save slot list isn't made of widgets, so show the activate prompt manually
+			if (!inpt->usingMouse() && !inpt->usingTouchscreen() && nav_mode != NAV_MODE_DEFAULT && selected_slot != -1) {
+				tooltipm->promptPush(Input::ACCEPT, msg->get("Load Game"));
 			}
 
 			if (inpt->usingMouse() || nav_mode != NAV_MODE_DEFAULT) {

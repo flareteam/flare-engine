@@ -28,6 +28,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "FontEngine.h"
 #include "IconManager.h"
 #include "InputState.h"
+#include "MessageEngine.h"
 #include "RenderDevice.h"
 #include "Settings.h"
 #include "SharedResources.h"
@@ -50,6 +51,7 @@ WidgetSlot::WidgetSlot(int _icon_id, int highlight_type)
 	, activated(false)
 	, enabled(true)
 	, continuous(false)
+	, activate_action(ACTIVATE_NONE)
 	, visible(true)
 	, cooldown(1)
 	, highlight(false)
@@ -323,6 +325,27 @@ void WidgetSlot::render() {
 	if (in_focus && slot_selected) {
 		slot_selected->setDestFromRect(pos);
 		render_device->render(slot_selected);
+	}
+}
+
+std::string WidgetSlot::getPromptText() const {
+	return msg->get("Select");
+}
+
+bool WidgetSlot::hasPrompt() const {
+	return enabled && icon_id != NO_ICON;
+}
+
+int WidgetSlot::getExtraPromptInputKey() const {
+	return activate_action != ACTIVATE_NONE ? Input::MENU_ACTIVATE : -1;
+}
+
+std::string WidgetSlot::getExtraPromptText() const {
+	switch (activate_action) {
+		case ACTIVATE_USE: return msg->get("Use");
+		case ACTIVATE_READ: return msg->get("Read");
+		case ACTIVATE_EQUIP: return msg->get("Equip");
+		default: return "";
 	}
 }
 

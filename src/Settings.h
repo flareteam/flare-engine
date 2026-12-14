@@ -40,6 +40,17 @@ public:
 	};
 
 	enum {
+		JOYPROMPTS_AUTO = 0,
+		JOYPROMPTS_XBOX = 1,
+		JOYPROMPTS_PS3 = 2,
+		JOYPROMPTS_PS4 = 3,
+		JOYPROMPTS_PS5 = 4,
+		JOYPROMPTS_SWITCH = 5,
+		JOYPROMPTS_STEAMDECK = 6,
+		JOYPROMPTS_STEAM_CONTROLLER = 7
+	};
+
+	enum {
 		MINIMAP_NORMAL = 0,
 		MINIMAP_2X = 1,
 		MINIMAP_HIDDEN = 2
@@ -102,6 +113,7 @@ public:
 	int joy_deadzone;
 	float touch_scale;
 	bool joystick_rumble;
+	int joystick_prompts;
 
 	// Game Settings
 	bool auto_equip;

@@ -218,6 +218,8 @@ MenuConfig::MenuConfig (bool _is_game_state)
 	, joystick_deadzone_lb(new WidgetLabel())
 	, joystick_rumble_cb(new WidgetCheckBox(WidgetCheckBox::DEFAULT_FILE))
 	, joystick_rumble_lb(new WidgetLabel())
+	, joystick_prompts_lstb(new WidgetHorizontalList())
+	, joystick_prompts_lb(new WidgetLabel())
 	, touch_controls_cb(new WidgetCheckBox(WidgetCheckBox::DEFAULT_FILE))
 	, touch_controls_lb(new WidgetLabel())
 	, touch_scale_sl(new WidgetSlider(WidgetSlider::DEFAULT_FILE))
@@ -359,6 +361,16 @@ MenuConfig::MenuConfig (bool _is_game_state)
 	loot_tooltip_lstb->append(msg->get("Default"), msg->get("Show all loot tooltips, except for those that would be obscured by the player or an enemy. Temporarily show all loot tooltips with 'Alt'."));
 	loot_tooltip_lstb->append(msg->get("Show all"), msg->get("Always show loot tooltips. Temporarily hide all loot tooltips with 'Alt'."));
 	loot_tooltip_lstb->append(msg->get("Hidden"), msg->get("Always hide loot tooltips, except for when a piece of loot is hovered with the mouse cursor. Temporarily show all loot tooltips with 'Alt'."));
+
+	// set up joystick prompts setting
+	joystick_prompts_lstb->append(msg->get("Automatic"), "");
+	joystick_prompts_lstb->append(msg->get("Xbox"), "");
+	joystick_prompts_lstb->append(msg->get("PlayStation 3"), "");
+	joystick_prompts_lstb->append(msg->get("PlayStation 4"), "");
+	joystick_prompts_lstb->append(msg->get("PlayStation 5"), "");
+	joystick_prompts_lstb->append(msg->get("Nintendo Switch"), "");
+	joystick_prompts_lstb->append(msg->get("Steam Deck"), "");
+	joystick_prompts_lstb->append(msg->get("Steam Controller"), "");
 
 	// set up minimap setting
 	minimap_lstb->append(msg->get("Visible"), "");
@@ -521,6 +533,7 @@ void MenuConfig::init() {
 	cfg_tabs[INPUT_TAB].setOptionWidgets(Platform::Input::MOUSE_MOVE_ATTACK, mouse_move_attack_lb, mouse_move_attack_cb, msg->get("Attack with mouse movement"));
 	cfg_tabs[INPUT_TAB].setOptionWidgets(Platform::Input::JOYSTICK_DEADZONE, joystick_deadzone_lb, joystick_deadzone_sl, msg->get("Joystick Deadzone"));
 	cfg_tabs[INPUT_TAB].setOptionWidgets(Platform::Input::JOYSTICK_RUMBLE, joystick_rumble_lb, joystick_rumble_cb, msg->get("Joystick Rumble"));
+	cfg_tabs[INPUT_TAB].setOptionWidgets(Platform::Input::JOYSTICK_PROMPTS, joystick_prompts_lb, joystick_prompts_lstb, msg->get("Joystick Prompts"));
 	cfg_tabs[INPUT_TAB].setOptionWidgets(Platform::Input::TOUCH_CONTROLS, touch_controls_lb, touch_controls_cb, msg->get("Touch Controls"));
 	cfg_tabs[INPUT_TAB].setOptionWidgets(Platform::Input::TOUCH_SCALE, touch_scale_lb, touch_scale_sl, msg->get("Touch Gamepad Scaling"));
 
@@ -895,40 +908,51 @@ void MenuConfig::addChildWidgets() {
 }
 
 void MenuConfig::setupTabList() {
+	std::string cancel_prompt = msg->get("Back");
+
 	if (enable_gamestate_buttons) {
 		tablist_main.add(ok_button);
 		tablist_main.add(defaults_button);
 		tablist_main.add(cancel_button);
+		cancel_prompt = msg->get("Switch navigation");
 	}
 	tablist_main.lock();
+	tablist_main.setCancelPromptText(cancel_prompt);
 
 	tablist_exit.setScrollType(Widget::SCROLL_VERTICAL);
 	tablist_exit.add(cfg_tabs[EXIT_TAB].scrollbox);
 	tablist_exit.lock();
+	tablist_exit.setCancelPromptText(cancel_prompt);
 
 	tablist_video.setScrollType(Widget::SCROLL_VERTICAL);
 	tablist_video.add(cfg_tabs[VIDEO_TAB].scrollbox);
 	tablist_video.lock();
+	tablist_video.setCancelPromptText(cancel_prompt);
 
 	tablist_audio.setScrollType(Widget::SCROLL_VERTICAL);
 	tablist_audio.add(cfg_tabs[AUDIO_TAB].scrollbox);
 	tablist_audio.lock();
+	tablist_audio.setCancelPromptText(cancel_prompt);
 
 	tablist_game.setScrollType(Widget::SCROLL_VERTICAL);
 	tablist_game.add(cfg_tabs[GAME_TAB].scrollbox);
 	tablist_game.lock();
+	tablist_game.setCancelPromptText(cancel_prompt);
 
 	tablist_interface.setScrollType(Widget::SCROLL_VERTICAL);
 	tablist_interface.add(cfg_tabs[INTERFACE_TAB].scrollbox);
 	tablist_interface.lock();
+	tablist_interface.setCancelPromptText(cancel_prompt);
 
 	tablist_input.setScrollType(Widget::SCROLL_VERTICAL);
 	tablist_input.add(cfg_tabs[INPUT_TAB].scrollbox);
 	tablist_input.lock();
+	tablist_input.setCancelPromptText(cancel_prompt);
 
 	tablist_keybinds.setScrollType(Widget::SCROLL_VERTICAL);
 	tablist_keybinds.add(cfg_tabs[KEYBINDS_TAB].scrollbox);
 	tablist_keybinds.lock();
+	tablist_keybinds.setCancelPromptText(cancel_prompt);
 
 	tablist_mods.add(inactivemods_lstb);
 	tablist_mods.add(activemods_lstb);
@@ -938,6 +962,7 @@ void MenuConfig::setupTabList() {
 	tablist_mods.add(activemods_shiftdown_btn);
 	tablist_mods.add(inactivemods_filter_lstb);
 	tablist_mods.lock();
+	tablist_mods.setCancelPromptText(cancel_prompt);
 
 	tablists.clear();
 	tablists.push_back(&tablist);
@@ -1064,6 +1089,7 @@ void MenuConfig::updateInput() {
 		mouse_move_attack_cb->setChecked(settings->mouse_move_attack);
 	}
 	joystick_rumble_cb->setChecked(settings->joystick_rumble);
+	joystick_prompts_lstb->select(settings->joystick_prompts);
 	touch_controls_cb->setChecked(settings->touchscreen);
 
 	if (settings->enable_joystick && inpt->getNumJoysticks() > 0) {
@@ -1097,7 +1123,7 @@ void MenuConfig::updateKeybinds() {
 				}
 			}
 			for (size_t j = 0; j < inpt->binding[i].size(); ++j) {
-				keybinds_lstb[i]->append(inpt->getBindingStringByIndex(static_cast<int>(i), static_cast<int>(j)), ss.str());
+				keybinds_lstb[i]->append(inpt->getBindingStringByIndex(static_cast<int>(i), static_cast<int>(j)), ss.str(), inpt->getGlyphNameByIndex(static_cast<int>(i), static_cast<int>(j)));
 			}
 		}
 		keybinds_lstb[i]->refresh();
@@ -1272,6 +1298,7 @@ void MenuConfig::logicDefaults() {
 		}
 		// both yes and no close the window
 		defaults_confirm->visible = false;
+		defaults_confirm->tablist.defocus();
 		defaults_confirm->clicked_confirm = false;
 	}
 }
@@ -1497,9 +1524,15 @@ void MenuConfig::logicInput() {
 		inpt->joysticks_changed = true;
 		inpt->initJoystick();
 		inpt->joysticks_changed = false;
+		updateKeybinds();
 	}
 	else if (cfg_tabs[INPUT_TAB].options[Platform::Input::JOYSTICK_RUMBLE].enabled && joystick_rumble_cb->checkClickAt(mouse.x, mouse.y)) {
 		settings->joystick_rumble = joystick_rumble_cb->isChecked();
+	}
+	else if (cfg_tabs[INPUT_TAB].options[Platform::Input::JOYSTICK_PROMPTS].enabled && joystick_prompts_lstb->checkClickAt(mouse.x, mouse.y)) {
+		settings->joystick_prompts = static_cast<int>(joystick_prompts_lstb->getSelected());
+		inpt->updateJoystickPromptsStyle();
+		updateKeybinds();
 	}
 	else if (cfg_tabs[INPUT_TAB].options[Platform::Input::TOUCH_CONTROLS].enabled && touch_controls_cb->checkClickAt(mouse.x, mouse.y)) {
 		settings->touchscreen = touch_controls_cb->isChecked();
@@ -1898,6 +1931,7 @@ void MenuConfig::confirmKey(int action) {
 	inpt->lock[action] = false;
 
 	input_confirm->visible = false;
+	input_confirm->tablist.defocus();
 	input_confirm_timer.reset(Timer::END);
 	keybind_tip_timer.reset(Timer::END);
 

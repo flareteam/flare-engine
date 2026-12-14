@@ -103,6 +103,8 @@ public:
 	ItemStack checkPickup(const Point& mouse, const FPoint& cam, const FPoint& hero_pos);
 	ItemStack checkAutoPickup(const FPoint& hero_pos);
 	ItemStack checkNearestPickup(const FPoint& hero_pos);
+	std::vector<Loot>::iterator findNearestPickup(const FPoint& hero_pos);
+	void checkPickupPrompt(const FPoint& hero_pos);
 
 	void addRenders(std::vector<Renderable> &ren, std::vector<Renderable> &ren_dead);
 

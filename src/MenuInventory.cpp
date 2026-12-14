@@ -365,6 +365,9 @@ void MenuInventory::logic() {
 	pc->stats.currency = currency = inventory[CARRIED].count(eset->misc.currency_id);
 
 	if (visible) {
+		for (int i = 0; i < MAX_CARRIED; i++) {
+			inventory[CARRIED].slots[i]->activate_action = getActivateAction(inventory[CARRIED].storage[i].item);
+		}
 		tablist.logic();
 
 		// check close button
@@ -1700,6 +1703,26 @@ bool MenuInventory::canActivateItem(ItemID item) {
 		return true;
 
 	return false;
+}
+
+// Returns the MENU_ACTIVATE action for this item, mirroring the dispatch order of MenuInventory::activate().
+WidgetSlot::ACTIVATE_ACTION MenuInventory::getActivateAction(ItemID item) {
+	if (!items->isValid(item))
+		return WidgetSlot::ACTIVATE_NONE;
+
+	if (!items->items[item]->script.empty())
+		return WidgetSlot::ACTIVATE_USE;
+	if (!items->items[item]->book.empty()) {
+		if (items->items[item]->book_is_readable)
+			return WidgetSlot::ACTIVATE_READ;
+		return WidgetSlot::ACTIVATE_USE;
+	}
+	if (items->items[item]->power > 0 && getEquipSlotFromItem(item, !ONLY_EMPTY_SLOTS) == -1)
+		return WidgetSlot::ACTIVATE_USE;
+	if (pc->stats.humanoid && !items->getItemType(items->items[item]->type).name.empty() && getEquipSlotFromItem(item, !ONLY_EMPTY_SLOTS) >= 0)
+		return WidgetSlot::ACTIVATE_EQUIP;
+
+	return WidgetSlot::ACTIVATE_NONE;
 }
 
 int MenuInventory::getEquippedSetCount(size_t set_id) {

@@ -36,11 +36,13 @@ public:
 	void removeBind(int action, size_t index);
 
 	void initJoystick();
+	void updateJoystickPromptsStyle();
 	void initBindings();
 	void handle();
 	void hideCursor();
 	void showCursor();
 	std::string getJoystickName(int index);
+	int getJoystickPromptsStyle();
 	std::string getKeyName(int key, bool get_short_string = !InputState::GET_SHORT_STRING);
 	std::string getMouseButtonName(int button, bool get_short_string = !InputState::GET_SHORT_STRING);
 	std::string getJoystickButtonName(int button);
@@ -48,6 +50,8 @@ public:
 	std::string getBindingString(int key, bool get_short_string = !InputState::GET_SHORT_STRING);
 	std::string getBindingStringByIndex(int key, int binding_index, bool get_short_string = !GET_SHORT_STRING);
 	std::string getGamepadBindingString(int key, bool get_short_string = !InputState::GET_SHORT_STRING);
+	std::string getBindingGlyphName(int key);
+	std::string getGlyphNameByIndex(int key, int binding_index);
 	std::string getMovementString();
 	std::string getAttackString();
 	int getNumJoysticks();
@@ -64,6 +68,12 @@ public:
 private:
 	int getBindFromString(const std::string& bind, int type);
 	std::string getInputBindName(int type, int bind);
+	std::string getGlyphNameForKeycode(SDL_Keycode key);
+	std::string getGlyphNameForMouseButton(int button);
+	std::string getGlyphNameForJoystickButton(int button);
+	std::string getGlyphNameForJoystickAxis(int axis);
+	std::string getGlyphNameForInputBind(const InputBind& input_bind);
+	int getJoystickPromptsStyleForName(const std::string& name);
 
 	Timer resize_cooldown;
 	bool joystick_init;
@@ -71,6 +81,7 @@ private:
 
 	std::vector<int> gamepad_ids;
 	SDL_GameController* gamepad;
+	int joystick_prompts_style;
 
 	std::string xbox_buttons[SDL_CONTROLLER_BUTTON_MAX];
 	std::string xbox_axes[SDL_CONTROLLER_AXIS_MAX*2]; // doubled because we need both positive and negative axis names

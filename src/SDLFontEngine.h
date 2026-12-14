@@ -22,6 +22,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 
 #include "FontEngine.h"
 #include <SDL_ttf.h>
+#include <map>
 
 class SDLFontStyle : public FontStyle {
 public:
@@ -30,6 +31,10 @@ public:
 
 	TTF_Font *ttfont;
 	bool use_default_style;
+	bool has_glyph_map;
+	bool is_input_prompt_font;
+	float scale_modifier;
+	std::map<std::string, int32_t> glyph_map;
 };
 
 /**
@@ -42,6 +47,7 @@ public:
 class SDLFontEngine : public FontEngine {
 private:
 	bool isActiveFontValid();
+	void loadGlyphMap(SDLFontStyle* style);
 
 	std::vector<SDLFontStyle> font_styles;
 	SDLFontStyle *active_font;
@@ -60,6 +66,9 @@ public:
 
 	Point calcSize(const std::string& text);
 	std::string trimTextToWidth(const std::string& text, const int width, const bool use_ellipsis, size_t left_pos);
+
+	int32_t getGlyphCodepoint(const std::string& font_name, const std::string& glyph_name) const;
+	bool hasGlyphMap(const std::string& font_name) const;
 };
 
 #endif

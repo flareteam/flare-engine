@@ -74,6 +74,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "SharedGameResources.h"
 #include "SharedResources.h"
 #include "SoundManager.h"
+#include "TooltipManager.h"
 #include "UtilsParsing.h"
 #include "WidgetLabel.h"
 #include "XPScaling.h"
@@ -87,6 +88,9 @@ GameStatePlay::GameStatePlay()
 	, is_first_map_load(true)
 {
 	second_timer.setDuration(settings->max_frames_per_sec);
+
+	// use the in-game input prompt position/alignment settings
+	tooltipm->is_ingame = true;
 
 	hasMusic = true;
 	has_background = false;
@@ -290,6 +294,10 @@ void GameStatePlay::checkLoot() {
 		pickup.clear();
 	}
 
+	// show a button prompt for loot pickup, like the event prompt
+	if (!inpt->usingMouse() && !inpt->usingTouchscreen() && settings->show_hud && !menu->menus_open && !(settings->dev_mode && menu->devconsole->visible)) {
+		loot->checkPickupPrompt(pc->stats.pos);
+	}
 }
 
 void GameStatePlay::checkTeleport() {

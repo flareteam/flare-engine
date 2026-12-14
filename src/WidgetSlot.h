@@ -61,6 +61,13 @@ public:
 		HIGHLIGHT_POWER_MENU,
 	};
 
+	enum ACTIVATE_ACTION {
+		ACTIVATE_NONE = 0,
+		ACTIVATE_USE,
+		ACTIVATE_READ,
+		ACTIVATE_EQUIP
+	};
+
 	static const int NO_ICON = -1;
 	static const int NO_OVERLAY = -1;
 
@@ -82,8 +89,14 @@ public:
 	void setHotkey(int key);
 	void render();
 
+	std::string getPromptText() const;
+	bool hasPrompt() const;
+	int getExtraPromptInputKey() const;
+	std::string getExtraPromptText() const;
+
 	bool enabled;
 	bool continuous;	// allow holding key to keep slot activated
+	short activate_action;
 
 	bool visible;
 

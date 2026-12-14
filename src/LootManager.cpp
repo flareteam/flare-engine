@@ -47,6 +47,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "SharedGameResources.h"
 #include "SharedResources.h"
 #include "SoundManager.h"
+#include "TooltipManager.h"
 #include "Utils.h"
 #include "UtilsFileSystem.h"
 #include "UtilsMath.h"
@@ -563,9 +564,7 @@ ItemStack LootManager::checkAutoPickup(const FPoint& hero_pos) {
 	return loot_stack;
 }
 
-ItemStack LootManager::checkNearestPickup(const FPoint& hero_pos) {
-	ItemStack loot_stack;
-
+std::vector<Loot>::iterator LootManager::findNearestPickup(const FPoint& hero_pos) {
 	float best_distance = std::numeric_limits<float>::max();
 
 	std::vector<Loot>::iterator it;
@@ -580,6 +579,21 @@ ItemStack LootManager::checkNearestPickup(const FPoint& hero_pos) {
 			nearest = it;
 		}
 	}
+
+	return nearest;
+}
+
+void LootManager::checkPickupPrompt(const FPoint& hero_pos) {
+	std::vector<Loot>::iterator nearest = findNearestPickup(hero_pos);
+	if (nearest != loot.end() && !nearest->stack.empty()) {
+		tooltipm->promptPush(Input::ACCEPT, msg->getv("Pick up: %s", items->getItemName(nearest->stack.item).c_str()));
+	}
+}
+
+ItemStack LootManager::checkNearestPickup(const FPoint& hero_pos) {
+	ItemStack loot_stack;
+
+	std::vector<Loot>::iterator nearest = findNearestPickup(hero_pos);
 
 	if (nearest != loot.end() && !nearest->stack.empty()) {
 		loot_stack = nearest->stack;

@@ -36,9 +36,10 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "MessageEngine.h"
 #include "NPC.h"
 #include "RenderDevice.h"
-#include "SharedResources.h"
 #include "SharedGameResources.h"
+#include "SharedResources.h"
 #include "StatBlock.h"
+#include "TooltipManager.h"
 #include "UtilsParsing.h"
 #include "WidgetButton.h"
 #include "WidgetLabel.h"
@@ -218,6 +219,11 @@ void MenuTalker::logic() {
 		}
 	}
 	else {
+		if (!inpt->usingMouse() && !inpt->usingTouchscreen()) {
+			if (actions.empty())
+				tooltipm->promptPush(Input::ACCEPT, msg->get("Next"));
+		}
+
 		textbox->logic();
 
 		Point mouse = textbox->input_assist(inpt->mouse);

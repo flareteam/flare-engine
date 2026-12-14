@@ -42,15 +42,24 @@ public:
 	void clear();
 	bool isEmpty();
 	void push(const TooltipData& _tip_data, const Point& _pos, uint8_t _style, size_t tip_index=0);
+	void clearPrompt();
+	void promptPush(const std::string& text);
+	void promptPush(int input_key, const std::string& text);
 	void render();
 
 	uint8_t context;
+	// Which input prompt position/alignment settings to use for the prompt
+	// tooltip: false = menus, true = in-game. Set by the game states.
+	bool is_ingame;
 
 private:
 	std::vector<WidgetTooltip*> tip;
 	std::vector<TooltipData> tip_data;
 	std::vector<Point> pos;
 	std::vector<uint8_t> style;
+
+	WidgetTooltip *prompt_tip;
+	TooltipData prompt_buf;
 
 };
 

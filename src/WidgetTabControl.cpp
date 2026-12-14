@@ -19,9 +19,11 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "EngineSettings.h"
 #include "FontEngine.h"
 #include "InputState.h"
+#include "MessageEngine.h"
 #include "RenderDevice.h"
 #include "SharedResources.h"
 #include "SoundManager.h"
+#include "TooltipManager.h"
 #include "WidgetButton.h"
 #include "WidgetLabel.h"
 #include "WidgetTabControl.h"
@@ -281,6 +283,13 @@ void WidgetTabControl::logic(int x, int y) {
 	}
 
 	if (tablists[active_tab] && tablists[active_tab]->getCurrent() != -1) {
+		if (!inpt->usingMouse() && !inpt->usingTouchscreen()) {
+			if (active_tab != getNextEnabledTab(active_tab))
+				tooltipm->promptPush(Input::MENU_PAGE_NEXT, msg->get("Menu: Next page"));
+			if (active_tab != getPrevEnabledTab(active_tab))
+				tooltipm->promptPush(Input::MENU_PAGE_PREV, msg->get("Menu: Previous page"));
+		}
+
 		if (inpt->pressing[Input::MENU_PAGE_NEXT] && !inpt->lock[Input::MENU_PAGE_NEXT] && active_tab < tabs.size()) {
 			for (unsigned i = active_tab + 1; i < tabs.size(); ++i) {
 				if (enabled[i] && tablists[i]) {

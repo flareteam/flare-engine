@@ -42,6 +42,7 @@ private:
 
 		std::string value;
 		std::string tooltip;
+		std::string glyph_name;
 		WidgetButton *button;
 	};
 
@@ -74,7 +75,7 @@ public:
 	void render();
 	void refresh();
 
-	void append(const std::string& value, const std::string& tooltip);
+	void append(const std::string& value, const std::string& tooltip, const std::string& glyph_name = "");
 	void clear();
 	std::string getValue();
 	void setValue(unsigned index, const std::string& value);
@@ -88,6 +89,9 @@ public:
 
 	bool getPrev();
 	bool getNext();
+
+	std::string getPromptText() const;
+	bool hasPrompt() const;
 
 	bool enabled;
 	bool has_action;

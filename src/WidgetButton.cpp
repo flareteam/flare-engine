@@ -26,6 +26,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "EngineSettings.h"
 #include "FontEngine.h"
 #include "InputState.h"
+#include "MessageEngine.h"
 #include "RenderDevice.h"
 #include "SharedResources.h"
 #include "SoundManager.h"
@@ -247,6 +248,17 @@ void WidgetButton::checkTooltip(const Point& mouse) {
 		Point new_mouse(mouse.x + local_frame.x - local_offset.x, mouse.y + local_frame.y - local_offset.y);
 		tooltipm->push(tip_data, new_mouse, TooltipData::STYLE_FLOAT);
 	}
+}
+
+std::string WidgetButton::getPromptText() const {
+	if (label.empty())
+		return msg->get("Select");
+	else
+		return label;
+}
+
+bool WidgetButton::hasPrompt() const {
+	return enabled;
 }
 
 WidgetButton::~WidgetButton() {

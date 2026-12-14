@@ -46,6 +46,7 @@ Engine features:
 	- Dim items in vendor menu that that player can't afford.
 	- Added 'enable_main2_activate' to menus/actionbar.txt config.
 	- Add 'visible_when_empty' property to statbar menus.
+	- Added button prompts when using a gamepad (or keyboard-only)
 
 * Sound
 	- Added 'soundfx_craft' and 'soundfx_craft_override' properties to Items.

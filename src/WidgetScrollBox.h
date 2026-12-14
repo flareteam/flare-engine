@@ -44,6 +44,10 @@ public:
 	void resize(int w, int h);
 	void refresh();
 	void render();
+	TabList* getTabList() { return &tablist; }
+	int getCurrentChild() const { return currentChild; }
+	std::string getPromptText() const;
+	bool hasPrompt() const;
 
 	Sprite *contents;
 	bool update;

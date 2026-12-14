@@ -22,9 +22,12 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "EngineSettings.h"
 #include "FontEngine.h"
 #include "InputState.h"
+#include "MessageEngine.h"
 #include "RenderDevice.h"
+#include "Settings.h"
 #include "SharedResources.h"
 #include "TooltipManager.h"
+#include "Utils.h"
 #include "WidgetButton.h"
 #include "WidgetHorizontalList.h"
 
@@ -210,7 +213,21 @@ void WidgetHorizontalList::refresh() {
 
 			list_items[i].button->setPos(pos.x + button_left->pos.w, y_offset);
 
-			list_items[i].button->setLabel(list_items[i].value);
+			std::string glyph_font;
+			std::string label_text = list_items[i].value;
+			if (!list_items[i].glyph_name.empty()) {
+				glyph_font = font->getJoystickPromptsFontStyle();
+
+				int32_t codepoint = font->getGlyphCodepoint(glyph_font, list_items[i].glyph_name);
+				if (codepoint >= 0) {
+					label_text = Utils::unicodeCodepointToString(codepoint);
+					list_items[i].button->setTextFont(glyph_font);
+				}
+			}
+			if (label_text == list_items[i].value)
+				list_items[i].button->setTextFont(WidgetLabel::DEFAULT_FONT);
+
+			list_items[i].button->setLabel(label_text);
 			if (cursor < list_items.size()) {
 				list_items[i].button->tooltip = list_items[i].tooltip;
 			}
@@ -254,10 +271,11 @@ void WidgetHorizontalList::checkTooltip(const Point& mouse) {
 	}
 }
 
-void WidgetHorizontalList::append(const std::string& value, const std::string& tooltip) {
+void WidgetHorizontalList::append(const std::string& value, const std::string& tooltip, const std::string& glyph_name) {
 	HListItem hli;
 	hli.value = value;
 	hli.tooltip = tooltip;
+	hli.glyph_name = glyph_name;
 
 	// these get deleted when calling clear()
 	hli.button = new WidgetButton(WidgetButton::DEFAULT_FILE);
@@ -365,6 +383,17 @@ void WidgetHorizontalList::getVisibleButtonRange(size_t& start, size_t& end) {
 		start = 0;
 		end = list_items.size();
 	}
+}
+
+std::string WidgetHorizontalList::getPromptText() const {
+	if (has_action)
+		return msg->get("Select");
+	else
+		return "";
+}
+
+bool WidgetHorizontalList::hasPrompt() const {
+	return enabled && has_action;
 }
 
 WidgetHorizontalList::~WidgetHorizontalList() {

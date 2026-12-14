@@ -27,6 +27,8 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "CommonIncludes.h"
 #include "Utils.h"
 
+class TabList;
+
 class Widget {
 public:
 	enum {
@@ -44,8 +46,14 @@ public:
 	virtual void defocus();
 	virtual bool getNext();  // getNext and getPrev should be implemented
 	virtual bool getPrev(); // if the widget has items internally that can be iterated
+	virtual TabList* getTabList() { return NULL; } // if the widget owns an inner tab list
 	virtual void setBasePos(int x, int y, int a);
 	virtual void setPos(int offset_x, int offset_y);
+	virtual std::string getPromptText() const { return ""; };
+	virtual bool hasPrompt() const { return false; } // whether a button prompt should be shown for this widget
+	virtual int getExtraPromptInputKey() const { return -1; } // if >= 0, an additional prompt is shown for this key
+	virtual std::string getExtraPromptText() const { return ""; }
+
 	bool in_focus;
 	bool enable_tablist_nav; // when disabled, this widget will be skipped during tablist navigation
 	uint8_t tablist_nav_align; // used to determine the "center" point used when calculating relative distance between tablist widgets
@@ -69,10 +77,14 @@ private:
 	int ACTIVATE;
 	TabList *prev_tablist;
 	TabList *next_tablist;
+	TabList *parent_tablist;
+	std::string cancel_prompt_text;
 	Timer scroll_timer;
 
 	bool current_is_valid();
 	bool previous_is_valid();
+	TabList* getOwner();
+	static TabList* active_tablist;
 public:
 	enum {
 		WIDGET_SELECT_AUTO = 0,
@@ -110,17 +122,21 @@ public:
 	void deactivatePrevious();
 	void activate();					// Fire off what happens when the user presses 'accept'
 	void defocus();						// Call when user clicks outside of a widget, resets current
+	bool hasFocus();					// True if any widget in this list is focused
 	void setPrevTabList(TabList *tl);
 	void setNextTabList(TabList *tl);
+	TabList* getParentTabList() { return parent_tablist; }
 	void setScrollType(uint8_t _scrolltype);
 	bool isLocked();
 	void setHorizontalKeys(int left_key, int right_key);
 	void setActivateKey(int activate_key);
+	void setCancelPromptText(const std::string& text);
 
 	void logic();
 
 	bool enable_activate; // when disabled, Input::ACCEPT won't trigger activate()
 	bool is_inner_tablist;
+	bool show_prompts; // when disabled, no button prompt is shown for this tablist
 };
 
 #endif

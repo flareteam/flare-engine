@@ -96,6 +96,13 @@ public:
 	virtual Point calcSize(const std::string& text) = 0;
 	virtual std::string trimTextToWidth(const std::string& text, const int width, const bool use_ellipsis, size_t left_pos) = 0;
 
+	virtual int32_t getGlyphCodepoint(const std::string& font_name, const std::string& glyph_name) const = 0;
+	virtual bool hasGlyphMap(const std::string& font_name) const = 0;
+
+	// Returns the font style name to use for gamepad prompt glyphs
+	// based on the current joystick_prompts setting.
+	std::string getJoystickPromptsFontStyle() const;
+
 	int cursor_y;
 
 protected:

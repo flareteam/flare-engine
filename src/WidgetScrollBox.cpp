@@ -83,6 +83,20 @@ void WidgetScrollBox::clearChildWidgets() {
 	tablist.clear();
 }
 
+std::string WidgetScrollBox::getPromptText() const {
+	if (currentChild == -1 || currentChild >= static_cast<int>(children.size()))
+		return "";
+
+	return children[currentChild]->getPromptText();
+}
+
+bool WidgetScrollBox::hasPrompt() const {
+	if (currentChild == -1 || currentChild >= static_cast<int>(children.size()))
+		return false;
+
+	return children[currentChild]->hasPrompt();
+}
+
 void WidgetScrollBox::scroll(int amount) {
 	cursor_target += static_cast<float>(amount);
 	if (cursor_target < 0) {

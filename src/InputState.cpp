@@ -382,6 +382,13 @@ void InputState::enableEventLog() {
 	dump_event = true;
 }
 
+std::string InputState::getBindingStringForInput(int key, bool get_short_string) {
+	if (mode == MODE_JOYSTICK)
+		return getGamepadBindingString(key, get_short_string);
+
+	return getBindingString(key, get_short_string);
+}
+
 Point InputState::scaleMouse(unsigned int x, unsigned int y) {
 	if (settings->mouse_scaled) {
 		return Point(x,y);

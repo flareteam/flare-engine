@@ -39,11 +39,16 @@ public:
 	enum {
 		STYLE_FLOAT = 0,
 		STYLE_TOPLABEL,
-		STYLE_ABSOLUTE
+		STYLE_ABSOLUTE,
+		STYLE_BOTTOM_CENTER,
+		STYLE_ALIGN
 	};
 
 	std::vector<std::string> lines;
 	std::vector<Color> colors;
+	// glyph names for lines that display an input prompt glyph, indexed
+	// to match lines. An empty string means no glyph.
+	std::vector<std::string> glyphs;
 
 	TooltipData();
 	~TooltipData();
@@ -51,6 +56,8 @@ public:
 	// add text with support for new lines
 	void addColoredText(const std::string &text, const Color& color);
 	void addText(const std::string &text);
+	// add text and an input prompt glyph name on the first new line
+	void addTextWithGlyph(const std::string &text, const std::string &glyph);
 
 	void clear();
 	bool isEmpty() const;

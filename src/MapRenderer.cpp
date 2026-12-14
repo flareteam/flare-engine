@@ -1377,6 +1377,8 @@ void MapRenderer::checkHotspots() {
 
 void MapRenderer::checkNearestEvent() {
 	if (!inpt->usingMouse()) show_tooltip = false;
+	// don't clear prompts here - menus may have already pushed prompts this frame,
+	// and they are cleared once per frame at the start of GameSwitcher::logic()
 
 	std::vector<Event>::iterator it;
 	std::vector<Event>::iterator nearest = events.end();
@@ -1415,6 +1417,15 @@ void MapRenderer::checkNearestEvent() {
 			else {
 				tip_pos.y -= eset->tileset.tile_h;
 			}
+		}
+
+		if (!inpt->usingMouse() && !inpt->usingTouchscreen() && settings->show_hud && !menu->menus_open && !(settings->dev_mode && menu->devconsole->visible)) {
+			std::string prompt_text = msg->get("Activate");
+			EventComponent *tooltip_ec = nearest->getComponent(EventComponent::TOOLTIP);
+			if (tooltip_ec && !tooltip_ec->s.empty()) {
+				prompt_text = tooltip_ec->s;
+			}
+			tooltipm->promptPush(Input::ACCEPT, prompt_text);
 		}
 
 		if (inpt->pressing[Input::ACCEPT] && !inpt->lock[Input::ACCEPT]) {

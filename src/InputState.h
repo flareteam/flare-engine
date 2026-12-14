@@ -138,6 +138,7 @@ public:
 	virtual void removeBind(int action, size_t index) = 0;
 
 	virtual void initJoystick() = 0;
+	virtual void updateJoystickPromptsStyle() = 0;
 	void loadKeyBindings(bool load_user_binds = LOAD_USER_BINDS);
 	void saveKeyBindings();
 	void resetScroll();
@@ -150,6 +151,7 @@ public:
 	virtual void hideCursor() = 0;
 	virtual void showCursor() = 0;
 	virtual std::string getJoystickName(int index) = 0;
+	virtual int getJoystickPromptsStyle() = 0;
 	virtual std::string getBindingString(int key, bool get_short_string = !GET_SHORT_STRING) = 0;
 	virtual std::string getBindingStringByIndex(int key, int binding_index, bool get_short_string = !GET_SHORT_STRING) = 0;
 	virtual std::string getGamepadBindingString(int key, bool get_short_string = !GET_SHORT_STRING) = 0;
@@ -167,6 +169,17 @@ public:
 	virtual void setJoystickLED(Color color) = 0;
 
 	virtual void reset() = 0;
+
+	// Returns the appropriate binding string for the given input action, preferring the gamepad binding when a gamepad is being used
+	std::string getBindingStringForInput(int key, bool get_short_string = !GET_SHORT_STRING);
+
+	// Returns the glyph name (as found in the input prompt font glyph map) for the first binding that matches the current input mode.
+	// Returns an empty string when no glyph is available.
+	virtual std::string getBindingGlyphName(int key) = 0;
+
+	// Returns the glyph name for the gamepad binding at the given index, regardless of the current input mode.
+	// Returns an empty string when the binding is not a gamepad binding or no glyph is known for it.
+	virtual std::string getGlyphNameByIndex(int key, int binding_index) = 0;
 
 	bool pressing[KEY_COUNT];
 	bool lock[KEY_COUNT];

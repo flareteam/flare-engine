@@ -36,6 +36,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "Settings.h"
 #include "SharedResources.h"
 #include "SoundManager.h"
+#include "TooltipManager.h"
 #include "WidgetButton.h"
 #include "WidgetHorizontalList.h"
 #include "WidgetLabel.h"
@@ -59,6 +60,9 @@ GameStateTitle::GameStateTitle()
 	, exit_game(false)
 	, load_game(false)
 {
+	// use the menu input prompt position/alignment settings
+	tooltipm->is_ingame = false;
+
 	FileParser infile;
 	// @CLASS GameStateTitle|Description of menus/gametitle.txt
 	if (infile.open("menus/gametitle.txt", FileParser::MOD_FILE, FileParser::ERROR_NORMAL)) {
@@ -132,6 +136,7 @@ GameStateTitle::GameStateTitle()
 	tablist.add(button_cfg);
 	tablist.add(button_credits);
 	tablist.add(button_exit);
+	tablist.setCancelPromptText(msg->get("Exit Game"));
 
 	// Core mod not selected dialogue
 	prompt_select_mods = new MenuConfirm();
@@ -276,9 +281,11 @@ void GameStateTitle::logic() {
 				setRequestedGameState(config);
 
 				prompt_select_mods->visible = false;
+				prompt_select_mods->tablist.defocus();
 				prompt_select_mods->clicked_confirm = false;
 			} else if (prompt_select_mods->action_list->getSelected() == PROMPT_SELECT_MODS_CANCEL) {
 				prompt_select_mods->visible = false;
+				prompt_select_mods->tablist.defocus();
 				prompt_select_mods->clicked_confirm = false;
 			}
 

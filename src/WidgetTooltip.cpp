@@ -25,6 +25,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 
 #include "EngineSettings.h"
 #include "FontEngine.h"
+#include "InputState.h"
 #include "RenderDevice.h"
 #include "Settings.h"
 #include "SharedResources.h"
@@ -33,6 +34,8 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 
 WidgetTooltip::WidgetTooltip()
 	: parent(NULL)
+	, alignment(Utils::ALIGN_TOPLEFT)
+	, alignment_base()
 	, background(render_device->loadImage("images/menus/tooltips.png", RenderDevice::ERROR_NONE))
 	, sprite_buf(NULL)
 {
@@ -156,8 +159,27 @@ Point WidgetTooltip::calcPosition(uint8_t style, const Point& pos, const Point& 
 		tip_pos.x = pos.x;
 		tip_pos.y = pos.y;
 	}
+	else if (style == TooltipData::STYLE_BOTTOM_CENTER) {
+		tip_pos.x = pos.x - size.x/2;
+		tip_pos.y = pos.y - size.y;
+	}
+	else if (style == TooltipData::STYLE_ALIGN) {
+		Rect r;
+		r.x = alignment_base.x;
+		r.y = alignment_base.y;
+		r.w = size.x;
+		r.h = size.y;
+		Utils::alignToScreenEdge(alignment, &r);
+		tip_pos.x = r.x;
+		tip_pos.y = r.y;
+	}
 
 	return tip_pos;
+}
+
+void WidgetTooltip::setAlignment(int new_alignment, const Point& base) {
+	alignment = new_alignment;
+	alignment_base = base;
 }
 
 /**
@@ -202,6 +224,18 @@ bool WidgetTooltip::createBuffer(TooltipData &tip) {
 	if (tip.lines.empty()) {
 		tip.lines.resize(1);
 		tip.colors.resize(1);
+		tip.glyphs.resize(1);
+	}
+
+	// determine the name of the font used for input prompt glyphs, if any
+	std::string glyph_font;
+	for (size_t i = 0; i < tip.glyphs.size(); ++i) {
+		if (!tip.glyphs[i].empty()) {
+			glyph_font = "_input_keyboard_mouse";
+			if (inpt->mode == InputState::MODE_JOYSTICK)
+				glyph_font = font->getJoystickPromptsFontStyle();
+			break;
+		}
 	}
 
 	// concat multi-line tooltip, used in determining total display size
@@ -216,6 +250,33 @@ bool WidgetTooltip::createBuffer(TooltipData &tip) {
 	// calculate the full size to display a multi-line tooltip
 	Point size = font->calcSizeWrapped(fulltext, eset->tooltips.width - (eset->tooltips.margin*2));
 
+	// glyphs live in a column to the left of the text; all glyph columns
+	// share the same width so the text lines up
+	int glyph_col_width = 0;
+	if (!glyph_font.empty()) {
+		font->setFont(glyph_font);
+		for (size_t i = 0; i < tip.glyphs.size(); ++i) {
+			if (tip.glyphs[i].empty())
+				continue;
+
+			int32_t codepoint = font->getGlyphCodepoint(glyph_font, tip.glyphs[i]);
+			if (codepoint < 0)
+				continue;
+
+			std::string glyph_text = Utils::unicodeCodepointToString(codepoint);
+			int w = font->calcSize(glyph_text).x;
+			if (w > glyph_col_width)
+				glyph_col_width = w;
+		}
+	}
+
+	int text_x = eset->tooltips.margin;
+	int buffer_width = size.x + (eset->tooltips.margin*2);
+	if (glyph_col_width > 0) {
+		text_x += glyph_col_width + eset->tooltips.margin;
+		buffer_width += glyph_col_width + eset->tooltips.margin;
+	}
+
 	// WARNING: dynamic memory allocation. Be careful of memory leaks.
 	if (sprite_buf) {
 		delete sprite_buf;
@@ -223,7 +284,7 @@ bool WidgetTooltip::createBuffer(TooltipData &tip) {
 	}
 
 	Image *graphics;
-	graphics = render_device->createImage(size.x + (eset->tooltips.margin*2), size.y + (eset->tooltips.margin*2));
+	graphics = render_device->createImage(buffer_width, size.y + (eset->tooltips.margin*2));
 
 	if (!graphics) {
 		Utils::logError("WidgetTooltip: Could not create tooltip buffer.");
@@ -277,11 +338,34 @@ bool WidgetTooltip::createBuffer(TooltipData &tip) {
 
 	int cursor_y = eset->tooltips.margin;
 
+	// the glyph font has its own line height; compute how much to nudge each
+	// glyph down so it sits centered on the text line of font_regular
+	int glyph_line_offset = 0;
+	if (!glyph_font.empty()) {
+		font->setFont(glyph_font);
+		int glyph_line_height = font->getLineHeight();
+		font->setFont("font_regular");
+		int text_line_height = font->getLineHeight();
+		glyph_line_offset = (text_line_height - glyph_line_height) / 2;
+	}
+
 	for (unsigned int i=0; i<tip.lines.size(); i++) {
+		font->setFont("font_regular");
 		if (background)
-			font->renderShadowed(tip.lines[i], eset->tooltips.margin, cursor_y, FontEngine::JUSTIFY_LEFT, graphics, size.x, tip.colors[i]);
+			font->renderShadowed(tip.lines[i], text_x, cursor_y, FontEngine::JUSTIFY_LEFT, graphics, size.x, tip.colors[i]);
 		else
-			font->render(tip.lines[i], eset->tooltips.margin, cursor_y, FontEngine::JUSTIFY_LEFT, graphics, size.x, tip.colors[i], !FontEngine::SHADOW_OFFSET);
+			font->render(tip.lines[i], text_x, cursor_y, FontEngine::JUSTIFY_LEFT, graphics, size.x, tip.colors[i], !FontEngine::SHADOW_OFFSET);
+
+		// render the input prompt glyph for this line, if any
+		if (i < tip.glyphs.size() && !tip.glyphs[i].empty()) {
+			int32_t codepoint = font->getGlyphCodepoint(glyph_font, tip.glyphs[i]);
+			if (codepoint >= 0) {
+				font->setFont(glyph_font);
+				// width 0 disables the word-wrapping path, which would append
+				// a trailing space (rendered as a .notdef box by glyph fonts)
+				font->renderShadowed(Utils::unicodeCodepointToString(codepoint), eset->tooltips.margin, cursor_y + glyph_line_offset, FontEngine::JUSTIFY_LEFT, graphics, 0, tip.colors[i]);
+			}
+		}
 
 		cursor_y = font->cursor_y;
 	}

@@ -1001,6 +1001,10 @@ void EngineSettings::Tooltips::load() {
 	margin_npc = 0;
 	background_border = 0;
 	visible_max = 3;
+	prompt_menus_pos = Point(8, -8);
+	prompt_menus_align = Utils::ALIGN_BOTTOMLEFT;
+	prompt_ingame_pos = Point(0, -8);
+	prompt_ingame_align = Utils::ALIGN_BOTTOM;
 
 	FileParser infile;
 	// @CLASS EngineSettings: Tooltips|Description of engine/tooltips.txt
@@ -1030,11 +1034,36 @@ void EngineSettings::Tooltips::load() {
 					infile.error("EngineSettings: tooltip_visible_max must be greater than or equal to 1.");
 				}
 			}
+			// @ATTR prompt_menus_pos|point|Base X and Y position for the input prompt tooltip shown in menus.
+			else if (infile.key == "prompt_menus_pos") {
+				prompt_menus_pos.x = Parse::popFirstInt(infile.val);
+				prompt_menus_pos.y = Parse::popFirstInt(infile.val);
+			}
+			// @ATTR prompt_menus_align|alignment|Position of the menu input prompt tooltip relative to screen edges.
+			else if (infile.key == "prompt_menus_align") {
+				prompt_menus_align = Parse::toAlignment(infile.val);
+			}
+			// @ATTR prompt_ingame_pos|point|Base X and Y position for the input prompt tooltip shown in game.
+			else if (infile.key == "prompt_ingame_pos") {
+				prompt_ingame_pos.x = Parse::popFirstInt(infile.val);
+				prompt_ingame_pos.y = Parse::popFirstInt(infile.val);
+			}
+			// @ATTR prompt_ingame_align|alignment|Position of the in-game input prompt tooltip relative to screen edges.
+			else if (infile.key == "prompt_ingame_align") {
+				prompt_ingame_align = Parse::toAlignment(infile.val);
+			}
 
 			else infile.error("EngineSettings: '%s' is not a valid key.", infile.key.c_str());
 		}
 		infile.close();
 	}
+
+	// preserve the legacy bottom-center prompt placement as the default:
+	// the old code anchored the prompt at (view_w_half, view_h - tooltip_offset)
+	if (prompt_menus_align == Utils::ALIGN_FRAME_BOTTOM && prompt_menus_pos.x == 0 && prompt_menus_pos.y == 0)
+		prompt_menus_pos.y = -offset;
+	if (prompt_ingame_align == Utils::ALIGN_FRAME_BOTTOM && prompt_ingame_pos.x == 0 && prompt_ingame_pos.y == 0)
+		prompt_ingame_pos.y = -offset;
 }
 
 void EngineSettings::Loot::load() {

@@ -927,3 +927,38 @@ std::string Utils::createMinMaxString(float min, float max, size_t precision) {
 	return r;
 }
 
+/**
+ * Encode a unicode codepoint as a UTF-8 string
+ */
+std::string Utils::unicodeCodepointToString(int32_t codepoint) {
+	std::string result;
+
+	// 1 byte: codepoints < 0x80 are ASCII, stored verbatim
+	if (codepoint < 0x80) {
+		result += static_cast<char>(codepoint);
+	}
+	// 2 bytes: 0xc0 lead byte has a 5-bit payload (110xxxxx),
+	// continuation byte carries the low 6 bits (10xxxxxx)
+	else if (codepoint < 0x800) {
+		result += static_cast<char>(0xc0 | (codepoint >> 6));
+		result += static_cast<char>(0x80 | (codepoint & 0x3f));
+	}
+	// 3 bytes: 0xe0 lead byte has a 4-bit payload (1110xxxx),
+	// followed by two continuation bytes
+	else if (codepoint < 0x10000) {
+		result += static_cast<char>(0xe0 | (codepoint >> 12));
+		result += static_cast<char>(0x80 | ((codepoint >> 6) & 0x3f));
+		result += static_cast<char>(0x80 | (codepoint & 0x3f));
+	}
+	// 4 bytes: 0xf0 lead byte has a 3-bit payload (11110xxx),
+	// followed by three continuation bytes; used for codepoints >= 0x10000
+	else {
+		result += static_cast<char>(0xf0 | (codepoint >> 18));
+		result += static_cast<char>(0x80 | ((codepoint >> 12) & 0x3f));
+		result += static_cast<char>(0x80 | ((codepoint >> 6) & 0x3f));
+		result += static_cast<char>(0x80 | (codepoint & 0x3f));
+	}
+
+	return result;
+}
+

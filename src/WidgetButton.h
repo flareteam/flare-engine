@@ -85,6 +85,9 @@ public:
 	void render();
 	void refresh();
 
+	std::string getPromptText() const;
+	bool hasPrompt() const;
+
 	std::string tooltip;
 	bool enabled;
 	bool pressed;

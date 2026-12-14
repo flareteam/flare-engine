@@ -1,0 +1,7 @@
+font=keyboard_mouse,fonts/input/kenney_input_keyboard_mouse.ttf,2
+font=xbox,fonts/input/kenney_input_xbox.ttf,2
+font=playstation,fonts/input/kenney_input_playstation.ttf,2
+font=nintendo_switch,fonts/input/kenney_input_nintendo_switch_2.ttf,2
+font=steam_deck,fonts/input/kenney_input_steam_deck.ttf,2
+font=steam_controller,fonts/input/kenney_input_steam_controller.ttf,2
+

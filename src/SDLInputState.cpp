@@ -47,6 +47,7 @@ SDLInputState::SDLInputState(void)
 	, joystick_init(false)
 	, text_input(false)
 	, gamepad(NULL)
+	, joystick_prompts_style(Settings::JOYPROMPTS_XBOX)
 {
 	platform.setExitEventFilter();
 
@@ -174,7 +175,23 @@ void SDLInputState::initJoystick() {
 		}
 	}
 
+	updateJoystickPromptsStyle();
+
 	setJoystickLED(DEFAULT_CONTROLLER_LED_COLOR);
+}
+
+void SDLInputState::updateJoystickPromptsStyle() {
+	if (settings->joystick_prompts == Settings::JOYPROMPTS_AUTO) {
+		if (settings->enable_joystick && gamepad) {
+			joystick_prompts_style = getJoystickPromptsStyleForName(getJoystickName(settings->joystick_device));
+		}
+		else {
+			joystick_prompts_style = Settings::JOYPROMPTS_XBOX;
+		}
+	}
+	else {
+		joystick_prompts_style = settings->joystick_prompts;
+	}
 }
 
 void SDLInputState::initBindings() {
@@ -663,6 +680,41 @@ std::string SDLInputState::getJoystickName(int index) {
 	return std::string(SDL_GameControllerNameForIndex(index));
 }
 
+// Determines the concrete prompt style to use for the active gamepad.
+// When the user selected "Automatic", this picks the style based on the
+// gamepad's name, falling back to Xbox prompts when unknown.
+int SDLInputState::getJoystickPromptsStyleForName(const std::string& name) {
+	if (Utils::stringFindCaseInsensitive(name, "xbox") != std::string::npos
+			|| Utils::stringFindCaseInsensitive(name, "x-input") != std::string::npos
+			|| Utils::stringFindCaseInsensitive(name, "xinput") != std::string::npos)
+		return Settings::JOYPROMPTS_XBOX;
+
+	else if (Utils::stringFindCaseInsensitive(name, "ps3") != std::string::npos)
+		return Settings::JOYPROMPTS_PS3;
+
+	else if (Utils::stringFindCaseInsensitive(name, "ps4") != std::string::npos)
+		return Settings::JOYPROMPTS_PS4;
+
+	else if (Utils::stringFindCaseInsensitive(name, "ps5") != std::string::npos
+			|| Utils::stringFindCaseInsensitive(name, "dualsense") != std::string::npos)
+		return Settings::JOYPROMPTS_PS5;
+
+	else if (Utils::stringFindCaseInsensitive(name, "nintendo switch") != std::string::npos)
+		return Settings::JOYPROMPTS_SWITCH;
+
+	else if (Utils::stringFindCaseInsensitive(name, "steam deck") != std::string::npos)
+		return Settings::JOYPROMPTS_STEAMDECK;
+
+	else if (Utils::stringFindCaseInsensitive(name, "steam controller") != std::string::npos)
+		return Settings::JOYPROMPTS_STEAM_CONTROLLER;
+
+	return Settings::JOYPROMPTS_XBOX;
+}
+
+int SDLInputState::getJoystickPromptsStyle() {
+	return joystick_prompts_style;
+}
+
 std::string SDLInputState::getKeyName(int key, bool get_short_string) {
 	key = SDL_GetKeyFromScancode(static_cast<SDL_Scancode>(key));
 
@@ -789,6 +841,423 @@ std::string SDLInputState::getBindingStringByIndex(int key, int binding_index, b
 		return getJoystickAxisName(binding[key][bi].bind);
 	else
 		return none;
+}
+
+/**
+ * Returns the glyph name for a binding, as found in the input prompt font
+ * glyph map. Returns an empty string when no glyph name is known.
+ */
+std::string SDLInputState::getGlyphNameForInputBind(const InputBind& input_bind) {
+	if (input_bind.type == InputBind::KEY)
+		return getGlyphNameForKeycode(SDL_GetKeyFromScancode(static_cast<SDL_Scancode>(input_bind.bind)));
+	else if (input_bind.type == InputBind::MOUSE)
+		return getGlyphNameForMouseButton(input_bind.bind);
+	else if (input_bind.type == InputBind::GAMEPAD)
+		return getGlyphNameForJoystickButton(input_bind.bind);
+	else if (input_bind.type == InputBind::GAMEPAD_AXIS)
+		return getGlyphNameForJoystickAxis(input_bind.bind);
+	return "";
+}
+
+/**
+ * Returns the glyph name for the first binding that matches the current
+ * input mode: gamepad bindings in MODE_JOYSTICK, keyboard bindings otherwise.
+ */
+std::string SDLInputState::getBindingGlyphName(int key) {
+	if (key < 0 || key >= KEY_COUNT)
+		return "";
+
+	const bool joystick_mode = (mode == MODE_JOYSTICK);
+	const std::string empty = "";
+
+	for (size_t i = 0; i < binding[key].size(); ++i) {
+		const int type = binding[key][i].type;
+		const bool joystick_binding = (type == InputBind::GAMEPAD || type == InputBind::GAMEPAD_AXIS);
+
+		if (joystick_mode ? joystick_binding : !joystick_binding) {
+			std::string glyph_name = getGlyphNameForInputBind(binding[key][i]);
+			if (!glyph_name.empty())
+				return glyph_name;
+		}
+	}
+
+	return empty;
+}
+
+/**
+ * Returns the glyph name for the gamepad binding at the given index,
+ * regardless of the current input mode. Returns an empty string when the
+ * binding is not a gamepad binding or no glyph is known for it.
+ */
+std::string SDLInputState::getGlyphNameByIndex(int key, int binding_index) {
+	if (key < 0 || key >= KEY_COUNT)
+		return "";
+	if (binding_index < 0 || binding_index >= static_cast<int>(binding[key].size()))
+		return "";
+
+	const int type = binding[key][binding_index].type;
+	if (type != InputBind::GAMEPAD && type != InputBind::GAMEPAD_AXIS)
+		return "";
+
+	return getGlyphNameForInputBind(binding[key][binding_index]);
+}
+
+std::string SDLInputState::getGlyphNameForKeycode(SDL_Keycode key) {
+	std::string name;
+
+	switch (static_cast<SDL_Keycode>(key)) {
+		case SDLK_ESCAPE:      name = "keyboard_escape"; break;
+		case SDLK_RETURN:
+		case SDLK_KP_ENTER:    name = "keyboard_enter"; break;
+		case SDLK_TAB:         name = "keyboard_tab"; break;
+		case SDLK_BACKSPACE:   name = "keyboard_backspace"; break;
+		case SDLK_DELETE:      name = "keyboard_delete"; break;
+		case SDLK_INSERT:      name = "keyboard_insert"; break;
+		case SDLK_HOME:        name = "keyboard_home"; break;
+		case SDLK_END:         name = "keyboard_end"; break;
+		case SDLK_PAGEUP:      name = "keyboard_page_up"; break;
+		case SDLK_PAGEDOWN:    name = "keyboard_page_down"; break;
+		case SDLK_PRINTSCREEN: name = "keyboard_printscreen"; break;
+		case SDLK_PAUSE:       name = "keyboard_pause"; break;
+		case SDLK_NUMLOCKCLEAR:name = "keyboard_numlock"; break;
+		case SDLK_SCROLLLOCK:  name = "keyboard_scrolllock"; break;
+		case SDLK_SPACE:       name = "keyboard_space"; break;
+		case SDLK_CAPSLOCK:    name = "keyboard_capslock"; break;
+		case SDLK_LSHIFT:
+		case SDLK_RSHIFT:      name = "keyboard_shift"; break;
+		case SDLK_LCTRL:
+		case SDLK_RCTRL:       name = "keyboard_ctrl"; break;
+		case SDLK_LALT:
+		case SDLK_RALT:        name = "keyboard_alt"; break;
+		case SDLK_UP:          name = "keyboard_arrow_up"; break;
+		case SDLK_DOWN:        name = "keyboard_arrow_down"; break;
+		case SDLK_LEFT:        name = "keyboard_arrow_left"; break;
+		case SDLK_RIGHT:       name = "keyboard_arrow_right"; break;
+		default: {
+			// letters and numbers have a 1:1 name mapping
+			const char *sname = SDL_GetKeyName(key);
+			if (sname && sname[0] != '\0') {
+				if ((sname[0] >= 'a' && sname[0] <= 'z') || (sname[0] >= 'A' && sname[0] <= 'Z')) {
+					name = "keyboard_" + std::string(sname);
+					for (size_t j = 9; j < name.length(); ++j)
+						if (name[j] >= 'A' && name[j] <= 'Z')
+							name[j] = name[j] - 'A' + 'a';
+				}
+				else if (sname[0] >= '0' && sname[0] <= '9') {
+					name = "keyboard_" + std::string(sname);
+				}
+			}
+			break;
+		}
+	}
+
+	return name;
+}
+
+std::string SDLInputState::getGlyphNameForMouseButton(int button) {
+	switch (button) {
+		case 1: return "mouse_left";
+		case 2: return "mouse_scroll";
+		case 3: return "mouse_right";
+		case 4: return "mouse_scroll_up";
+		case 5: return "mouse_scroll_down";
+		default: return "";
+	}
+}
+
+std::string SDLInputState::getGlyphNameForJoystickButton(int button) {
+	if (button < SDL_CONTROLLER_BUTTON_INVALID)
+		return "";
+
+	int prompts_style = getJoystickPromptsStyle();
+
+	if (prompts_style == Settings::JOYPROMPTS_SWITCH) {
+		switch (button) {
+			case SDL_CONTROLLER_BUTTON_A:              return "switch_button_a";
+			case SDL_CONTROLLER_BUTTON_B:              return "switch_button_b";
+			case SDL_CONTROLLER_BUTTON_X:              return "switch_button_x";
+			case SDL_CONTROLLER_BUTTON_Y:              return "switch_button_y";
+			case SDL_CONTROLLER_BUTTON_BACK:           return "switch_button_minus";
+			case SDL_CONTROLLER_BUTTON_GUIDE:          return "switch_button_home";
+			case SDL_CONTROLLER_BUTTON_START:          return "switch_button_plus";
+			case SDL_CONTROLLER_BUTTON_LEFTSHOULDER:   return "switch_button_sl";
+			case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER:  return "switch_button_sr";
+			case SDL_CONTROLLER_BUTTON_LEFTSTICK:      return "switch_stick_l_press";
+			case SDL_CONTROLLER_BUTTON_RIGHTSTICK:     return "switch_stick_r_press";
+			case SDL_CONTROLLER_BUTTON_DPAD_UP:        return "switch_dpad_up_outline";
+			case SDL_CONTROLLER_BUTTON_DPAD_DOWN:      return "switch_dpad_down_outline";
+			case SDL_CONTROLLER_BUTTON_DPAD_LEFT:      return "switch_dpad_left_outline";
+			case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:     return "switch_dpad_right_outline";
+			default: return "";
+		}
+	}
+
+	if (prompts_style == Settings::JOYPROMPTS_STEAMDECK) {
+		switch (button) {
+			case SDL_CONTROLLER_BUTTON_A:              return "steamdeck_button_a";
+			case SDL_CONTROLLER_BUTTON_B:              return "steamdeck_button_b";
+			case SDL_CONTROLLER_BUTTON_X:              return "steamdeck_button_x";
+			case SDL_CONTROLLER_BUTTON_Y:              return "steamdeck_button_y";
+			case SDL_CONTROLLER_BUTTON_BACK:           return "steamdeck_button_view";
+			case SDL_CONTROLLER_BUTTON_GUIDE:          return "steamdeck_button_guide";
+			case SDL_CONTROLLER_BUTTON_START:          return "steamdeck_button_options";
+			case SDL_CONTROLLER_BUTTON_LEFTSHOULDER:   return "steamdeck_button_l1";
+			case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER:  return "steamdeck_button_r1";
+			case SDL_CONTROLLER_BUTTON_LEFTSTICK:      return "steamdeck_stick_l_press";
+			case SDL_CONTROLLER_BUTTON_RIGHTSTICK:     return "steamdeck_stick_r_press";
+			case SDL_CONTROLLER_BUTTON_DPAD_UP:        return "steamdeck_dpad_up_outline";
+			case SDL_CONTROLLER_BUTTON_DPAD_DOWN:      return "steamdeck_dpad_down_outline";
+			case SDL_CONTROLLER_BUTTON_DPAD_LEFT:      return "steamdeck_dpad_left_outline";
+			case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:     return "steamdeck_dpad_right_outline";
+			default: return "";
+		}
+	}
+
+	if (prompts_style == Settings::JOYPROMPTS_STEAM_CONTROLLER) {
+		switch (button) {
+			case SDL_CONTROLLER_BUTTON_A:              return "steam_button_a";
+			case SDL_CONTROLLER_BUTTON_B:              return "steam_button_b";
+			case SDL_CONTROLLER_BUTTON_X:              return "steam_button_x";
+			case SDL_CONTROLLER_BUTTON_Y:              return "steam_button_y";
+			case SDL_CONTROLLER_BUTTON_BACK:           return "steam_button_back_icon";
+			case SDL_CONTROLLER_BUTTON_GUIDE:          return "steam_lg";
+			case SDL_CONTROLLER_BUTTON_START:          return "steam_button_start_icon";
+			case SDL_CONTROLLER_BUTTON_LEFTSHOULDER:   return "steam_lb";
+			case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER:  return "steam_rb";
+			case SDL_CONTROLLER_BUTTON_LEFTSTICK:      return "steam_button_lp";
+			case SDL_CONTROLLER_BUTTON_RIGHTSTICK:     return "steam_button_rp";
+			case SDL_CONTROLLER_BUTTON_DPAD_UP:        return "steam_dpad_up_outline";
+			case SDL_CONTROLLER_BUTTON_DPAD_DOWN:      return "steam_dpad_down_outline";
+			case SDL_CONTROLLER_BUTTON_DPAD_LEFT:      return "steam_dpad_left_outline";
+			case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:     return "steam_dpad_right_outline";
+			default: return "";
+		}
+	}
+
+	if (prompts_style >= Settings::JOYPROMPTS_PS3 && prompts_style <= Settings::JOYPROMPTS_PS5) {
+		switch (button) {
+			case SDL_CONTROLLER_BUTTON_A:              return "playstation_button_cross";
+			case SDL_CONTROLLER_BUTTON_B:              return "playstation_button_circle";
+			case SDL_CONTROLLER_BUTTON_X:              return "playstation_button_square";
+			case SDL_CONTROLLER_BUTTON_Y:              return "playstation_button_triangle";
+			case SDL_CONTROLLER_BUTTON_BACK:
+				switch (prompts_style) {
+					case Settings::JOYPROMPTS_PS3: return "playstation3_button_select";
+					case Settings::JOYPROMPTS_PS4: return "playstation4_button_share";
+					case Settings::JOYPROMPTS_PS5: return "playstation5_button_create";
+					default: return "";
+				}
+			case SDL_CONTROLLER_BUTTON_GUIDE:          return ""; // no glyph available; fall back to the binding string
+			case SDL_CONTROLLER_BUTTON_START:
+				switch (prompts_style) {
+					case Settings::JOYPROMPTS_PS3: return "playstation3_button_start";
+					case Settings::JOYPROMPTS_PS4: return "playstation4_button_options";
+					case Settings::JOYPROMPTS_PS5: return "playstation5_button_options";
+					default: return "";
+				}
+			case SDL_CONTROLLER_BUTTON_LEFTSHOULDER:   return "playstation_trigger_l1";
+			case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER:  return "playstation_trigger_r1";
+			case SDL_CONTROLLER_BUTTON_LEFTSTICK:      return "playstation_button_l3";
+			case SDL_CONTROLLER_BUTTON_RIGHTSTICK:     return "playstation_button_r3";
+			case SDL_CONTROLLER_BUTTON_DPAD_UP:        return "playstation_dpad_up_outline";
+			case SDL_CONTROLLER_BUTTON_DPAD_DOWN:      return "playstation_dpad_down_outline";
+			case SDL_CONTROLLER_BUTTON_DPAD_LEFT:      return "playstation_dpad_left_outline";
+			case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:     return "playstation_dpad_right_outline";
+			default: return "";
+		}
+	}
+
+	switch (button) {
+		case SDL_CONTROLLER_BUTTON_A:              return "xbox_button_a";
+		case SDL_CONTROLLER_BUTTON_B:              return "xbox_button_b";
+		case SDL_CONTROLLER_BUTTON_X:              return "xbox_button_x";
+		case SDL_CONTROLLER_BUTTON_Y:              return "xbox_button_y";
+		case SDL_CONTROLLER_BUTTON_BACK:           return "xbox_button_back";
+		case SDL_CONTROLLER_BUTTON_GUIDE:          return "xbox_guide";
+		case SDL_CONTROLLER_BUTTON_START:          return "xbox_button_start";
+		case SDL_CONTROLLER_BUTTON_LEFTSHOULDER:   return "xbox_lb";
+		case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER:  return "xbox_rb";
+		case SDL_CONTROLLER_BUTTON_LEFTSTICK:      return "xbox_stick_l_press";
+		case SDL_CONTROLLER_BUTTON_RIGHTSTICK:     return "xbox_stick_r_press";
+		case SDL_CONTROLLER_BUTTON_DPAD_UP:        return "xbox_dpad_up_outline";
+		case SDL_CONTROLLER_BUTTON_DPAD_DOWN:      return "xbox_dpad_down_outline";
+		case SDL_CONTROLLER_BUTTON_DPAD_LEFT:      return "xbox_dpad_left_outline";
+		case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:     return "xbox_dpad_right_outline";
+		default: return "";
+	}
+}
+
+std::string SDLInputState::getGlyphNameForJoystickAxis(int axis) {
+	int axis_mod = axis % 2;
+	int prompts_style = getJoystickPromptsStyle();
+
+	if (prompts_style == Settings::JOYPROMPTS_SWITCH) {
+		switch (axis / 2) {
+			case SDL_CONTROLLER_AXIS_LEFTX:
+				switch (axis_mod) {
+					case 0: return "switch_stick_l_right";
+					case 1: return "switch_stick_l_left";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_LEFTY:
+				switch (axis_mod) {
+					case 0: return "switch_stick_l_down";
+					case 1: return "switch_stick_l_up";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_RIGHTX:
+				switch (axis_mod) {
+					case 0: return "switch_stick_r_right";
+					case 1: return "switch_stick_r_left";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_RIGHTY:
+				switch (axis_mod) {
+					case 0: return "switch_stick_r_down";
+					case 1: return "switch_stick_r_up";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_TRIGGERLEFT:
+				return "switch_button_zl";
+			case SDL_CONTROLLER_AXIS_TRIGGERRIGHT:
+				return "switch_button_zr";
+			default: return "";
+		}
+	}
+
+	if (prompts_style == Settings::JOYPROMPTS_STEAMDECK) {
+		switch (axis / 2) {
+			case SDL_CONTROLLER_AXIS_LEFTX:
+				switch (axis_mod) {
+					case 0: return "steamdeck_stick_l_right";
+					case 1: return "steamdeck_stick_l_left";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_LEFTY:
+				switch (axis_mod) {
+					case 0: return "steamdeck_stick_l_down";
+					case 1: return "steamdeck_stick_l_up";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_RIGHTX:
+				switch (axis_mod) {
+					case 0: return "steamdeck_stick_r_right";
+					case 1: return "steamdeck_stick_r_left";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_RIGHTY:
+				switch (axis_mod) {
+					case 0: return "steamdeck_stick_r_down";
+					case 1: return "steamdeck_stick_r_up";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_TRIGGERLEFT:
+				return "steamdeck_button_l2";
+			case SDL_CONTROLLER_AXIS_TRIGGERRIGHT:
+				return "steamdeck_button_r2";
+			default: return "";
+		}
+	}
+
+	if (prompts_style == Settings::JOYPROMPTS_STEAM_CONTROLLER) {
+		switch (axis / 2) {
+			case SDL_CONTROLLER_AXIS_LEFTX:
+				switch (axis_mod) {
+					case 0: return "steam_stick_right";
+					case 1: return "steam_stick_left";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_LEFTY:
+				switch (axis_mod) {
+					case 0: return "steam_stick_down";
+					case 1: return "steam_stick_up";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_RIGHTX:
+				switch (axis_mod) {
+					case 0: return "steam_stick_right";
+					case 1: return "steam_stick_left";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_RIGHTY:
+				switch (axis_mod) {
+					case 0: return "steam_stick_down";
+					case 1: return "steam_stick_up";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_TRIGGERLEFT:
+				return "steam_lt";
+			case SDL_CONTROLLER_AXIS_TRIGGERRIGHT:
+				return "steam_rt";
+			default: return "";
+		}
+	}
+
+	if (prompts_style >= Settings::JOYPROMPTS_PS3 && prompts_style <= Settings::JOYPROMPTS_PS5) {
+		switch (axis / 2) {
+			case SDL_CONTROLLER_AXIS_LEFTX:
+				switch (axis_mod) {
+					case 0: return "playstation_stick_l_right";
+					case 1: return "playstation_stick_l_left";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_LEFTY:
+				switch (axis_mod) {
+					case 0: return "playstation_stick_l_down";
+					case 1: return "playstation_stick_l_up";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_RIGHTX:
+				switch (axis_mod) {
+					case 0: return "playstation_stick_r_right";
+					case 1: return "playstation_stick_r_left";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_RIGHTY:
+				switch (axis_mod) {
+					case 0: return "playstation_stick_r_down";
+					case 1: return "playstation_stick_r_up";
+					default: return "";
+				}
+			case SDL_CONTROLLER_AXIS_TRIGGERLEFT:
+				return "playstation_trigger_l2";
+			case SDL_CONTROLLER_AXIS_TRIGGERRIGHT:
+				return "playstation_trigger_r2";
+			default: return "";
+		}
+	}
+
+	switch (axis / 2) {
+		case SDL_CONTROLLER_AXIS_LEFTX:
+			switch (axis_mod) {
+				case 0: return "xbox_stick_l_right";
+				case 1: return "xbox_stick_l_left";
+				default: return "";
+			}
+		case SDL_CONTROLLER_AXIS_LEFTY:
+			switch (axis_mod) {
+				case 0: return "xbox_stick_l_down";
+				case 1: return "xbox_stick_l_up";
+				default: return "";
+			}
+		case SDL_CONTROLLER_AXIS_RIGHTX:
+			switch (axis_mod) {
+				case 0: return "xbox_stick_r_right";
+				case 1: return "xbox_stick_r_left";
+				default: return "";
+			}
+		case SDL_CONTROLLER_AXIS_RIGHTY:
+			switch (axis_mod) {
+				case 0: return "xbox_stick_r_down";
+				case 1: return "xbox_stick_r_up";
+				default: return "";
+			}
+		case SDL_CONTROLLER_AXIS_TRIGGERLEFT:
+			return "xbox_lt";
+		case SDL_CONTROLLER_AXIS_TRIGGERRIGHT:
+			return "xbox_rt";
+		default: return "";
+	}
 }
 
 std::string SDLInputState::getGamepadBindingString(int key, bool get_short_string) {

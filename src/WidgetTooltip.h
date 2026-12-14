@@ -40,6 +40,10 @@ public:
 
 	Rect bounds;
 	WidgetTooltip *parent;
+	int alignment;
+	Point alignment_base;
+
+	void setAlignment(int new_alignment, const Point& base);
 
 private:
 	Image *background;

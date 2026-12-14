@@ -25,6 +25,9 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 
 #include "FileParser.h"
 #include "FontEngine.h"
+#include "InputState.h"
+#include "Settings.h"
+#include "SharedResources.h"
 #include "UtilsParsing.h"
 
 FontStyle::FontStyle()
@@ -81,6 +84,28 @@ FontEngine::FontEngine()
 
 FontEngine::~FontEngine() {
 	Utils::logInfo("Cleaning up: FontEngine");
+}
+
+std::string FontEngine::getJoystickPromptsFontStyle() const {
+	int prompts_style = settings->joystick_prompts;
+	if (prompts_style == Settings::JOYPROMPTS_AUTO) {
+		prompts_style = inpt ? inpt->getJoystickPromptsStyle() : Settings::JOYPROMPTS_XBOX;
+	}
+
+	switch (prompts_style) {
+		case Settings::JOYPROMPTS_PS3:
+		case Settings::JOYPROMPTS_PS4:
+		case Settings::JOYPROMPTS_PS5:
+			return "_input_playstation";
+		case Settings::JOYPROMPTS_SWITCH:
+			return "_input_nintendo_switch";
+		case Settings::JOYPROMPTS_STEAMDECK:
+			return "_input_steam_deck";
+		case Settings::JOYPROMPTS_STEAM_CONTROLLER:
+			return "_input_steam_controller";
+		default:
+			return "_input_xbox";
+	}
 }
 
 Color FontEngine::getColor(size_t color_id) {

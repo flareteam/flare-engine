@@ -43,6 +43,9 @@ public:
 	bool checkClickAt(int x, int y);
 	bool isChecked() const;
 	void render();
+	std::string getPromptText() const;
+	bool hasPrompt() const;
+
 	bool enabled;
 	std::string tooltip;
 
