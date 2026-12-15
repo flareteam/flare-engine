@@ -215,12 +215,11 @@ void WidgetSlider::render () {
 bool WidgetSlider::getPrev() {
 	if (!enabled) return false;
 
-	value -= (maximum - minimum)/10;
+	value -= std::max(1, (maximum - minimum)/10);
 	if (value < minimum)
 		value = minimum;
 
-	pos_knob.x = pos.x + ((value-minimum)* pos.w)/(maximum-minimum) - (pos_knob.w/2);
-	pos_knob.y = pos.y;
+	set(minimum, maximum, value);
 
 	changed_without_mouse = true;
 
@@ -230,12 +229,11 @@ bool WidgetSlider::getPrev() {
 bool WidgetSlider::getNext() {
 	if (!enabled) return false;
 
-	value += (maximum - minimum)/10;
+	value += std::max(1, (maximum - minimum)/10);
 	if (value > maximum)
 		value = maximum;
 
-	pos_knob.x = pos.x + ((value-minimum)* pos.w)/(maximum-minimum) - (pos_knob.w/2);
-	pos_knob.y = pos.y;
+	set(minimum, maximum, value);
 
 	changed_without_mouse = true;
 
