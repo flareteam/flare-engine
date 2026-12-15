@@ -206,5 +206,6 @@ public:
 	void setNextTabList(TabList *tl);
 	TabList* getCurrentTabList();
 	void defocusTabLists();
+	void updateTabStates();
 };
 #endif

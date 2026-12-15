@@ -385,6 +385,23 @@ void MenuPowers::loadPowerTree(const std::string &filename) {
 	align();
 }
 
+void MenuPowers::updateTabStates() {
+	if (!tab_control)
+		return;
+
+	std::vector<bool> tab_visible(tablist_pow.size(), false);
+
+	for (size_t i = 0; i < slots.size(); ++i) {
+		if (visible && slots[i] && isCellVisible(power_cell[i].getCurrent()) && power_cell[i].tab >= 0 && static_cast<size_t>(power_cell[i].tab) < tablist_pow.size()) {
+			tab_visible[power_cell[i].tab] = true;
+		}
+	}
+
+	for (size_t i = 0; i < tablist_pow.size(); ++i) {
+		tab_control->setEnabled(static_cast<unsigned>(i), tablist_pow[i].size() > 0 && tab_visible[i]);
+	}
+}
+
 void MenuPowers::loadTab(FileParser &infile) {
 	// @ATTR tab.title|string|The name of this power tree tab
 	if (infile.key == "title") tabs.back().title = infile.val;
@@ -1516,6 +1533,8 @@ void MenuPowers::logic() {
 	}
 
 	if (!visible) return;
+
+	updateTabStates();
 
 	tablist.logic();
 	if (!tabs.empty()) {
