@@ -1406,28 +1406,11 @@ void MenuPowers::createTooltipInputHint(TooltipData* tip_data, bool enable_activ
 	if (inpt->mode == InputState::MODE_TOUCHSCREEN) {
 		tip_data->addColoredText('\n' + msg->get("Tap icon again for more options"), font->getColor(FontEngine::COLOR_ITEM_BONUS));
 	}
-	else if (inpt->mode == InputState::MODE_JOYSTICK) {
-		if (enable_activate_msg) {
-			show_activate_msg = true;
-			activate_bind_str = inpt->getGamepadBindingString(Input::MENU_ACTIVATE);
-		}
-
-		show_more_msg = true;
-		more_bind_str = inpt->getGamepadBindingString(Input::ACCEPT);
-	}
-	else if (!inpt->usingMouse()) {
-		if (enable_activate_msg) {
-			show_activate_msg = true;
-			activate_bind_str = inpt->getBindingString(Input::MENU_ACTIVATE);
-		}
-
-		show_more_msg = true;
-		more_bind_str = inpt->getBindingString(Input::ACCEPT);
-	}
-	else {
+	else if (inpt->usingMouse()) {
 		show_activate_msg = enable_activate_msg && menu->act->enable_main2_activate;
 		activate_bind_str = inpt->getBindingString(Input::MAIN2);
 	}
+	// keyboard-only and gamepad prompts are presented separatly in TooltipManager
 
 	if (show_activate_msg || show_more_msg) {
 		tip_data->addText("");
