@@ -603,6 +603,13 @@ void MenuActionBar::checkAction(std::vector<ActionData> &action_queue) {
 
 		if (!slots[i]) continue;
 
+		// While keybind collisions are not allowed via the config menu, mods can set colliding keybinds in their default_keybindings.txt.
+		// Usually, the overlaps will be between combat controls and menu controls. For example, ShadowRush maps XBox 'X' to Dash alongside our default Menu: Activate binding.
+		// So the simplest solution for now seems to be to disable using stuff on the actionbar when using a gamepad *and* having any menus open.
+		// I think this makes sense where the player already couldn't move in this scenario. They're likely not trying to perform combat actions at this time.
+		if (!inpt->usingMouse() && menu && menu->menus_open)
+			continue;
+
 		if (i == mm_slot && mouse_move_target) {
 			action.power = hotkeys_mod[i];
 			have_aim = true;

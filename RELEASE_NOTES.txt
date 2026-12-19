@@ -101,6 +101,7 @@ Engine fixes:
 	- For mods that don't allow actionbar customization, the default actionbar layout for the player's class is used in place of the one provided by their save file.
 	- Text is now displayed on top of images in books, as opposed to the other way around.
 	- Fix crash when navigating to a tablist that contains no widgets.
+	- Fixed unintentional power activation when trying to interact with menus via a gamepad.
 
 * Sound
 	- Fix menu close sound effect not playing when closing Char/Inv/Pow/Log menu with the Cancel key.
