@@ -60,6 +60,7 @@ private:
 	bool has_scroll_bar;
 	bool any_selected;
 	bool show_tooltip_for_selected;
+	bool locked_scroll;
 	bool clicked;
 	std::vector<ListBoxItem> items;
 	std::vector<Rect> rows;
@@ -105,6 +106,11 @@ public:
 	void setHeight(int new_size);
 
 	void setRowHighlight(unsigned index, bool highlight);
+
+	std::string getPromptText() const;
+	bool hasPrompt() const;
+	int getExtraPromptInputKey() const;
+	std::string getExtraPromptText() const;
 
 	Rect pos_scroll;
 	bool pressed;

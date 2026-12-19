@@ -25,6 +25,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "EngineSettings.h"
 #include "FontEngine.h"
 #include "InputState.h"
+#include "MessageEngine.h"
 #include "RenderDevice.h"
 #include "SharedResources.h"
 #include "SoundManager.h"
@@ -44,6 +45,7 @@ WidgetListBox::WidgetListBox(int height, const std::string& _fileName)
 	, has_scroll_bar(false)
 	, any_selected(false)
 	, show_tooltip_for_selected(false)
+	, locked_scroll(true)
 	, clicked(false)
 	, rows(std::vector<Rect>(height,Rect()))
 	, scrollbar(new WidgetScrollBar(WidgetScrollBar::DEFAULT_FILE))
@@ -97,10 +99,15 @@ bool WidgetListBox::checkClickAt(int x, int y) {
 
 	refresh();
 
+	if (in_focus && !inpt->usingMouse() && inpt->pressing[Input::MENU_ACTIVATE] && !inpt->lock[Input::MENU_ACTIVATE]) {
+		inpt->lock[Input::MENU_ACTIVATE] = true;
+		show_tooltip_for_selected = !show_tooltip_for_selected;
+	}
+
 	if (inpt->usingMouse()) {
 		checkTooltip(mouse);
 	}
-	else if (!inpt->usingMouse() && show_tooltip_for_selected) {
+	else if (!inpt->usingMouse() && show_tooltip_for_selected && !locked_scroll) {
 		int sel = getSelected();
 		if (sel != -1) {
 			int row = sel-cursor;
@@ -238,6 +245,7 @@ void WidgetListBox::remove(int index) {
 void WidgetListBox::clear() {
 	items.clear();
 	cursor = 0;
+	locked_scroll = true;
 	refresh();
 }
 
@@ -397,7 +405,10 @@ void WidgetListBox::render() {
 			draw = false;
 		}
 		if (draw) {
-			render_device->drawRectangleCorners(eset->widgets.selection_rect_corner_size, topLeft, bottomRight, eset->widgets.selection_rect_color);
+			Color color = eset->widgets.selection_rect_color;
+			if (!locked_scroll)
+				color = eset->widgets.selection_rect_active_color;
+			render_device->drawRectangleCorners(eset->widgets.selection_rect_corner_size, topLeft, bottomRight, color);
 		}
 	}
 
@@ -483,8 +494,11 @@ void WidgetListBox::refresh() {
 }
 
 bool WidgetListBox::getNext() {
+	if (locked_scroll)
+		return false;
+
 	if (can_select) {
-		if (items.size() < 1)
+		if (items.empty())
 			return false;
 
 		int sel = getSelected();
@@ -518,8 +532,11 @@ bool WidgetListBox::getNext() {
 }
 
 bool WidgetListBox::getPrev() {
+	if (locked_scroll)
+		return false;
+
 	if (can_select) {
-		if (items.size() < 1)
+		if (items.empty())
 			return false;
 
 		int sel = getSelected();
@@ -554,6 +571,7 @@ bool WidgetListBox::getPrev() {
 
 void WidgetListBox::defocus() {
 	Widget::defocus();
+	locked_scroll = true;
 
 	int sel = getSelected();
 	if (!can_select && sel != -1) {
@@ -564,7 +582,12 @@ void WidgetListBox::defocus() {
 
 void WidgetListBox::activate() {
 	if (!inpt->usingMouse()) {
-		show_tooltip_for_selected = !show_tooltip_for_selected;
+		locked_scroll = !locked_scroll;
+		if (can_select && !items.empty()) {
+			if (getSelected() == -1)
+				select(0);
+		}
+		snd->play(sound_activate, "widget_activate", snd->NO_POS, !snd->LOOP);
 	}
 }
 
@@ -609,6 +632,27 @@ void WidgetListBox::setRowHighlight(unsigned index, bool highlight) {
 
 void WidgetListBox::sort() {
 	std::sort(items.begin(), items.end());
+}
+
+std::string WidgetListBox::getPromptText() const {
+	return msg->get("Select");
+}
+
+bool WidgetListBox::hasPrompt() const {
+	return !items.empty();
+}
+
+int WidgetListBox::getExtraPromptInputKey() const {
+	return (locked_scroll || getExtraPromptText().empty()) ? -1 : Input::MENU_ACTIVATE;
+}
+
+std::string WidgetListBox::getExtraPromptText() const {
+	for (unsigned i=0; i<items.size(); i++) {
+		if (items[i].selected && !items[i].tooltip.empty())
+			return msg->get("Details");
+	}
+
+	return "";
 }
 
 WidgetListBox::~WidgetListBox() {

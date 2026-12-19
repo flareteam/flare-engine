@@ -292,6 +292,7 @@ public:
 		void load();
 
 		Color selection_rect_color;
+		Color selection_rect_active_color;
 		int selection_rect_corner_size;
 		Point colorblind_highlight_offset;
 		Point tab_padding;
