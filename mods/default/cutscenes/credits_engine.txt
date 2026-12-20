@@ -49,9 +49,11 @@ text=runtime-x86
 text=Ryan Dansie
 separator=32
 
-text=Default Art
+text=Default Mod Art
 separator=16
 text=Clint Bellanger
+text=Justin Jacobs
+text=Kenney
 separator=32
 
 text=Translators
