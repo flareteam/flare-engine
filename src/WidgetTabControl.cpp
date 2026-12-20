@@ -285,9 +285,9 @@ void WidgetTabControl::logic(int x, int y) {
 	if (tablists[active_tab] && tablists[active_tab]->getCurrent() != -1) {
 		if (!inpt->usingMouse() && !inpt->usingTouchscreen()) {
 			if (active_tab != getNextEnabledTab(active_tab))
-				tooltipm->promptPush(Input::MENU_PAGE_NEXT, msg->get("Menu: Next page"));
+				tooltipm->promptPush(Input::MENU_PAGE_NEXT, msg->get("Menu: Next Page"));
 			if (active_tab != getPrevEnabledTab(active_tab))
-				tooltipm->promptPush(Input::MENU_PAGE_PREV, msg->get("Menu: Previous page"));
+				tooltipm->promptPush(Input::MENU_PAGE_PREV, msg->get("Menu: Previous Page"));
 		}
 
 		if (inpt->pressing[Input::MENU_PAGE_NEXT] && !inpt->lock[Input::MENU_PAGE_NEXT] && active_tab < tabs.size()) {
