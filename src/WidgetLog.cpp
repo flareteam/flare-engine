@@ -99,30 +99,6 @@ void WidgetLog::refresh() {
 
 	scroll_box->resize(scroll_box->pos.w, y);
 
-	// HACK: Sometimes the text buffer is too big to fit in a GPU texture for SDLHardwareRenderDevice
-	// To get around this, we try to fall back to using the MAX_MESSAGES limit
-	// This isn't a great fix and needs a better solution. Multiple buffers?
-	if (!scroll_box->contents || !scroll_box->contents->getGraphics()) {
-		setMaxMessages(MAX_MESSAGES);
-		setNextColor(font->getColor(FontEngine::COLOR_MENU_PENALTY));
-		add(msg->get("ERROR: Text output too large"), MSG_UNIQUE);
-
-		y = y2 = padding;
-
-		// Resize the scrollbox content area first
-		for (size_t i=0; i<messages.size(); i++) {
-			setFont(styles[i]);
-			Point size = font->calcSizeWrapped(messages[i], content_width);
-			y += size.y+paragraph_spacing;
-
-			if (separators[i])
-				y += paragraph_spacing+1;
-		}
-		y+=(padding*2);
-
-		scroll_box->resize(scroll_box->pos.w, y);
-	}
-
 	// Render messages into the scrollbox area
 	for (size_t i = messages.size(); i > 0; i--) {
 		setFont(styles[i-1]);
