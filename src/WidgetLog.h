@@ -26,6 +26,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 
 class Image;
 class Widget;
+class WidgetButton;
 class WidgetScrollBox;
 
 class WidgetLog : public Widget {
@@ -51,6 +52,11 @@ private:
 
 	std::string font_name;
 	std::string font_bold_name;
+
+	WidgetButton *button_prev;
+	WidgetButton *button_next;
+	size_t page_cursor;
+	bool pagination;
 
 public:
 	enum {

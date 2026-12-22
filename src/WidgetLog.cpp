@@ -22,10 +22,12 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "CommonIncludes.h"
 #include "EngineSettings.h"
 #include "FontEngine.h"
+#include "InputState.h"
 #include "MessageEngine.h"
 #include "RenderDevice.h"
 #include "SharedResources.h"
 #include "Widget.h"
+#include "WidgetButton.h"
 #include "WidgetLog.h"
 #include "WidgetScrollBox.h"
 
@@ -38,12 +40,18 @@ WidgetLog::WidgetLog (int width, int height)
 	, next_style(FONT_REGULAR)
 	, font_name("font_regular")
 	, font_bold_name("font_bold")
+	, button_prev(new WidgetButton(WidgetButton::DIR_LEFT_FILE))
+	, button_next(new WidgetButton(WidgetButton::DIR_RIGHT_FILE))
+	, page_cursor(0)
+	, pagination(false)
 {
 	setFont(FONT_REGULAR);
 }
 
 WidgetLog::~WidgetLog () {
 	delete scroll_box;
+	delete button_prev;
+	delete button_next;
 	clear();
 }
 
@@ -70,6 +78,25 @@ void WidgetLog::setFont(int style) {
 
 void WidgetLog::logic() {
 	scroll_box->logic();
+
+	Point mouse = scroll_box->input_assist(inpt->mouse);
+
+	if (button_prev->checkClickAt(mouse.x, mouse.y)) {
+		if (messages.size() >= MAX_MESSAGES && page_cursor <= messages.size() - MAX_MESSAGES)
+			page_cursor += MAX_MESSAGES;
+		else
+			page_cursor = messages.size();
+
+		refresh();
+	}
+	else if (button_next->checkClickAt(mouse.x, mouse.y)) {
+		if (page_cursor >= MAX_MESSAGES)
+			page_cursor -= MAX_MESSAGES;
+		else
+			page_cursor = 0;
+
+		refresh();
+	}
 }
 
 void WidgetLog::render() {
@@ -97,20 +124,38 @@ void WidgetLog::refresh() {
 	}
 	y+=(padding*2);
 
+	scroll_box->clearChildWidgets();
 	scroll_box->resize(scroll_box->pos.w, y);
 
+	if (scroll_box->contents && scroll_box->contents->getGraphics()) {
+		pagination = false;
+	}
+
+	size_t first = 0;
+	size_t last = messages.size();
+	if (pagination) {
+		last = page_cursor;
+		first = (page_cursor >= MAX_MESSAGES ? page_cursor - MAX_MESSAGES : 0);
+	}
+
 	// HACK: Sometimes the text buffer is too big to fit in a GPU texture for SDLHardwareRenderDevice
-	// To get around this, we try to fall back to using the MAX_MESSAGES limit
-	// This isn't a great fix and needs a better solution. Multiple buffers?
-	if (!scroll_box->contents || !scroll_box->contents->getGraphics()) {
-		setMaxMessages(MAX_MESSAGES);
+	// To work around this, we paginate the messages, limited to MAX_MESSAGES per page
+	// This works under the assumption that we can fit MAX_MESSAGES on a GPU texture, which shouldn't be an issue for most typical font heights (i.e. < 80px)
+	if (!scroll_box->contents || !scroll_box->contents->getGraphics() || pagination) {
+		if (!pagination) {
+			page_cursor = last;
+			first = (page_cursor >= MAX_MESSAGES ? page_cursor - MAX_MESSAGES : 0);
+		}
+		pagination = true;
+
 		setNextColor(font->getColor(FontEngine::COLOR_MENU_PENALTY));
-		add(msg->get("ERROR: Text output too large"), MSG_UNIQUE);
+
+		last = std::min(last, page_cursor + MAX_MESSAGES);
 
 		y = y2 = padding;
 
 		// Resize the scrollbox content area first
-		for (size_t i=0; i<messages.size(); i++) {
+		for (size_t i=first; i<last; i++) {
 			setFont(styles[i]);
 			Point size = font->calcSizeWrapped(messages[i], content_width);
 			y += size.y+paragraph_spacing;
@@ -118,24 +163,44 @@ void WidgetLog::refresh() {
 			if (separators[i])
 				y += paragraph_spacing+1;
 		}
+
+		scroll_box->addChildWidget(button_prev);
+		button_prev->setPos(padding * 2, y);
+		button_prev->enabled = false;
+
+		scroll_box->addChildWidget(button_next);
+		button_next->setPos(button_prev->pos.w + padding * 4, y);
+		button_next->enabled = false;
+
+		y+=button_next->pos.h;
+
+		if (messages.size() >= MAX_MESSAGES && page_cursor <= messages.size() - MAX_MESSAGES) {
+			button_prev->enabled = true;
+		}
+		if (page_cursor > MAX_MESSAGES) {
+			button_next->enabled = true;
+		}
+
 		y+=(padding*2);
 
 		scroll_box->resize(scroll_box->pos.w, y);
 	}
 
 	// Render messages into the scrollbox area
-	for (size_t i = messages.size(); i > 0; i--) {
-		setFont(styles[i-1]);
-		Point size = font->calcSizeWrapped(messages[i-1], content_width);
-		Image* render_target = scroll_box->contents->getGraphics();
+	if (scroll_box->contents) {
+		for (size_t i = last; i > first; i--) {
+			setFont(styles[i-1]);
+			Point size = font->calcSizeWrapped(messages[i-1], content_width);
+			Image* render_target = scroll_box->contents->getGraphics();
 
-		if (!separators.empty() && separators[i-1]) {
-			render_target->drawLine(padding, y2, padding + content_width - 1, y2, font->getColor(FontEngine::COLOR_WIDGET_DISABLED));
-			y2 += paragraph_spacing;
+			if (!separators.empty() && separators[i-1]) {
+				render_target->drawLine(padding, y2, padding + content_width - 1, y2, font->getColor(FontEngine::COLOR_WIDGET_DISABLED));
+				y2 += paragraph_spacing;
+			}
+			font->renderShadowed(messages[i-1], padding, y2, FontEngine::JUSTIFY_LEFT, render_target, content_width, colors[i-1]);
+			y2 += size.y+paragraph_spacing;
+
 		}
-		font->renderShadowed(messages[i-1], padding, y2, FontEngine::JUSTIFY_LEFT, render_target, content_width, colors[i-1]);
-		y2 += size.y+paragraph_spacing;
-
 	}
 }
 

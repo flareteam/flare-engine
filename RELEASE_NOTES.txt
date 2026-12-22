@@ -103,6 +103,7 @@ Engine fixes:
 	- Fix crash when navigating to a tablist that contains no widgets.
 	- Fixed unintentional power activation when trying to interact with menus via a gamepad.
 	- Improved WidgetListBox behavior with gamepads: press 'Activate' to toggle the ability to scroll the list.
+	- Added pagination to WidgetLog for when the internal buffer can't be created due to size constraints.
 
 * Sound
 	- Fix menu close sound effect not playing when closing Char/Inv/Pow/Log menu with the Cancel key.
