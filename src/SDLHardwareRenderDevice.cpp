@@ -38,58 +38,40 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "SDLHardwareRenderDevice.h"
 #include "SDLFontEngine.h"
 
-SDLHardwareImage::SDLHardwareImage(RenderDevice *_device, SDL_Renderer *_renderer, int width, int height)
+SDLHardwareImage::SDLHardwareImage(RenderDevice *_device, SDL_Renderer *_renderer)
 	: Image(_device)
 	, renderer(_renderer)
-	, tile_cols(0)
-	, tile_rows(0)
-	, tile_w(0)
-	, tile_h(0)
-	, logical_width(width)
-	, logical_height(height)
+	, surface(NULL)
 	, pixel_batch_surface(NULL)
-	, pixel_batch_type(PIXEL_BATCH_NONE)
-{
+	, pixel_batch_type(PIXEL_BATCH_NONE) {
 }
 
 SDLHardwareImage::~SDLHardwareImage() {
-	for (size_t i = 0; i < tiles.size(); i++) {
-		if (tiles[i])
-			SDL_DestroyTexture(tiles[i]);
-	}
+	if (surface)
+		SDL_DestroyTexture(surface);
 	if (pixel_batch_surface)
 		SDL_FreeSurface(pixel_batch_surface);
 }
 
 int SDLHardwareImage::getWidth() const {
-	return logical_width;
+	int w, h;
+	SDL_QueryTexture(surface, NULL, NULL, &w, &h);
+	return (surface ? w : 0);
 }
 
 int SDLHardwareImage::getHeight() const {
-	return logical_height;
-}
-
-int SDLHardwareImage::getTileIndex(int tile_col, int tile_row) const {
-	return tile_row * tile_cols + tile_col;
+	int w, h;
+	SDL_QueryTexture(surface, NULL, NULL, &w, &h);
+	return (surface ? h : 0);
 }
 
 void SDLHardwareImage::fillWithColor(const Color& color) {
-	SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
+	if (!surface) return;
 
-	if (tiles.size() == 1) {
-		SDL_SetRenderTarget(renderer, tiles[0]);
-		SDL_RenderClear(renderer);
-		SDL_SetRenderTarget(renderer, NULL);
-		return;
-	}
-
-	for (size_t i = 0; i < tiles.size(); i++) {
-		if (tiles[i]) {
-			SDL_SetRenderTarget(renderer, tiles[i]);
-			SDL_RenderClear(renderer);
-		}
-	}
-
+	SDL_SetRenderTarget(renderer, surface);
+	SDL_SetTextureBlendMode(surface, SDL_BLENDMODE_BLEND);
+	SDL_SetRenderDrawColor(renderer, color.r, color.g , color.b, color.a);
+	SDL_RenderClear(renderer);
 	SDL_SetRenderTarget(renderer, NULL);
 }
 
@@ -97,7 +79,9 @@ void SDLHardwareImage::fillWithColor(const Color& color) {
  * Set the pixel at (x, y) to the given value
  */
 void SDLHardwareImage::drawPixel(int x, int y, const Color& color) {
-	if (x < 0 || y < 0 || x >= logical_width || y >= logical_height)
+	if (!surface) return;
+
+	if (x < 0 || y < 0 || x >= getWidth() || y >= getHeight())
 		return;
 
 	switch (pixel_batch_type) {
@@ -109,7 +93,9 @@ void SDLHardwareImage::drawPixel(int x, int y, const Color& color) {
 			if (y < pixel_batch_area.y) return;
 			if (x > pixel_batch_area.x + pixel_batch_area.w - 1) return;
 			if (y > pixel_batch_area.y + pixel_batch_area.h - 1) return;
-			drawPixelBatch(x - pixel_batch_area.x, y - pixel_batch_area.y, color);
+			x = x - pixel_batch_area.x;
+			y = y - pixel_batch_area.y;
+			drawPixelBatch(x, y, color);
 			break;
 		case PIXEL_BATCH_ALL:
 			drawPixelBatch(x, y, color);
@@ -118,37 +104,15 @@ void SDLHardwareImage::drawPixel(int x, int y, const Color& color) {
 }
 
 void SDLHardwareImage::drawPixelSingle(int x, int y, const Color& color) {
-	if (tiles.size() == 1) {
-		SDL_SetRenderTarget(renderer, tiles[0]);
-		SDL_SetTextureBlendMode(tiles[0], SDL_BLENDMODE_BLEND);
-		SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
-		SDL_RenderDrawPoint(renderer, x, y);
-		SDL_SetRenderTarget(renderer, NULL);
-		return;
-	}
-
-	int tile_col = x / tile_w;
-	int tile_row = y / tile_h;
-	int idx = getTileIndex(tile_col, tile_row);
-
-	if (idx < 0 || idx >= static_cast<int>(tiles.size()) || !tiles[idx])
-		return;
-
-	int local_x = x - tile_col * tile_w;
-	int local_y = y - tile_row * tile_h;
-
-	SDL_SetRenderTarget(renderer, tiles[idx]);
-	SDL_SetTextureBlendMode(tiles[idx], SDL_BLENDMODE_BLEND);
+	SDL_SetRenderTarget(renderer, surface);
+	SDL_SetTextureBlendMode(surface, SDL_BLENDMODE_BLEND);
 	SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
-	SDL_RenderDrawPoint(renderer, local_x, local_y);
+	SDL_RenderDrawPoint(renderer, x, y);
 	SDL_SetRenderTarget(renderer, NULL);
 }
 
 void SDLHardwareImage::drawPixelBatch(int x, int y, const Color& color) {
 	// Taken from SDLSoftwareImage::drawPixel()
-
-	if (!pixel_batch_surface) return;
-
 	Uint32 pixel = SDL_MapRGBA(pixel_batch_surface->format, color.r, color.g, color.b, color.a);
 
 	int bpp = pixel_batch_surface->format->BytesPerPixel;
@@ -189,88 +153,24 @@ void SDLHardwareImage::drawPixelBatch(int x, int y, const Color& color) {
 }
 
 void SDLHardwareImage::drawLine(int x0, int y0, int x1, int y1, const Color& color) {
-	if (tiles.size() == 1) {
-		SDL_SetRenderTarget(renderer, tiles[0]);
-		SDL_SetTextureBlendMode(tiles[0], SDL_BLENDMODE_BLEND);
-		SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
-		SDL_RenderDrawLine(renderer, x0, y0, x1, y1);
-		SDL_SetRenderTarget(renderer, NULL);
-		return;
-	}
-
-	int dx = abs(x1 - x0);
-	int dy = abs(y1 - y0);
-	int sx = (x0 < x1) ? 1 : -1;
-	int sy = (y0 < y1) ? 1 : -1;
-	int err = dx - dy;
-
-	int x = x0;
-	int y = y0;
-
-	while (true) {
-		drawPixelSingle(x, y, color);
-		if (x == x1 && y == y1) break;
-		int e2 = 2 * err;
-		if (e2 > -dy) { err -= dy; x += sx; }
-		if (e2 <  dx) { err += dx; y += sy; }
-	}
+	SDL_SetRenderTarget(renderer, surface);
+	SDL_SetTextureBlendMode(surface, SDL_BLENDMODE_BLEND);
+	SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
+	SDL_RenderDrawLine(renderer, x0, y0, x1, y1);
+	SDL_SetRenderTarget(renderer, NULL);
 }
 
 void SDLHardwareImage::drawFilledRect(int x, int y, int w, int h, const Color& color) {
-	if (w <= 0 || h <= 0)
-		return;
+	SDL_Rect rect;
+	rect.x = x;
+	rect.y = y;
+	rect.w = w;
+	rect.h = h;
 
-	if (tiles.size() == 1) {
-		SDL_Rect rect = {x, y, w, h};
-		SDL_SetRenderTarget(renderer, tiles[0]);
-		SDL_SetTextureBlendMode(tiles[0], SDL_BLENDMODE_BLEND);
-		SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
-		SDL_RenderFillRect(renderer, &rect);
-		SDL_SetRenderTarget(renderer, NULL);
-		return;
-	}
-
-	int x_end = x + w;
-	int y_end = y + h;
-
-	int tile_col_start = x / tile_w;
-	int tile_row_start = y / tile_h;
-	int tile_col_end = (x_end - 1) / tile_w;
-	int tile_row_end = (y_end - 1) / tile_h;
-
-	for (int row = tile_row_start; row <= tile_row_end; row++) {
-		for (int col = tile_col_start; col <= tile_col_end; col++) {
-			int idx = getTileIndex(col, row);
-			if (idx < 0 || idx >= static_cast<int>(tiles.size()) || !tiles[idx])
-				continue;
-
-			int tile_x_start = col * tile_w;
-			int tile_y_start = row * tile_h;
-			int tile_x_end = tile_x_start + tile_w;
-			int tile_y_end = tile_y_start + tile_h;
-
-			int clip_x0 = (x > tile_x_start) ? x : tile_x_start;
-			int clip_y0 = (y > tile_y_start) ? y : tile_y_start;
-			int clip_x1 = (x_end < tile_x_end) ? x_end : tile_x_end;
-			int clip_y1 = (y_end < tile_y_end) ? y_end : tile_y_end;
-
-			if (clip_x0 >= clip_x1 || clip_y0 >= clip_y1)
-				continue;
-
-			int local_x = clip_x0 - tile_x_start;
-			int local_y = clip_y0 - tile_y_start;
-			int local_w = clip_x1 - clip_x0;
-			int local_h = clip_y1 - clip_y0;
-
-			SDL_Rect rect = {local_x, local_y, local_w, local_h};
-
-			SDL_SetRenderTarget(renderer, tiles[idx]);
-			SDL_SetTextureBlendMode(tiles[idx], SDL_BLENDMODE_BLEND);
-			SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
-			SDL_RenderFillRect(renderer, &rect);
-		}
-	}
-
+	SDL_SetRenderTarget(renderer, surface);
+	SDL_SetTextureBlendMode(surface, SDL_BLENDMODE_BLEND);
+	SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
+	SDL_RenderFillRect(renderer, &rect);
 	SDL_SetRenderTarget(renderer, NULL);
 }
 
@@ -284,8 +184,7 @@ void SDLHardwareImage::drawFilledRect(int x, int y, int w, int h, const Color& c
  * Performance-wise, it's probably the same, since it's a bunch of system-memory ops followed by one draw call
  */
 void SDLHardwareImage::beginPixelBatch() {
-	if (tiles.empty())
-		return;
+	if (!surface) return;
 
 	pixel_batch_type = PIXEL_BATCH_ALL;
 
@@ -295,14 +194,12 @@ void SDLHardwareImage::beginPixelBatch() {
 	if (pixel_batch_surface)
 		SDL_FreeSurface(pixel_batch_surface);
 
-	pixel_batch_surface = SDL_CreateRGBSurface(0, logical_width, logical_height, device->BITS_PER_PIXEL, rmask, gmask, bmask, amask);
+	pixel_batch_surface = SDL_CreateRGBSurface(0, getWidth(), getHeight(), device->BITS_PER_PIXEL, rmask, gmask, bmask, amask);
 }
 
 void SDLHardwareImage::beginPixelBatch(Rect& bounds) {
-	if (tiles.empty())
-		return;
-	if (bounds.w <= 0 || bounds.h <= 0)
-		return;
+	if (!surface) return;
+	if (bounds.w <= 0 || bounds.h <= 0) return;
 
 	pixel_batch_type = PIXEL_BATCH_AREA;
 	pixel_batch_area = bounds;
@@ -317,361 +214,56 @@ void SDLHardwareImage::beginPixelBatch(Rect& bounds) {
 }
 
 void SDLHardwareImage::endPixelBatch() {
-	if (tiles.empty() || !pixel_batch_surface)
-		return;
+	if (!surface || !pixel_batch_surface) return;
 
-	SDL_Texture *batch_tex = SDL_CreateTextureFromSurface(renderer, pixel_batch_surface);
-	if (!batch_tex) {
-		Utils::logError("SDLHardwareImage: SDL_CreateTextureFromSurface failed: %s", SDL_GetError());
-		SDL_FreeSurface(pixel_batch_surface);
-		pixel_batch_surface = NULL;
-		pixel_batch_type = PIXEL_BATCH_NONE;
-		return;
+	SDL_Texture *pixel_batch_texture = SDL_CreateTextureFromSurface(renderer, pixel_batch_surface);
+
+	if (pixel_batch_texture) {
+		SDL_SetRenderTarget(renderer, surface);
+		SDL_SetTextureBlendMode(surface, SDL_BLENDMODE_BLEND);
+
+		if (pixel_batch_type == PIXEL_BATCH_ALL) {
+			SDL_RenderCopy(renderer, pixel_batch_texture, NULL, NULL);
+		}
+		else if (pixel_batch_type == PIXEL_BATCH_AREA) {
+			SDL_Rect dst(pixel_batch_area);
+			SDL_RenderCopy(renderer, pixel_batch_texture, NULL, &dst);
+		}
+		SDL_SetRenderTarget(renderer, NULL);
+
+		SDL_DestroyTexture(pixel_batch_texture);
 	}
-
-	if (pixel_batch_type == PIXEL_BATCH_ALL) {
-		if (tiles.size() == 1) {
-			SDL_SetRenderTarget(renderer, tiles[0]);
-			SDL_SetTextureBlendMode(tiles[0], SDL_BLENDMODE_BLEND);
-			SDL_RenderCopy(renderer, batch_tex, NULL, NULL);
-			SDL_SetRenderTarget(renderer, NULL);
-		}
-		else {
-			for (int row = 0; row < tile_rows; row++) {
-				for (int col = 0; col < tile_cols; col++) {
-					int idx = getTileIndex(col, row);
-					if (idx < 0 || idx >= static_cast<int>(tiles.size()) || !tiles[idx])
-						continue;
-
-					int tile_x = col * tile_w;
-					int tile_y = row * tile_h;
-					int actual_w = (tile_x + tile_w > logical_width) ? (logical_width - tile_x) : tile_w;
-					int actual_h = (tile_y + tile_h > logical_height) ? (logical_height - tile_y) : tile_h;
-
-					if (actual_w <= 0 || actual_h <= 0)
-						continue;
-
-					SDL_Rect src = {tile_x, tile_y, actual_w, actual_h};
-					SDL_Rect dst = {0, 0, actual_w, actual_h};
-
-					SDL_SetRenderTarget(renderer, tiles[idx]);
-					SDL_SetTextureBlendMode(tiles[idx], SDL_BLENDMODE_BLEND);
-					SDL_RenderCopy(renderer, batch_tex, &src, &dst);
-					SDL_SetRenderTarget(renderer, NULL);
-				}
-			}
-		}
-	}
-	else if (pixel_batch_type == PIXEL_BATCH_AREA) {
-		int area_x = pixel_batch_area.x;
-		int area_y = pixel_batch_area.y;
-		int area_w = pixel_batch_area.w;
-		int area_h = pixel_batch_area.h;
-
-		if (tiles.size() == 1) {
-			SDL_Rect dst = {area_x, area_y, area_w, area_h};
-			SDL_SetRenderTarget(renderer, tiles[0]);
-			SDL_SetTextureBlendMode(tiles[0], SDL_BLENDMODE_BLEND);
-			SDL_RenderCopy(renderer, batch_tex, NULL, &dst);
-			SDL_SetRenderTarget(renderer, NULL);
-		}
-		else {
-			int tile_col_start = area_x / tile_w;
-			int tile_row_start = area_y / tile_h;
-			int tile_col_end = (area_x + area_w - 1) / tile_w;
-			int tile_row_end = (area_y + area_h - 1) / tile_h;
-
-			for (int row = tile_row_start; row <= tile_row_end; row++) {
-				for (int col = tile_col_start; col <= tile_col_end; col++) {
-					int idx = getTileIndex(col, row);
-					if (idx < 0 || idx >= static_cast<int>(tiles.size()) || !tiles[idx])
-						continue;
-
-					int tile_x_start = col * tile_w;
-					int tile_y_start = row * tile_h;
-					int tile_x_end = tile_x_start + tile_w;
-					int tile_y_end = tile_y_start + tile_h;
-
-					int clip_x0 = (area_x > tile_x_start) ? area_x : tile_x_start;
-					int clip_y0 = (area_y > tile_y_start) ? area_y : tile_y_start;
-					int clip_x1 = (area_x + area_w < tile_x_end) ? (area_x + area_w) : tile_x_end;
-					int clip_y1 = (area_y + area_h < tile_y_end) ? (area_y + area_h) : tile_y_end;
-
-					if (clip_x0 >= clip_x1 || clip_y0 >= clip_y1)
-						continue;
-
-					SDL_Rect src = {clip_x0 - area_x, clip_y0 - area_y, clip_x1 - clip_x0, clip_y1 - clip_y0};
-					SDL_Rect dst = {clip_x0 - tile_x_start, clip_y0 - tile_y_start, clip_x1 - clip_x0, clip_y1 - clip_y0};
-
-					SDL_SetRenderTarget(renderer, tiles[idx]);
-					SDL_SetTextureBlendMode(tiles[idx], SDL_BLENDMODE_BLEND);
-					SDL_RenderCopy(renderer, batch_tex, &src, &dst);
-					SDL_SetRenderTarget(renderer, NULL);
-				}
-			}
-		}
-	}
-
-	SDL_DestroyTexture(batch_tex);
 	SDL_FreeSurface(pixel_batch_surface);
 	pixel_batch_surface = NULL;
 	pixel_batch_type = PIXEL_BATCH_NONE;
 }
 
 Image* SDLHardwareImage::resize(int width, int height) {
-	if (width <= 0 || height <= 0)
+	if(!surface || width <= 0 || height <= 0)
 		return NULL;
 
-	SDLHardwareImage *scaled = new SDLHardwareImage(device, renderer, width, height);
-	if (!scaled)
-		return NULL;
+	SDLHardwareImage *scaled = new SDLHardwareImage(device, renderer);
+	if (!scaled) return NULL;
 
-	scaled->tile_w = width;
-	scaled->tile_h = height;
-	scaled->tile_cols = 1;
-	scaled->tile_rows = 1;
-	scaled->tiles.resize(1, NULL);
-	scaled->tiles[0] = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888,
-	                                       SDL_TEXTUREACCESS_TARGET, width, height);
+	scaled->surface = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_TARGET, width, height);
 
-	if (tiles.size() == 1 && scaled->tiles.size() == 1) {
-		SDL_SetRenderTarget(renderer, scaled->tiles[0]);
-		SDL_RenderCopyEx(renderer, tiles[0], NULL, NULL, 0, NULL, SDL_FLIP_NONE);
+	if (scaled->surface != NULL) {
+		// copy the source texture to the new texture, stretching it in the process
+		SDL_SetRenderTarget(renderer, scaled->surface);
+		SDL_RenderCopyEx(renderer, surface, NULL, NULL, 0, NULL, SDL_FLIP_NONE);
 		SDL_SetRenderTarget(renderer, NULL);
+
+		// Remove the old surface
+		this->unref();
+		return scaled;
 	}
 	else {
-		for (int row = 0; row < scaled->tile_rows; row++) {
-			for (int col = 0; col < scaled->tile_cols; col++) {
-				int dst_idx = scaled->getTileIndex(col, row);
-				if (dst_idx < 0 || dst_idx >= static_cast<int>(scaled->tiles.size()) || !scaled->tiles[dst_idx])
-					continue;
-
-				int dst_x = col * scaled->tile_w;
-				int dst_y = row * scaled->tile_h;
-				int dst_w = (dst_x + scaled->tile_w > width) ? (width - dst_x) : scaled->tile_w;
-				int dst_h = (dst_y + scaled->tile_h > height) ? (height - dst_y) : scaled->tile_h;
-
-				if (dst_w <= 0 || dst_h <= 0)
-					continue;
-
-				int src_x = (dst_x * logical_width) / width;
-				int src_y = (dst_y * logical_height) / height;
-				int src_w = (dst_w * logical_width) / width;
-				int src_h = (dst_h * logical_height) / height;
-
-				if (src_w <= 0 || src_h <= 0)
-					continue;
-
-				SDL_SetRenderTarget(renderer, scaled->tiles[dst_idx]);
-
-				int src_tile_col_start = src_x / tile_w;
-				int src_tile_row_start = src_y / tile_h;
-				int src_tile_col_end = (src_x + src_w - 1) / tile_w;
-				int src_tile_row_end = (src_y + src_h - 1) / tile_h;
-
-				for (int srow = src_tile_row_start; srow <= src_tile_row_end; srow++) {
-					for (int scol = src_tile_col_start; scol <= src_tile_col_end; scol++) {
-						int src_idx = getTileIndex(scol, srow);
-						if (src_idx < 0 || src_idx >= static_cast<int>(tiles.size()) || !tiles[src_idx])
-							continue;
-
-						int stx = scol * tile_w;
-						int sty = srow * tile_h;
-						int stx_end = stx + tile_w;
-						int sty_end = sty + tile_h;
-
-						int cx0 = (src_x > stx) ? src_x : stx;
-						int cy0 = (src_y > sty) ? src_y : sty;
-						int cx1 = (src_x + src_w < stx_end) ? (src_x + src_w) : stx_end;
-						int cy1 = (src_y + src_h < sty_end) ? (src_y + src_h) : sty_end;
-
-						if (cx0 >= cx1 || cy0 >= cy1)
-							continue;
-
-						SDL_Rect src_rect = {cx0 - stx, cy0 - sty, cx1 - cx0, cy1 - cy0};
-
-						int dx0 = static_cast<int>(static_cast<double>(cx0 - src_x) * dst_w / src_w);
-						int dy0 = static_cast<int>(static_cast<double>(cy0 - src_y) * dst_h / src_h);
-						int dx1 = static_cast<int>(static_cast<double>(cx1 - src_x) * dst_w / src_w);
-						int dy1 = static_cast<int>(static_cast<double>(cy1 - src_y) * dst_h / src_h);
-
-						SDL_Rect dst_rect = {dx0, dy0, dx1 - dx0, dy1 - dy0};
-
-						SDL_RenderCopy(renderer, tiles[src_idx], &src_rect, &dst_rect);
-					}
-				}
-
-				SDL_SetRenderTarget(renderer, NULL);
-			}
-		}
+		delete scaled;
 	}
 
-	this->unref();
-	return scaled;
+	return NULL;
 }
 
-void SDLHardwareImage::renderSelf(SDL_Renderer *rend, SDL_Rect *src, SDL_Rect *dest) {
-	if (tiles.size() == 1) {
-		SDL_RenderCopy(rend, tiles[0], src, dest);
-		return;
-	}
-
-	int src_x = src ? src->x : 0;
-	int src_y = src ? src->y : 0;
-	int src_w = src ? src->w : logical_width;
-	int src_h = src ? src->h : logical_height;
-
-	double scale_x = 1.0;
-	double scale_y = 1.0;
-	if (dest && src_w > 0 && src_h > 0) {
-		scale_x = static_cast<double>(dest->w) / src_w;
-		scale_y = static_cast<double>(dest->h) / src_h;
-	}
-
-	int dest_base_x = dest ? dest->x : 0;
-	int dest_base_y = dest ? dest->y : 0;
-
-	int tile_col_start = src_x / tile_w;
-	int tile_row_start = src_y / tile_h;
-	int tile_col_end = (src_x + src_w - 1) / tile_w;
-	int tile_row_end = (src_y + src_h - 1) / tile_h;
-
-	for (int row = tile_row_start; row <= tile_row_end; row++) {
-		for (int col = tile_col_start; col <= tile_col_end; col++) {
-			int idx = getTileIndex(col, row);
-			if (idx < 0 || idx >= static_cast<int>(tiles.size()) || !tiles[idx])
-				continue;
-
-			int tile_x_start = col * tile_w;
-			int tile_y_start = row * tile_h;
-			int tile_x_end = tile_x_start + tile_w;
-			int tile_y_end = tile_y_start + tile_h;
-
-			int cx0 = (src_x > tile_x_start) ? src_x : tile_x_start;
-			int cy0 = (src_y > tile_y_start) ? src_y : tile_y_start;
-			int cx1 = (src_x + src_w < tile_x_end) ? (src_x + src_w) : tile_x_end;
-			int cy1 = (src_y + src_h < tile_y_end) ? (src_y + src_h) : tile_y_end;
-
-			if (cx0 >= cx1 || cy0 >= cy1)
-				continue;
-
-			SDL_Rect src_rect = {cx0 - tile_x_start, cy0 - tile_y_start, cx1 - cx0, cy1 - cy0};
-
-			SDL_Rect dst_rect;
-			if (dest) {
-				int dx0 = static_cast<int>((cx0 - src_x) * scale_x) + dest_base_x;
-				int dy0 = static_cast<int>((cy0 - src_y) * scale_y) + dest_base_y;
-				int dx1 = static_cast<int>((cx1 - src_x) * scale_x) + dest_base_x;
-				int dy1 = static_cast<int>((cy1 - src_y) * scale_y) + dest_base_y;
-
-				dst_rect.x = dx0;
-				dst_rect.y = dy0;
-				dst_rect.w = dx1 - dx0;
-				dst_rect.h = dy1 - dy0;
-			}
-			else {
-				dst_rect.x = 0;
-				dst_rect.y = 0;
-				dst_rect.w = src_rect.w;
-				dst_rect.h = src_rect.h;
-			}
-
-			SDL_RenderCopy(rend, tiles[idx], &src_rect, &dst_rect);
-		}
-	}
-}
-
-void SDLHardwareImage::renderInto(SDL_Renderer *rend, Image *src_image,
-                                   SDL_Rect *src, SDL_Rect *dest) {
-	if (!src_image)
-		return;
-
-	int dest_x = dest ? dest->x : 0;
-	int dest_y = dest ? dest->y : 0;
-	int dest_w = dest ? dest->w : logical_width;
-	int dest_h = dest ? dest->h : logical_height;
-
-	if (tiles.size() == 1) {
-		SDL_SetRenderTarget(rend, tiles[0]);
-		static_cast<SDLHardwareImage*>(src_image)->renderSelf(rend, src, dest);
-		SDL_SetRenderTarget(rend, NULL);
-		return;
-	}
-
-	int tile_col_start = dest_x / tile_w;
-	int tile_row_start = dest_y / tile_h;
-	int tile_col_end = (dest_x + dest_w - 1) / tile_w;
-	int tile_row_end = (dest_y + dest_h - 1) / tile_h;
-
-	for (int row = tile_row_start; row <= tile_row_end; row++) {
-		for (int col = tile_col_start; col <= tile_col_end; col++) {
-			int idx = getTileIndex(col, row);
-			if (idx < 0 || idx >= static_cast<int>(tiles.size()) || !tiles[idx])
-				continue;
-
-			int tile_x_start = col * tile_w;
-			int tile_y_start = row * tile_h;
-			int tile_x_end = tile_x_start + tile_w;
-			int tile_y_end = tile_y_start + tile_h;
-
-			int cx0 = (dest_x > tile_x_start) ? dest_x : tile_x_start;
-			int cy0 = (dest_y > tile_y_start) ? dest_y : tile_y_start;
-			int cx1 = (dest_x + dest_w < tile_x_end) ? (dest_x + dest_w) : tile_x_end;
-			int cy1 = (dest_y + dest_h < tile_y_end) ? (dest_y + dest_h) : tile_y_end;
-
-			if (cx0 >= cx1 || cy0 >= cy1)
-				continue;
-
-			SDL_Rect dst_rect;
-			dst_rect.x = cx0 - tile_x_start;
-			dst_rect.y = cy0 - tile_y_start;
-			dst_rect.w = cx1 - cx0;
-			dst_rect.h = cy1 - cy0;
-
-			SDL_Rect src_rect;
-			if (src) {
-				int src_x_offset = cx0 - dest_x;
-				int src_y_offset = cy0 - dest_y;
-
-				src_rect.x = src->x + src_x_offset;
-				src_rect.y = src->y + src_y_offset;
-				src_rect.w = cx1 - cx0;
-				src_rect.h = cy1 - cy0;
-			}
-			else {
-				src_rect.x = cx0;
-				src_rect.y = cy0;
-				src_rect.w = cx1 - cx0;
-				src_rect.h = cy1 - cy0;
-			}
-
-			SDL_SetRenderTarget(rend, tiles[idx]);
-			static_cast<SDLHardwareImage*>(src_image)->renderSelf(rend, &src_rect, &dst_rect);
-			SDL_SetRenderTarget(rend, NULL);
-		}
-	}
-}
-
-void SDLHardwareImage::setBlendModeAndColorMod(uint8_t blend_mode, const Color& color_mod, uint8_t alpha_mod) {
-	SDL_BlendMode mode = (blend_mode == Renderable::BLEND_ADD) ? SDL_BLENDMODE_ADD : SDL_BLENDMODE_BLEND;
-
-	if (tiles.size() == 1) {
-		if (tiles[0]) {
-			SDL_SetTextureBlendMode(tiles[0], mode);
-			SDL_SetTextureColorMod(tiles[0], color_mod.r, color_mod.g, color_mod.b);
-			SDL_SetTextureAlphaMod(tiles[0], alpha_mod);
-		}
-		return;
-	}
-
-	for (size_t i = 0; i < tiles.size(); i++) {
-		if (tiles[i]) {
-			SDL_SetTextureBlendMode(tiles[i], mode);
-			SDL_SetTextureColorMod(tiles[i], color_mod.r, color_mod.g, color_mod.b);
-			SDL_SetTextureAlphaMod(tiles[i], alpha_mod);
-		}
-	}
-}
 SDLHardwareRenderDevice::SDLHardwareRenderDevice()
 	: window(NULL)
 	, renderer(NULL)
@@ -679,8 +271,6 @@ SDLHardwareRenderDevice::SDLHardwareRenderDevice()
 	, titlebar_icon(NULL)
 	, title(NULL)
 	, background_color(0,0,0,255)
-	, max_texture_w(0)
-	, max_texture_h(0)
 {
 	Utils::logInfo("Using Render Device: SDLHardwareRenderDevice (hardware, SDL 2, %s)", SDL_GetCurrentVideoDriver());
 
@@ -798,10 +388,6 @@ int SDLHardwareRenderDevice::createContextInternal() {
 			SDL_RendererInfo renderer_info;
 			SDL_GetRendererInfo(renderer, &renderer_info);
 			Utils::logInfo("RenderDevice: Renderer driver is '%s'.", renderer_info.name);
-			Utils::logInfo("RenderDevice: Max texture size %dx%d", renderer_info.max_texture_width, renderer_info.max_texture_height);
-
-			max_texture_w = renderer_info.max_texture_width;
-			max_texture_h = renderer_info.max_texture_height;
 
 #if SDL_VERSION_ATLEAST(2, 0, 4)
 			SDL_GetDisplayDPI(0, &ddpi, 0, 0);
@@ -859,10 +445,19 @@ int SDLHardwareRenderDevice::render(Renderable& r, Rect& dest) {
     SDL_Rect _dest = dest;
 	SDL_SetRenderTarget(renderer, texture);
 
-	static_cast<SDLHardwareImage*>(r.image)->setBlendModeAndColorMod(r.blend_mode, r.color_mod, r.alpha_mod);
-	static_cast<SDLHardwareImage*>(r.image)->renderSelf(renderer, &src, &_dest);
+	SDL_Texture *surface = static_cast<SDLHardwareImage *>(r.image)->surface;
 
-	return 0;
+	if (r.blend_mode == Renderable::BLEND_ADD) {
+		SDL_SetTextureBlendMode(surface, SDL_BLENDMODE_ADD);
+	}
+	else { // Renderable::BLEND_NORMAL
+		SDL_SetTextureBlendMode(surface, SDL_BLENDMODE_BLEND);
+	}
+
+	SDL_SetTextureColorMod(surface, r.color_mod.r, r.color_mod.g, r.color_mod.b);
+	SDL_SetTextureAlphaMod(surface, r.alpha_mod);
+
+	return SDL_RenderCopy(renderer, surface, &src, &_dest);
 }
 
 int SDLHardwareRenderDevice::render(Sprite *r) {
@@ -893,15 +488,18 @@ int SDLHardwareRenderDevice::render(Sprite *r) {
     SDL_Rect dest = m_dest;
 	SDL_SetRenderTarget(renderer, texture);
 
-	Image *img = r->getGraphics();
-	static_cast<SDLHardwareImage*>(img)->setBlendModeAndColorMod(Renderable::BLEND_NORMAL, r->color_mod, r->alpha_mod);
-	static_cast<SDLHardwareImage*>(img)->renderSelf(renderer, &src, &dest);
+	SDL_Texture *surface = static_cast<SDLHardwareImage *>(r->getGraphics())->surface;
+	SDL_SetTextureColorMod(surface, r->color_mod.r, r->color_mod.g, r->color_mod.b);
+	SDL_SetTextureAlphaMod(surface, r->alpha_mod);
 
-	return 0;
+	return SDL_RenderCopy(renderer, static_cast<SDLHardwareImage *>(r->getGraphics())->surface, &src, &dest);
 }
 
 int SDLHardwareRenderDevice::renderToImage(Image* src_image, Rect& src, Image* dest_image, Rect& dest) {
 	if (!src_image || !dest_image)
+		return -1;
+
+	if (SDL_SetRenderTarget(renderer, static_cast<SDLHardwareImage *>(dest_image)->surface) != 0)
 		return -1;
 
 	dest.w = src.w;
@@ -909,14 +507,15 @@ int SDLHardwareRenderDevice::renderToImage(Image* src_image, Rect& src, Image* d
     SDL_Rect _src = src;
     SDL_Rect _dest = dest;
 
-	// Delegate to the destination image, which sets up its own render target(s)
-	// (single texture or tile grid) and applies blend/color-mod from the source.
-	static_cast<SDLHardwareImage*>(dest_image)->renderInto(renderer, src_image, &_src, &_dest);
-
+	SDL_SetTextureBlendMode(static_cast<SDLHardwareImage *>(dest_image)->surface, SDL_BLENDMODE_BLEND);
+	SDL_RenderCopy(renderer, static_cast<SDLHardwareImage *>(src_image)->surface, &_src, &_dest);
+	SDL_SetRenderTarget(renderer, NULL);
 	return 0;
 }
 
 Image * SDLHardwareRenderDevice::renderTextToImage(FontStyle* font_style, const std::string& text, const Color& color, bool blended) {
+	SDLHardwareImage *image = new SDLHardwareImage(this, renderer);
+
 	SDL_Surface *cleanup;
 
 	if (blended) {
@@ -927,24 +526,12 @@ Image * SDLHardwareRenderDevice::renderTextToImage(FontStyle* font_style, const 
 	}
 
 	if (cleanup) {
-		int w = cleanup->w;
-		int h = cleanup->h;
-		SDLHardwareImage *image = new SDLHardwareImage(this, renderer, w, h);
-
-		image->tile_w = w;
-		image->tile_h = h;
-		image->tile_cols = 1;
-		image->tile_rows = 1;
-		image->tiles.resize(1, NULL);
-		image->tiles[0] = SDL_CreateTextureFromSurface(renderer, cleanup);
+		image->surface = SDL_CreateTextureFromSurface(renderer, cleanup);
 		SDL_FreeSurface(cleanup);
-
-		if (image->tiles[0]) {
-			return image;
-		}
-		delete image;
+		return image;
 	}
 
+	delete image;
 	return NULL;
 }
 
@@ -1024,45 +611,22 @@ void SDLHardwareRenderDevice::destroyContext() {
  * create blank surface
  */
 Image *SDLHardwareRenderDevice::createImage(int width, int height) {
-	SDLHardwareImage *image = new SDLHardwareImage(this, renderer, width, height);
-	if (!image) return NULL;
 
-	if (width <= 0 || height <= 0)
-		return image;
+	SDLHardwareImage *image = new SDLHardwareImage(this, renderer);
 
-	SDL_RendererInfo info;
-	int max_w = width;
-	int max_h = height;
-	if (SDL_GetRendererInfo(renderer, &info) == 0) {
-		if (info.max_texture_width > 0) max_w = info.max_texture_width;
-		if (info.max_texture_height > 0) max_h = info.max_texture_height;
-	}
-
-	image->tile_w = (width > max_w) ? max_w : width;
-	image->tile_h = (height > max_h) ? max_h : height;
-	image->tile_cols = (width + image->tile_w - 1) / image->tile_w;
-	image->tile_rows = (height + image->tile_h - 1) / image->tile_h;
-
-	image->tiles.resize(image->tile_cols * image->tile_rows, NULL);
-
-	for (int row = 0; row < image->tile_rows; row++) {
-		for (int col = 0; col < image->tile_cols; col++) {
-			int idx = (row * image->tile_cols) + col;
-			image->tiles[idx] = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888,
-			                                       SDL_TEXTUREACCESS_TARGET,
-			                                       image->tile_w, image->tile_h);
-
-			if (image->tiles[idx] == NULL) {
-				Utils::logError("SDLHardwareRenderDevice: SDL_CreateTexture failed for tile (%d, %d): %s",
-				                col, row, SDL_GetError());
-			}
-			else {
-				SDL_SetRenderTarget(renderer, image->tiles[idx]);
-				SDL_SetTextureBlendMode(image->tiles[idx], SDL_BLENDMODE_BLEND);
-				SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
+	if (width > 0 && height > 0) {
+		image->surface = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_TARGET, width, height);
+		if(image->surface == NULL) {
+			Utils::logError("SDLHardwareRenderDevice: SDL_CreateTexture failed: %s", SDL_GetError());
+			delete image;
+			image = NULL;
+		}
+		else {
+				SDL_SetRenderTarget(renderer, image->surface);
+				SDL_SetTextureBlendMode(image->surface, SDL_BLENDMODE_BLEND);
+				SDL_SetRenderDrawColor(renderer, 0,0,0,0);
 				SDL_RenderClear(renderer);
 				SDL_SetRenderTarget(renderer, NULL);
-			}
 		}
 	}
 
@@ -1101,8 +665,13 @@ Image *SDLHardwareRenderDevice::loadImage(const std::string& filename, int error
 	if (img != NULL) return img;
 
 	// load image
-	SDL_Surface *loaded_surface = IMG_Load(mods->locate(filename).c_str());
-	if (!loaded_surface) {
+	SDLHardwareImage *image = new SDLHardwareImage(this, renderer);
+	if (!image) return NULL;
+
+	image->surface = IMG_LoadTexture(renderer, mods->locate(filename).c_str());
+
+	if(image->surface == NULL) {
+		delete image;
 		if (error_type != ERROR_NONE)
 			Utils::logError("SDLHardwareRenderDevice: Couldn't load image: '%s'. %s", filename.c_str(), IMG_GetError());
 
@@ -1114,38 +683,6 @@ Image *SDLHardwareRenderDevice::loadImage(const std::string& filename, int error
 
 		return NULL;
 	}
-
-	SDL_Texture *tex = SDL_CreateTextureFromSurface(renderer, loaded_surface);
-	SDL_FreeSurface(loaded_surface);
-
-	if (!tex) {
-		if (error_type != ERROR_NONE)
-			Utils::logError("SDLHardwareRenderDevice: Couldn't load image: '%s'. %s", filename.c_str(), IMG_GetError());
-
-		if (error_type == ERROR_EXIT) {
-			Utils::logErrorDialog("SDLHardwareRenderDevice: Couldn't load image: '%s'.\n%s", filename.c_str(), IMG_GetError());
-			mods->resetModConfig();
-			Utils::Exit(1);
-		}
-
-		return NULL;
-	}
-
-	int w, h;
-	SDL_QueryTexture(tex, NULL, NULL, &w, &h);
-
-	SDLHardwareImage *image = new SDLHardwareImage(this, renderer, w, h);
-	if (!image) {
-		SDL_DestroyTexture(tex);
-		return NULL;
-	}
-
-	image->tile_w = w;
-	image->tile_h = h;
-	image->tile_cols = 1;
-	image->tile_rows = 1;
-	image->tiles.resize(1, NULL);
-	image->tiles[0] = tex;
 
 	// store image to cache
 	cacheStore(filename, image);
@@ -1259,38 +796,30 @@ void SDLHardwareRenderDevice::loadQueuedImages() {
 	SDL_DestroyCond(job.all_done);
 
 	for (size_t i = 0; i < image_queue.size(); ++i) {
+		SDLHardwareImage *image = new SDLHardwareImage(this, renderer);
+		if (!image) return;
+
 		if (image_queue[i].surface) {
-			SDL_Surface *surf = static_cast<SDL_Surface*>(image_queue[i].surface);
-			int w = surf->w;
-			int h = surf->h;
-			SDLHardwareImage *image = new SDLHardwareImage(this, renderer, w, h);
-			if (!image) return;
-
-			image->tile_w = w;
-			image->tile_h = h;
-			image->tile_cols = 1;
-			image->tile_rows = 1;
-			image->tiles.resize(1, NULL);
-			image->tiles[0] = SDL_CreateTextureFromSurface(renderer, surf);
-			SDL_FreeSurface(surf);
+			image->surface = SDL_CreateTextureFromSurface(renderer, static_cast<SDL_Surface*>(image_queue[i].surface));
+			SDL_FreeSurface(static_cast<SDL_Surface*>(image_queue[i].surface));
 			image_queue[i].surface = NULL;
+		}
 
-			if (image->tiles[0] == NULL) {
-				delete image;
-				if (image_queue[i].error_type != ERROR_NONE)
-					Utils::logError("SDLHardwareRenderDevice: Couldn't load image: '%s'. %s", image_queue[i].filename.c_str(), IMG_GetError());
+		if(image->surface == NULL) {
+			delete image;
+			if (image_queue[i].error_type != ERROR_NONE)
+				Utils::logError("SDLHardwareRenderDevice: Couldn't load image: '%s'. %s", image_queue[i].filename.c_str(), IMG_GetError());
 
-				if (image_queue[i].error_type == ERROR_EXIT) {
-					Utils::logErrorDialog("SDLHardwareRenderDevice: Couldn't load image: '%s'.\n%s", image_queue[i].filename.c_str(), IMG_GetError());
-					mods->resetModConfig();
-					Utils::Exit(1);
-				}
+			if (image_queue[i].error_type == ERROR_EXIT) {
+				Utils::logErrorDialog("SDLHardwareRenderDevice: Couldn't load image: '%s'.\n%s", image_queue[i].filename.c_str(), IMG_GetError());
+				mods->resetModConfig();
+				Utils::Exit(1);
 			}
-			else {
-				// store image to cache
-				cacheStore(image_queue[i].filename, image);
-				image_queue_cleanup.push_back(static_cast<Image*>(image));
-			}
+		}
+		else {
+			// store image to cache
+			cacheStore(image_queue[i].filename, image);
+			image_queue_cleanup.push_back(static_cast<Image*>(image));
 		}
 	}
 
@@ -1321,4 +850,3 @@ int SDLHardwareRenderDevice::imageLoadWorker(void* data) {
 	}
 	return 0;
 }
-

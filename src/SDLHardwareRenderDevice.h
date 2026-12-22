@@ -38,8 +38,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 
 class SDLHardwareImage : public Image {
 public:
-	SDLHardwareImage(RenderDevice *device, SDL_Renderer *_renderer,
-	                 int width, int height);
+	SDLHardwareImage(RenderDevice *device, SDL_Renderer *_renderer);
 	virtual ~SDLHardwareImage();
 	int getWidth() const;
 	int getHeight() const;
@@ -54,35 +53,21 @@ public:
 	Image* resize(int width, int height);
 
 	SDL_Renderer *renderer;
-	std::vector<SDL_Texture*> tiles;
-	int tile_cols;
-	int tile_rows;
-	int tile_w;
-	int tile_h;
-	int logical_width;
-	int logical_height;
-
-private:
-	friend class SDLHardwareRenderDevice;
-
-	void renderSelf(SDL_Renderer *renderer, SDL_Rect *src, SDL_Rect *dest);
-	void renderInto(SDL_Renderer *renderer, Image *src_image,
-	                SDL_Rect *src, SDL_Rect *dest);
-	void setBlendModeAndColorMod(uint8_t blend_mode, const Color& color_mod, uint8_t alpha_mod);
-
-	enum {
-		PIXEL_BATCH_NONE = 0,
-		PIXEL_BATCH_ALL = 1,
-		PIXEL_BATCH_AREA = 2,
-	};
-
-	int getTileIndex(int tile_col, int tile_row) const;
-	void drawPixelSingle(int x, int y, const Color& color);
-	void drawPixelBatch(int x, int y, const Color& color);
+	SDL_Texture *surface;
 
 	SDL_Surface *pixel_batch_surface;
 	int pixel_batch_type;
 	Rect pixel_batch_area;
+
+private:
+	 enum {
+		 PIXEL_BATCH_NONE = 0,
+		 PIXEL_BATCH_ALL = 1,
+		 PIXEL_BATCH_AREA = 2,
+	};
+
+	void drawPixelSingle(int x, int y, const Color& color);
+	void drawPixelBatch(int x, int y, const Color& color);
 };
 
 class SDLHardwareRenderDevice : public RenderDevice {
@@ -128,8 +113,6 @@ private:
 	SDL_Surface* titlebar_icon;
 	char* title;
 	Color background_color;
-	int max_texture_w;
-	int max_texture_h;
 
 	/* Stores the system gamma levels so they can be restored later */
 	uint16_t gamma_r[256];
