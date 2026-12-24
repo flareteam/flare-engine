@@ -532,7 +532,7 @@ void PowerManager::loadPowers() {
 				}
 			}
 
-			if (!item_stack.empty()) {
+			if (item_stack.item > 0) {
 				pri.id = item_stack.item;
 				pri.quantity = item_stack.quantity;
 				power->required_items.push_back(pri);
@@ -555,7 +555,7 @@ void PowerManager::loadPowers() {
 				}
 			}
 
-			if (!item_stack.empty()) {
+			if (item_stack.item > 0) {
 				// a maximum of 1 equipped item can be consumed at a time
 				if (item_stack.quantity > 1) {
 					infile.error("PowerManager: Only 1 equipped item can be consumed at a time.");
