@@ -69,6 +69,7 @@ Translations
 (sk) Slovak by Miro Jánošík, MiroslavR, Eliška Žillová
 (sv) Swedish by Andreas Berheim Brudin, Kevin Setterborn, Daniel Nylander
 (th_TH) Thai (Thailand) by Pattaraporn Tripiyaratana
+(tr) Turkish by Burak Çetingöz
 (uk) Ukrainian by Igor Paliychuk, Denis Lysenko, Микола Франчук, Sergiy Borodych
 (vi) Vietnamese by Nguyễn Gia Phong, Đoàn Mỹ
 (zh) Chinese by lonsine, dumaosen, Issac Zhang, Li Yang
