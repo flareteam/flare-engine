@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 08:42+\n"
+"POT-Creation-Date: 2026-12-19 21:02+\n"
 "PO-Revision-Date: 2018-03-28 19:16+0000\n"
 "Last-Translator: MiroslavR <miroslavr256@gmail.com>, 2019\n"
 "Language-Team: Slovak (https://app.transifex.com/flareorg/teams/84925/sk/)\n"
@@ -71,30 +71,26 @@ msgstr "Hlavní programátori"
 msgid "Programmers"
 msgstr "Programátori"
 
-#: ../cutscenes/credits_engine.txt:51
-msgid "Default Art"
-msgstr "Predvolená grafika"
-
-#: ../cutscenes/credits_engine.txt:56
+#: ../cutscenes/credits_engine.txt:59
 msgid "Translators"
 msgstr "Prekladatelia"
 
-#: ../cutscenes/credits_engine.txt:142
+#: ../cutscenes/credits_engine.txt:145
 msgid "Distributors"
 msgstr "Distribútori"
 
-#: ../cutscenes/credits_engine.txt:151
+#: ../cutscenes/credits_engine.txt:154
 msgid "Special Thanks"
 msgstr "Špeciálne poďakovanie"
 
-#: ../cutscenes/credits_engine.txt:155
+#: ../cutscenes/credits_engine.txt:158
 msgid "For giving constant feedback and testing:"
 msgstr "Za pravidelné poskytovanie spätnej väzby a testovanie:"
 
-#: ../cutscenes/credits_engine.txt:157
+#: ../cutscenes/credits_engine.txt:160
 msgid "The community at OpenGameArt"
 msgstr "Komunita OpenGameArt"
 
-#: ../cutscenes/credits_engine.txt:161
+#: ../cutscenes/credits_engine.txt:164
 msgid "For Tiled and the Flare map exporter:"
 msgstr "Za nástroj Tiled a exportér máp Flare:"

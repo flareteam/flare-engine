@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 08:42+\n"
+"POT-Creation-Date: 2026-12-19 21:02+\n"
 "PO-Revision-Date: 2018-03-28 19:16+0000\n"
 "Last-Translator: igorko <mansonigor@gmail.com>, 2018\n"
 "Language-Team: Ukrainian (https://app.transifex.com/flareorg/teams/84925/uk/)\n"
@@ -73,30 +73,26 @@ msgstr "Провідні програмісти"
 msgid "Programmers"
 msgstr "Програмісти"
 
-#: ../cutscenes/credits_engine.txt:51
-msgid "Default Art"
-msgstr "Базова графіка"
-
-#: ../cutscenes/credits_engine.txt:56
+#: ../cutscenes/credits_engine.txt:59
 msgid "Translators"
 msgstr "Перекладачі"
 
-#: ../cutscenes/credits_engine.txt:142
+#: ../cutscenes/credits_engine.txt:145
 msgid "Distributors"
 msgstr "Розповсюджувачі"
 
-#: ../cutscenes/credits_engine.txt:151
+#: ../cutscenes/credits_engine.txt:154
 msgid "Special Thanks"
 msgstr "Особлива подяка"
 
-#: ../cutscenes/credits_engine.txt:155
+#: ../cutscenes/credits_engine.txt:158
 msgid "For giving constant feedback and testing:"
 msgstr "За постійні відгуки і тестування:"
 
-#: ../cutscenes/credits_engine.txt:157
+#: ../cutscenes/credits_engine.txt:160
 msgid "The community at OpenGameArt"
 msgstr "Спільноті OpenGameArt"
 
-#: ../cutscenes/credits_engine.txt:161
+#: ../cutscenes/credits_engine.txt:164
 msgid "For Tiled and the Flare map exporter:"
 msgstr "За Tiled і експортер карт Flare:"

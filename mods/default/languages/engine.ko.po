@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-23 12:01-0400\n"
+"POT-Creation-Date: 2026-12-19 21:02-0500\n"
 "PO-Revision-Date: 2018-03-28 19:16+0000\n"
 "Last-Translator: ks k, 2026\n"
 "Language-Team: Korean (https://app.transifex.com/flareorg/teams/84925/ko/)\n"
@@ -44,62 +44,62 @@ msgstr "능력창을 통해서 하나 이상의 능력을 얻을 수 있습니�
 msgid "You are defeated."
 msgstr "패배했습니다."
 
-#: ../../../src/Avatar.cpp:1062
+#: ../../../src/Avatar.cpp:1072
 msgid "Transformation expired. You have been moved back to a safe place."
 msgstr "변신이 끝났습니다. 안전한 장소로 이동되었습니다."
 
-#: ../../../src/CampaignManager.cpp:155
+#: ../../../src/CampaignManager.cpp:180
 #, c-format
 msgid "%d %s removed."
 msgstr "%d %s 이(가) 제거되었습니다."
 
-#: ../../../src/CampaignManager.cpp:174
+#: ../../../src/CampaignManager.cpp:199
 #, c-format
 msgid "%s x%d removed."
 msgstr "%s x%d 이(가) 제거되었습니다."
 
-#: ../../../src/CampaignManager.cpp:176
+#: ../../../src/CampaignManager.cpp:201
 #, c-format
 msgid "%s removed."
 msgstr "%s이(가) 제거되었습니다. "
 
-#: ../../../src/CampaignManager.cpp:190
+#: ../../../src/CampaignManager.cpp:215
 #, c-format
 msgid "You receive %d %s."
 msgstr "%d%s을(를) 얻었습니다."
 
-#: ../../../src/CampaignManager.cpp:194
+#: ../../../src/CampaignManager.cpp:219
 #, c-format
 msgid "You receive %s x%d."
 msgstr "%s x%d을(를) 얻었습니다."
 
-#: ../../../src/CampaignManager.cpp:196
+#: ../../../src/CampaignManager.cpp:221
 #, c-format
 msgid "You receive %s."
 msgstr "%s을(를) 얻었습니다."
 
-#: ../../../src/CampaignManager.cpp:221
+#: ../../../src/CampaignManager.cpp:246
 #, c-format
 msgid "You receive %d XP."
 msgstr "%d 경험치를 얻었습니다."
 
-#: ../../../src/CampaignManager.cpp:231
+#: ../../../src/CampaignManager.cpp:256
 msgid "HP restored."
 msgstr "체력이 회복되었습니다."
 
-#: ../../../src/CampaignManager.cpp:235
+#: ../../../src/CampaignManager.cpp:260
 msgid "MP restored."
 msgstr "마력이 회복되었습니다."
 
-#: ../../../src/CampaignManager.cpp:240
+#: ../../../src/CampaignManager.cpp:265
 msgid "HP and MP restored."
 msgstr "체력과 마력이 회복되었습니다."
 
-#: ../../../src/CampaignManager.cpp:244
+#: ../../../src/CampaignManager.cpp:269
 msgid "Negative effects removed."
 msgstr "디버프 효과가 해제되었습니다."
 
-#: ../../../src/CampaignManager.cpp:250
+#: ../../../src/CampaignManager.cpp:275
 msgid "HP and MP restored, negative effects removed"
 msgstr "체력과 마력이 회복되고, 디버프 효과가 해제되었습니다."
 
@@ -123,50 +123,50 @@ msgstr ""
 "\n"
 "SDL 소프트웨어 렌더러보다 빠른 경우가 많은 기본 렌더러입니다."
 
-#: ../../../src/EffectManager.cpp:503 ../../../src/EffectManager.cpp:507
-#: ../../../src/EffectManager.cpp:511 ../../../src/EffectManager.cpp:515
-#: ../../../src/EffectManager.cpp:519 ../../../src/Entity.cpp:557
-#: ../../../src/Entity.cpp:571 ../../../src/Entity.cpp:586
-#: ../../../src/Entity.cpp:604
+#: ../../../src/EffectManager.cpp:534 ../../../src/EffectManager.cpp:538
+#: ../../../src/EffectManager.cpp:542 ../../../src/EffectManager.cpp:546
+#: ../../../src/EffectManager.cpp:550 ../../../src/Entity.cpp:547
+#: ../../../src/Entity.cpp:561 ../../../src/Entity.cpp:576
+#: ../../../src/Entity.cpp:594
 msgid "Resist"
 msgstr "저항하다"
 
-#: ../../../src/EngineSettings.cpp:708
+#: ../../../src/EngineSettings.cpp:765
 msgid "Adventurer"
 msgstr "모험가"
 
-#: ../../../src/EngineSettings.cpp:881 ../../../src/Stats.cpp:81
+#: ../../../src/EngineSettings.cpp:940 ../../../src/Stats.cpp:81
 #, c-format
 msgid "%s (Min.)"
 msgstr "%s (최소.)"
 
-#: ../../../src/EngineSettings.cpp:884 ../../../src/Stats.cpp:88
+#: ../../../src/EngineSettings.cpp:943 ../../../src/Stats.cpp:88
 #, c-format
 msgid "%s (Max.)"
 msgstr "%s (최대.)"
 
-#: ../../../src/EngineSettings.cpp:887
+#: ../../../src/EngineSettings.cpp:946
 #, c-format
 msgid "Resist Damage (%s)"
 msgstr "저항 피해 (%s)"
 
-#: ../../../src/Entity.cpp:520
+#: ../../../src/Entity.cpp:510
 msgid "miss"
 msgstr "실패"
 
-#: ../../../src/Entity.cpp:563 ../../../src/PowerManager.cpp:1581
-#: ../../../src/StatBlock.cpp:1162 ../../../src/StatBlock.cpp:1169
+#: ../../../src/Entity.cpp:553 ../../../src/PowerManager.cpp:1644
+#: ../../../src/StatBlock.cpp:1245 ../../../src/StatBlock.cpp:1255
 #, c-format
 msgid "+%s HP"
 msgstr "체력 +%s"
 
-#: ../../../src/Entity.cpp:577 ../../../src/StatBlock.cpp:1176
-#: ../../../src/StatBlock.cpp:1183
+#: ../../../src/Entity.cpp:567 ../../../src/StatBlock.cpp:1265
+#: ../../../src/StatBlock.cpp:1275
 #, c-format
 msgid "+%s MP"
 msgstr "마나 +%s"
 
-#: ../../../src/EventManager.cpp:1013
+#: ../../../src/EventManager.cpp:1014
 msgid "Unknown destination"
 msgstr "알려지지 않은 장소"
 
@@ -174,79 +174,79 @@ msgstr "알려지지 않은 장소"
 msgid "Loading..."
 msgstr "로딩중..."
 
-#: ../../../src/GameStateLoad.cpp:97
+#: ../../../src/GameStateLoad.cpp:100
 msgid "Delete this save?"
 msgstr "현재 세이브가 삭제되었습니다."
 
-#: ../../../src/GameStateLoad.cpp:98 ../../../src/GameStateTitle.cpp:195
-#: ../../../src/MenuConfig.cpp:263
+#: ../../../src/GameStateLoad.cpp:101 ../../../src/GameStateTitle.cpp:200
+#: ../../../src/MenuConfig.cpp:267
 msgid "No"
 msgstr "아니오"
 
-#: ../../../src/GameStateLoad.cpp:99 ../../../src/GameStateTitle.cpp:196
-#: ../../../src/MenuConfig.cpp:264
+#: ../../../src/GameStateLoad.cpp:102 ../../../src/GameStateTitle.cpp:201
+#: ../../../src/MenuConfig.cpp:268
 msgid "Yes"
 msgstr "예"
 
-#: ../../../src/GameStateLoad.cpp:102
+#: ../../../src/GameStateLoad.cpp:105
 msgid "Exit to Title"
 msgstr "타이틀로 나가기"
 
-#: ../../../src/GameStateLoad.cpp:105
+#: ../../../src/GameStateLoad.cpp:108
 msgid "New Game"
 msgstr "게임 새로 시작하기"
 
-#: ../../../src/GameStateLoad.cpp:109 ../../../src/GameStateLoad.cpp:856
+#: ../../../src/GameStateLoad.cpp:112 ../../../src/GameStateLoad.cpp:873
 msgid "Choose a Slot"
 msgstr "슬롯 선택하기"
 
-#: ../../../src/GameStateLoad.cpp:113
+#: ../../../src/GameStateLoad.cpp:116
 msgid "Delete Save"
 msgstr "세이브파일을 삭제"
 
-#: ../../../src/GameStateLoad.cpp:245 ../../../src/MenuStash.cpp:81
+#: ../../../src/GameStateLoad.cpp:248 ../../../src/MenuStash.cpp:81
 #: ../../../src/MenuStash.cpp:170
 msgid "Stash"
 msgstr "숨기는 장소"
 
-#: ../../../src/GameStateLoad.cpp:288 ../../../src/MenuStash.cpp:181
+#: ../../../src/GameStateLoad.cpp:291 ../../../src/MenuStash.cpp:181
 #: ../../../src/MenuStash.cpp:195
 msgid "Private"
 msgstr "개인 소유"
 
-#: ../../../src/GameStateLoad.cpp:829 ../../../src/GameStateLoad.cpp:850
-msgid "Enable a story mod to continue"
-msgstr "계속하기 위해 스토리 모드 선택"
-
-#: ../../../src/GameStateLoad.cpp:845
+#: ../../../src/GameStateLoad.cpp:778 ../../../src/GameStateLoad.cpp:862
 msgid "Load Game"
 msgstr "게임 불러오기"
 
-#: ../../../src/GameStateLoad.cpp:967
+#: ../../../src/GameStateLoad.cpp:846 ../../../src/GameStateLoad.cpp:867
+msgid "Enable a story mod to continue"
+msgstr "계속하기 위해 스토리 모드 선택"
+
+#: ../../../src/GameStateLoad.cpp:984
 msgid "Entering game world..."
 msgstr "게임 월드로 들어가는 중..."
 
-#: ../../../src/GameStateLoad.cpp:970
+#: ../../../src/GameStateLoad.cpp:987
 msgid "Loading saved game..."
 msgstr "저장된 게임 불러오는 중..."
 
-#: ../../../src/GameStateLoad.cpp:1003
+#: ../../../src/GameStateLoad.cpp:1022
 msgid "Invalid save"
 msgstr "손상된 세이브"
 
-#: ../../../src/GameStateLoad.cpp:1027 ../../../src/ItemManager.cpp:1385
-#: ../../../src/MenuPowers.cpp:956 ../../../src/MenuPowers.cpp:1337
-#: ../../../src/MenuPowers.cpp:1817
+#: ../../../src/GameStateLoad.cpp:1046 ../../../src/ItemManager.cpp:1438
+#: ../../../src/MenuPowers.cpp:980 ../../../src/MenuPowers.cpp:1368
+#: ../../../src/MenuPowers.cpp:1833
 #, c-format
 msgid "Level %d"
 msgstr "레벨 %d"
 
-#: ../../../src/GameStateLoad.cpp:1069
+#: ../../../src/GameStateLoad.cpp:1088
 msgid "#"
 msgstr "#"
 
-#: ../../../src/GameStateNew.cpp:71 ../../../src/GameStateTitle.cpp:140
-#: ../../../src/MenuConfig.cpp:275 ../../../src/SDLInputState.cpp:914
+#: ../../../src/GameStateNew.cpp:71 ../../../src/GameStateTitle.cpp:145
+#: ../../../src/MenuConfig.cpp:279 ../../../src/SDLInputState.cpp:1383
 msgid "Cancel"
 msgstr "취소"
 
@@ -274,35 +274,35 @@ msgstr "부활할 수 없는 죽음?"
 msgid "Choose a Class"
 msgstr "직업을 선택하세요"
 
-#: ../../../src/GameStateTitle.cpp:113
+#: ../../../src/GameStateTitle.cpp:117
 msgid "Play Game"
 msgstr "게임 플레이"
 
-#: ../../../src/GameStateTitle.cpp:116 ../../../src/MenuMiniMap.cpp:159
+#: ../../../src/GameStateTitle.cpp:120 ../../../src/MenuMiniMap.cpp:159
 msgid "Configuration"
 msgstr "설정"
 
-#: ../../../src/GameStateTitle.cpp:119
+#: ../../../src/GameStateTitle.cpp:123
 msgid "Credits"
 msgstr "개발진"
 
-#: ../../../src/GameStateTitle.cpp:122
+#: ../../../src/GameStateTitle.cpp:126 ../../../src/GameStateTitle.cpp:139
 msgid "Exit Game"
 msgstr "게임 나가기"
 
-#: ../../../src/GameStateTitle.cpp:138
+#: ../../../src/GameStateTitle.cpp:143
 msgid "Enable a core mod to continue"
 msgstr "계속하기 위해 코어 모드 활성화"
 
-#: ../../../src/GameStateTitle.cpp:139 ../../../src/MenuConfig.cpp:443
+#: ../../../src/GameStateTitle.cpp:144 ../../../src/MenuConfig.cpp:469
 msgid "Mods"
 msgstr "수정"
 
-#: ../../../src/GameStateTitle.cpp:156 ../../../src/MenuConfig.cpp:486
+#: ../../../src/GameStateTitle.cpp:161 ../../../src/MenuConfig.cpp:513
 msgid "Language"
 msgstr "언어"
 
-#: ../../../src/GameStateTitle.cpp:194
+#: ../../../src/GameStateTitle.cpp:199
 msgid "Use mouse to move player?"
 msgstr "마우스로 플레이어를 이동시킬까요?"
 
@@ -311,267 +311,284 @@ msgstr "마우스로 플레이어를 이동시킬까요?"
 msgid "%s FPS"
 msgstr "%s FPS"
 
-#: ../../../src/ItemManager.cpp:982
+#: ../../../src/ItemManager.cpp:1009
 msgid "Unknown Item"
 msgstr "알 수 없는 아이템"
 
-#: ../../../src/ItemManager.cpp:1274 ../../../src/MenuPowers.cpp:1118
+#: ../../../src/ItemManager.cpp:1301 ../../../src/MenuPowers.cpp:1148
 #, c-format
 msgid "%s%% Speed"
 msgstr "%s%% 속도"
 
-#: ../../../src/ItemManager.cpp:1278 ../../../src/MenuPowers.cpp:1121
+#: ../../../src/ItemManager.cpp:1305 ../../../src/MenuPowers.cpp:1151
 #, c-format
 msgid "%s%% Attack Speed"
 msgstr "공격 속도 %s%%"
 
-#: ../../../src/ItemManager.cpp:1315
+#: ../../../src/ItemManager.cpp:1342
 #, c-format
 msgid "Requires %s"
 msgstr "%s 필요"
 
-#: ../../../src/ItemManager.cpp:1373
+#: ../../../src/ItemManager.cpp:1426
 msgid "Quest Item"
 msgstr "퀘스트 아이템"
 
-#: ../../../src/ItemManager.cpp:1398
+#: ../../../src/ItemManager.cpp:1451
 #, c-format
 msgid "Prevents use of slot: %s"
 msgstr "슬롯 사용 불가: %s"
 
-#: ../../../src/ItemManager.cpp:1406
+#: ../../../src/ItemManager.cpp:1459
 #, c-format
 msgid "Quality: %s"
 msgstr "퀄리티: %s"
 
-#: ../../../src/ItemManager.cpp:1422 ../../../src/MenuCharacter.cpp:415
+#: ../../../src/ItemManager.cpp:1481 ../../../src/MenuCharacter.cpp:416
 #: ../../../src/Stats.cpp:81 ../../../src/Stats.cpp:88
 msgid "Absorb"
 msgstr "흡수"
 
-#: ../../../src/ItemManager.cpp:1473 ../../../src/MenuPowers.cpp:1324
-#: ../../../src/MenuPowers.cpp:1327
+#: ../../../src/ItemManager.cpp:1521
+msgid "Unknown Property"
+msgstr ""
+
+#: ../../../src/ItemManager.cpp:1543 ../../../src/MenuPowers.cpp:1355
+#: ../../../src/MenuPowers.cpp:1358
 #, c-format
 msgid "Requires Level %d"
 msgstr "필요 레벨: %d"
 
-#: ../../../src/ItemManager.cpp:1485 ../../../src/MenuPowers.cpp:1316
-#: ../../../src/MenuPowers.cpp:1318
+#: ../../../src/ItemManager.cpp:1555 ../../../src/MenuPowers.cpp:1347
+#: ../../../src/MenuPowers.cpp:1349
 #, c-format
 msgid "Requires %s %d"
 msgstr "%s %d (이)가 필요"
 
-#: ../../../src/ItemManager.cpp:1496
+#: ../../../src/ItemManager.cpp:1566
 #, c-format
 msgid "Requires Class: %s"
 msgstr "필요 직업: %s"
 
-#: ../../../src/ItemManager.cpp:1517 ../../../src/ItemManager.cpp:1529
+#: ../../../src/ItemManager.cpp:1587 ../../../src/ItemManager.cpp:1599
 #, c-format
 msgid "Buy Price: %d %s"
 msgstr "구매 가격: %d %s"
 
-#: ../../../src/ItemManager.cpp:1519 ../../../src/ItemManager.cpp:1531
+#: ../../../src/ItemManager.cpp:1589 ../../../src/ItemManager.cpp:1601
 #, c-format
 msgid "Buy Price: %d %s each"
 msgstr "구매 가격: 각각 %d %s"
 
-#: ../../../src/ItemManager.cpp:1539
+#: ../../../src/ItemManager.cpp:1605
+msgid "Crafting requires:"
+msgstr ""
+
+#: ../../../src/ItemManager.cpp:1629
 #, c-format
 msgid "Sell Price: %d %s"
 msgstr "판매 가격: %d %s"
 
-#: ../../../src/ItemManager.cpp:1541
+#: ../../../src/ItemManager.cpp:1631
 #, c-format
 msgid "Sell Price: %d %s each"
 msgstr "판매 가격: 각각 %d %s"
 
-#: ../../../src/ItemManager.cpp:1552
+#: ../../../src/ItemManager.cpp:1642
 msgid "Set:"
 msgstr "세트 장비:"
 
-#: ../../../src/ItemManager.cpp:1584 ../../../src/MenuPowers.cpp:1376
+#: ../../../src/ItemManager.cpp:1674 ../../../src/MenuPowers.cpp:1407
 msgid "Tap icon again for more options"
 msgstr "더 많은 옵션을 위해 아이콘을 다시 선택하세요"
 
-#: ../../../src/ItemManager.cpp:1616
+#: ../../../src/ItemManager.cpp:1691
 #, c-format
 msgid "Press [%s] to read"
 msgstr "읽으려면 [%s] 키를 누르세요"
 
-#: ../../../src/ItemManager.cpp:1619 ../../../src/MenuPowers.cpp:1406
+#: ../../../src/ItemManager.cpp:1694 ../../../src/MenuPowers.cpp:1420
 #, c-format
 msgid "Press [%s] to use"
 msgstr "사용하려면 [%s] 키를 누르세요"
 
-#: ../../../src/ItemManager.cpp:1623 ../../../src/MenuPowers.cpp:1410
+#: ../../../src/ItemManager.cpp:1698 ../../../src/MenuPowers.cpp:1424
 #, c-format
 msgid "Press [%s] for more options"
 msgstr "더 많은 옵션을 위해 [%s]을/를 선택하세요"
 
-#: ../../../src/ItemStorage.cpp:483
+#: ../../../src/ItemStorage.cpp:514
 msgid "Sort by: Type"
 msgstr "정렬 기준: 유형"
 
-#: ../../../src/ItemStorage.cpp:485
+#: ../../../src/ItemStorage.cpp:516
 msgid "Sort by: Quality"
 msgstr "정렬 기준: 품질"
 
-#: ../../../src/ItemStorage.cpp:487
+#: ../../../src/ItemStorage.cpp:518
 msgid "Sort by: Level"
 msgstr "정렬 기준: 레벨"
 
-#: ../../../src/ItemStorage.cpp:489
+#: ../../../src/ItemStorage.cpp:520
 msgid "Sort by: Sell Price"
 msgstr "정렬 기준: 판매 가격"
 
-#: ../../../src/LootManager.cpp:107 ../../../src/LootManager.cpp:109
-#: ../../../src/LootManager.cpp:111 ../../../src/MenuConfig.cpp:492
+#: ../../../src/LootManager.cpp:112 ../../../src/LootManager.cpp:114
+#: ../../../src/LootManager.cpp:116 ../../../src/MenuConfig.cpp:519
 msgid "Loot tooltip visibility"
 msgstr "전리품 풍선도움말을 표시"
 
-#: ../../../src/LootManager.cpp:107 ../../../src/MenuConfig.cpp:356
-#: ../../../src/MenuConfig.cpp:361
+#: ../../../src/LootManager.cpp:112 ../../../src/MenuConfig.cpp:363
+#: ../../../src/MenuConfig.cpp:378
 msgid "Hidden"
 msgstr "숨겨진"
 
-#: ../../../src/LootManager.cpp:109 ../../../src/MenuConfig.cpp:354
-#: ../../../src/MenuConfig.cpp:411
+#: ../../../src/LootManager.cpp:114 ../../../src/MenuConfig.cpp:361
+#: ../../../src/MenuConfig.cpp:428 ../../../src/MenuConfig.cpp:431
 msgid "Default"
 msgstr "기본값"
 
-#: ../../../src/LootManager.cpp:111
+#: ../../../src/LootManager.cpp:116
 msgid "Show All"
 msgstr "전체 보기"
 
-#: ../../../src/MapRenderer.cpp:1766
+#: ../../../src/LootManager.cpp:589
+#, c-format
+msgid "Pick up: %s"
+msgstr ""
+
+#: ../../../src/MapRenderer.cpp:1423
+msgid "Activate"
+msgstr ""
+
+#: ../../../src/MapRenderer.cpp:1771
 msgid "Map Legend"
 msgstr "지도 범례"
 
-#: ../../../src/MapRenderer.cpp:1767
+#: ../../../src/MapRenderer.cpp:1772
 msgid "Start"
 msgstr "시작`"
 
-#: ../../../src/MapRenderer.cpp:1768 ../../../src/SDLInputState.cpp:676
-#: ../../../src/SDLInputState.cpp:706
+#: ../../../src/MapRenderer.cpp:1773 ../../../src/SDLInputState.cpp:728
+#: ../../../src/SDLInputState.cpp:758
 msgid "End"
 msgstr "엔드"
 
-#: ../../../src/MapRenderer.cpp:1769
+#: ../../../src/MapRenderer.cpp:1774
 msgid "Door"
 msgstr "문"
 
-#: ../../../src/MapRenderer.cpp:1770
+#: ../../../src/MapRenderer.cpp:1775
 msgid "Key"
 msgstr "열쇠"
 
-#: ../../../src/MenuActionBar.cpp:92 ../../../src/MenuCharacter.cpp:54
-#: ../../../src/SDLInputState.cpp:930
+#: ../../../src/MenuActionBar.cpp:94 ../../../src/MenuCharacter.cpp:55
+#: ../../../src/SDLInputState.cpp:1399
 msgid "Character"
 msgstr "캐릭터"
 
-#: ../../../src/MenuActionBar.cpp:93 ../../../src/MenuInventory.cpp:180
-#: ../../../src/MenuVendor.cpp:58 ../../../src/SDLInputState.cpp:931
+#: ../../../src/MenuActionBar.cpp:95 ../../../src/MenuInventory.cpp:180
+#: ../../../src/MenuVendor.cpp:64 ../../../src/SDLInputState.cpp:1400
 msgid "Inventory"
 msgstr "인벤토리"
 
-#: ../../../src/MenuActionBar.cpp:94 ../../../src/MenuPowers.cpp:160
-#: ../../../src/SDLInputState.cpp:932
+#: ../../../src/MenuActionBar.cpp:96 ../../../src/MenuPowers.cpp:174
+#: ../../../src/SDLInputState.cpp:1401
 msgid "Powers"
 msgstr "능력"
 
-#: ../../../src/MenuActionBar.cpp:95 ../../../src/MenuLog.cpp:72
-#: ../../../src/SDLInputState.cpp:933
+#: ../../../src/MenuActionBar.cpp:97 ../../../src/MenuLog.cpp:72
+#: ../../../src/SDLInputState.cpp:1402
 msgid "Log"
 msgstr "수행기록"
 
-#: ../../../src/MenuActionBar.cpp:251 ../../../src/MenuActionBar.cpp:258
-#: ../../../src/MenuActionBar.cpp:261 ../../../src/MenuActionBar.cpp:267
+#: ../../../src/MenuActionBar.cpp:257 ../../../src/MenuActionBar.cpp:264
+#: ../../../src/MenuActionBar.cpp:267 ../../../src/MenuActionBar.cpp:273
 #, c-format
 msgid "Hotkey: %s"
 msgstr "단축키: %s"
 
-#: ../../../src/MenuActionBar.cpp:668
+#: ../../../src/MenuActionBar.cpp:686
 msgid "Not enough MP."
 msgstr "마력이 부족합니다."
 
-#: ../../../src/MenuActiveEffects.cpp:230
+#: ../../../src/MenuActiveEffects.cpp:260
 msgid "Remaining:"
 msgstr "남음:"
 
-#: ../../../src/MenuCharacter.cpp:73 ../../../src/MenuCharacter.cpp:78
+#: ../../../src/MenuCharacter.cpp:74 ../../../src/MenuCharacter.cpp:79
 msgid "Name"
 msgstr "이름"
 
-#: ../../../src/MenuCharacter.cpp:74 ../../../src/MenuCharacter.cpp:79
+#: ../../../src/MenuCharacter.cpp:75 ../../../src/MenuCharacter.cpp:80
 msgid "Level"
 msgstr "레벨"
 
-#: ../../../src/MenuCharacter.cpp:314
+#: ../../../src/MenuCharacter.cpp:315
 #, c-format
 msgid "Available stat points: %d"
 msgstr "필요한 스텟 포인트: %d"
 
-#: ../../../src/MenuCharacter.cpp:326
+#: ../../../src/MenuCharacter.cpp:327
 msgid "Core Stats"
 msgstr "기본 능력치들"
 
-#: ../../../src/MenuCharacter.cpp:360
+#: ../../../src/MenuCharacter.cpp:361
 msgid "Offensive Stats"
 msgstr "공격 능력치들"
 
-#: ../../../src/MenuCharacter.cpp:375
+#: ../../../src/MenuCharacter.cpp:376
 #, c-format
 msgid "Elemental Damage (%s)"
 msgstr "기본 데미지 (%s)"
 
-#: ../../../src/MenuCharacter.cpp:409
+#: ../../../src/MenuCharacter.cpp:410
 msgid "Defensive Stats"
 msgstr "방어 능력치들"
 
-#: ../../../src/MenuCharacter.cpp:458
+#: ../../../src/MenuCharacter.cpp:459
 msgid "Miscellaneous Stats"
 msgstr "기타 능력치들"
 
-#: ../../../src/MenuCharacter.cpp:478
+#: ../../../src/MenuCharacter.cpp:479
 msgid "Movement Speed"
 msgstr "이동 속도"
 
-#: ../../../src/MenuCharacter.cpp:485
+#: ../../../src/MenuCharacter.cpp:486
 msgid "Attack Speed"
 msgstr "공격 속도"
 
-#: ../../../src/MenuCharacter.cpp:496 ../../../src/MenuStatBar.cpp:179
+#: ../../../src/MenuCharacter.cpp:497 ../../../src/MenuStatBar.cpp:184
 #, c-format
 msgid "XP: %lu"
 msgstr "XP: %lu"
 
-#: ../../../src/MenuCharacter.cpp:498
+#: ../../../src/MenuCharacter.cpp:499
 #, c-format
 msgid "Next: %lu"
 msgstr "다음: %lu"
 
-#: ../../../src/MenuCharacter.cpp:526 ../../../src/MenuCharacter.cpp:541
-#: ../../../src/MenuCharacter.cpp:549 ../../../src/MenuCharacter.cpp:560
-#: ../../../src/MenuCharacter.cpp:574 ../../../src/MenuCharacter.cpp:586
+#: ../../../src/MenuCharacter.cpp:527 ../../../src/MenuCharacter.cpp:542
+#: ../../../src/MenuCharacter.cpp:550 ../../../src/MenuCharacter.cpp:561
+#: ../../../src/MenuCharacter.cpp:575 ../../../src/MenuCharacter.cpp:587
 msgid "Related stats:"
 msgstr "관련 능력치:"
 
-#: ../../../src/MenuCharacter.cpp:611 ../../../src/MenuCharacter.cpp:615
+#: ../../../src/MenuCharacter.cpp:612 ../../../src/MenuCharacter.cpp:616
 #, c-format
 msgid "Each level grants %s."
 msgstr "각 레벨은 %s을(를) 부여합니다."
 
-#: ../../../src/MenuCharacter.cpp:627 ../../../src/MenuCharacter.cpp:634
+#: ../../../src/MenuCharacter.cpp:628 ../../../src/MenuCharacter.cpp:635
 #, c-format
 msgid "Each point of %s grants %s."
 msgstr "%s의 각 점에 대해 %s이(가) 부여됩니다."
 
-#: ../../../src/MenuCharacter.cpp:719
+#: ../../../src/MenuCharacter.cpp:720
 msgid "Reduces damage taken from attacks of this damage type."
 msgstr "이 피해 유형의 공격으로부터 받는 피해를 줄입니다."
 
-#: ../../../src/MenuCharacter.cpp:771
+#: ../../../src/MenuCharacter.cpp:938
 #, c-format
 msgid ""
 "Upgrade Stat: %s\n"
@@ -580,51 +597,51 @@ msgstr ""
 "능력치 강화: %s\n"
 "능력치 포인트 1개를 사용"
 
-#: ../../../src/MenuConfig.cpp:258 ../../../src/MenuConfig.cpp:1476
+#: ../../../src/MenuConfig.cpp:262 ../../../src/MenuConfig.cpp:1555
 msgid "Assign:"
 msgstr "할당:"
 
-#: ../../../src/MenuConfig.cpp:259
+#: ../../../src/MenuConfig.cpp:263
 msgid "New"
 msgstr "새로운"
 
-#: ../../../src/MenuConfig.cpp:260 ../../../src/MenuManager.cpp:1895
+#: ../../../src/MenuConfig.cpp:264 ../../../src/MenuManager.cpp:1933
 msgid "Clear"
 msgstr "통과"
 
-#: ../../../src/MenuConfig.cpp:262
+#: ../../../src/MenuConfig.cpp:266
 msgid "Reset ALL settings?"
 msgstr "모든 설정을 초기화하겠습니까?"
 
-#: ../../../src/MenuConfig.cpp:273 ../../../src/MenuNumPicker.cpp:49
+#: ../../../src/MenuConfig.cpp:277 ../../../src/MenuNumPicker.cpp:49
 msgid "OK"
 msgstr "확인"
 
-#: ../../../src/MenuConfig.cpp:274
+#: ../../../src/MenuConfig.cpp:278
 msgid "Defaults"
 msgstr "기본값"
 
-#: ../../../src/MenuConfig.cpp:277 ../../../src/MenuGameOver.cpp:73
+#: ../../../src/MenuConfig.cpp:281 ../../../src/MenuGameOver.cpp:73
 msgid "Continue"
 msgstr "계속하기"
 
-#: ../../../src/MenuConfig.cpp:279
+#: ../../../src/MenuConfig.cpp:283
 msgid "Save Game"
 msgstr "게임을 저장"
 
-#: ../../../src/MenuConfig.cpp:333
+#: ../../../src/MenuConfig.cpp:340
 msgid "<unknown>"
 msgstr "<unknown>"
 
-#: ../../../src/MenuConfig.cpp:336
+#: ../../../src/MenuConfig.cpp:343
 msgid "All Mods"
 msgstr "모든 모드들"
 
-#: ../../../src/MenuConfig.cpp:337
+#: ../../../src/MenuConfig.cpp:344
 msgid "All Core Mods"
 msgstr "모든 핵심 모드들"
 
-#: ../../../src/MenuConfig.cpp:354
+#: ../../../src/MenuConfig.cpp:361
 msgid ""
 "Show all loot tooltips, except for those that would be obscured by the "
 "player or an enemy. Temporarily show all loot tooltips with 'Alt'."
@@ -632,16 +649,16 @@ msgstr ""
 "플레이어 또는 적에 의해 가려질 수 있는 정보를 제외한 모든 약탈 풍선 도움말을 표시합니다. 'Alt'를 사용하여 일시적으로 모든 약탈 "
 "풍선 도움말을 표시합니다."
 
-#: ../../../src/MenuConfig.cpp:355
+#: ../../../src/MenuConfig.cpp:362
 msgid "Show all"
 msgstr "전체 보기"
 
-#: ../../../src/MenuConfig.cpp:355
+#: ../../../src/MenuConfig.cpp:362
 msgid ""
 "Always show loot tooltips. Temporarily hide all loot tooltips with 'Alt'."
 msgstr "항상 약탈 풍선 도움말을 표시합니다. 'Alt'를 사용하여 일시적으로 모든 약탈 풍선 도움말을 숨깁니다."
 
-#: ../../../src/MenuConfig.cpp:356
+#: ../../../src/MenuConfig.cpp:363
 msgid ""
 "Always hide loot tooltips, except for when a piece of loot is hovered with "
 "the mouse cursor. Temporarily show all loot tooltips with 'Alt'."
@@ -649,88 +666,127 @@ msgstr ""
 "전리품에 마우스 커서를 올리는 경우를 제외하고 약탈 풍선 도움말을 항상 숨깁니다. 'Alt'를 사용하여 일시적으로 모든 약탈 풍선 "
 "도움말을 표시합니다."
 
-#: ../../../src/MenuConfig.cpp:359
+#: ../../../src/MenuConfig.cpp:366
+msgid "Automatic"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:367
+msgid "Xbox"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:368
+msgid "PlayStation 3"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:369
+msgid "PlayStation 4"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:370
+msgid "PlayStation 5"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:371
+msgid "Nintendo Switch"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:372
+msgid "Steam Deck"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:373
+msgid "Steam Controller"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:376
 msgid "Visible"
 msgstr "보여짐"
 
-#: ../../../src/MenuConfig.cpp:360
+#: ../../../src/MenuConfig.cpp:377
 msgid "Visible (2x zoom)"
 msgstr "보여짐 (2배 확대)"
 
-#: ../../../src/MenuConfig.cpp:364
+#: ../../../src/MenuConfig.cpp:381
 msgid ""
 "Controls the type of warning to be activated when the player is below the "
 "low health threshold."
 msgstr "플레이어가 낮은 체력 임계값보다 낮을 때 활성화되는 경고 유형 제어하기"
 
-#: ../../../src/MenuConfig.cpp:365
+#: ../../../src/MenuConfig.cpp:382
 msgid "- Display a message"
 msgstr "- 메시지 표시"
 
-#: ../../../src/MenuConfig.cpp:366
+#: ../../../src/MenuConfig.cpp:383
 msgid "- Play a sound"
 msgstr "- 소리 재생"
 
-#: ../../../src/MenuConfig.cpp:367
+#: ../../../src/MenuConfig.cpp:384
 msgid "- Change the cursor"
 msgstr "- 커서 변경"
 
-#: ../../../src/MenuConfig.cpp:369 ../../../src/MenuConfig.cpp:387
+#: ../../../src/MenuConfig.cpp:386 ../../../src/MenuConfig.cpp:404
 msgid "Disabled"
 msgstr "사용설정안함"
 
-#: ../../../src/MenuConfig.cpp:370
+#: ../../../src/MenuConfig.cpp:387
 msgid "All"
 msgstr "전체"
 
-#: ../../../src/MenuConfig.cpp:371
+#: ../../../src/MenuConfig.cpp:388
 msgid "Message & Cursor"
 msgstr "메시지 & 커서"
 
-#: ../../../src/MenuConfig.cpp:372
+#: ../../../src/MenuConfig.cpp:389
 msgid "Message & Sound"
 msgstr "메시지 & 소리"
 
-#: ../../../src/MenuConfig.cpp:373
+#: ../../../src/MenuConfig.cpp:390
 msgid "Sound & Cursor"
 msgstr "소리 & 커서"
 
-#: ../../../src/MenuConfig.cpp:374
+#: ../../../src/MenuConfig.cpp:391
 msgid "Message"
 msgstr "메시지"
 
-#: ../../../src/MenuConfig.cpp:375
+#: ../../../src/MenuConfig.cpp:392
 msgid "Cursor"
 msgstr "커서"
 
-#: ../../../src/MenuConfig.cpp:376
+#: ../../../src/MenuConfig.cpp:393
 msgid "Sound"
 msgstr "소리"
 
-#: ../../../src/MenuConfig.cpp:382
+#: ../../../src/MenuConfig.cpp:399
 msgid ""
 "When the player's health drops below the given threshold, the low health "
 "notifications are triggered if one or more of them is enabled."
 msgstr "플레이어의 체력이 주어진 임계값보다 낮을 때, 하나 이상의 상태가 활성화되면 낮은 상태 알림이 트리거된다."
 
-#: ../../../src/MenuConfig.cpp:386
+#: ../../../src/MenuConfig.cpp:403
 msgid ""
 "When enabled, eligible loot will be picked up automatically when nearby."
 msgstr "활성화하면, 근처에 있는 획득 가능한 전리품들을 자동으로 주웁니다."
 
-#: ../../../src/MenuConfig.cpp:388
+#: ../../../src/MenuConfig.cpp:405
 msgid "Enabled"
 msgstr "활성화"
 
-#: ../../../src/MenuConfig.cpp:389
+#: ../../../src/MenuConfig.cpp:406
 msgid "Only currency"
 msgstr "통화만"
 
-#: ../../../src/MenuConfig.cpp:406
+#: ../../../src/MenuConfig.cpp:423
 msgid "The maximum frame rate that the game will be allowed to run at."
 msgstr "게임을 실행할 수 있는 최대 프레임 비율입니다."
 
-#: ../../../src/MenuConfig.cpp:410
+#: ../../../src/MenuConfig.cpp:427
+msgid ""
+"The render size refers to the height in pixels of the surface used to draw "
+"the game. Mods define the allowed render sizes, but this option allows "
+"overriding the minimum size."
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:430
 msgid ""
 "The render size refers to the height in pixels of the surface used to draw "
 "the game. Mods define the allowed render sizes, but this option allows "
@@ -739,269 +795,277 @@ msgstr ""
 "렌더 크기는 게임을 표현하는 데 사용되는 표면의 픽셀 단위 높이를 나타냅니다. 모드는 허용되는 렌더 크기를 정의한다. 하지만 이 옵션을 "
 "사용하면 최대 크기를 재정의할 수 있습니다."
 
-#: ../../../src/MenuConfig.cpp:436 ../../../src/MenuConfig.cpp:1957
+#: ../../../src/MenuConfig.cpp:462 ../../../src/MenuConfig.cpp:2044
 #: ../../../src/MenuGameOver.cpp:77 ../../../src/MenuGameOver.cpp:121
 msgid "Exit"
 msgstr "나가기"
 
-#: ../../../src/MenuConfig.cpp:437
+#: ../../../src/MenuConfig.cpp:463
 msgid "Video"
 msgstr "영상"
 
-#: ../../../src/MenuConfig.cpp:438
+#: ../../../src/MenuConfig.cpp:464
 msgid "Audio"
 msgstr "음성"
 
-#: ../../../src/MenuConfig.cpp:439
+#: ../../../src/MenuConfig.cpp:465
 msgid "Game"
 msgstr "게임"
 
-#: ../../../src/MenuConfig.cpp:440
+#: ../../../src/MenuConfig.cpp:466
 msgid "Interface"
 msgstr "인터페이스"
 
-#: ../../../src/MenuConfig.cpp:441
+#: ../../../src/MenuConfig.cpp:467
 msgid "Input"
 msgstr "입력"
 
-#: ../../../src/MenuConfig.cpp:442
+#: ../../../src/MenuConfig.cpp:468
 msgid "Keybindings"
 msgstr "키 설정"
 
-#: ../../../src/MenuConfig.cpp:456
+#: ../../../src/MenuConfig.cpp:482
 msgid "Paused"
 msgstr "일시 정지"
 
-#: ../../../src/MenuConfig.cpp:459
+#: ../../../src/MenuConfig.cpp:485
 msgid "Time Played"
 msgstr "플레이 시간"
 
-#: ../../../src/MenuConfig.cpp:465
+#: ../../../src/MenuConfig.cpp:491
 msgid "Renderer"
 msgstr "렌더러"
 
-#: ../../../src/MenuConfig.cpp:466
+#: ../../../src/MenuConfig.cpp:492
 msgid "Full Screen Mode"
 msgstr "전체 화면 모드"
 
-#: ../../../src/MenuConfig.cpp:467
+#: ../../../src/MenuConfig.cpp:493
 msgid "Hardware surfaces"
 msgstr "하드웨어 표면"
 
-#: ../../../src/MenuConfig.cpp:468
+#: ../../../src/MenuConfig.cpp:494
 msgid "V-Sync"
 msgstr "수직동기화"
 
-#: ../../../src/MenuConfig.cpp:469
+#: ../../../src/MenuConfig.cpp:495
 msgid "Texture Filtering"
 msgstr "텍스처 필터링"
 
-#: ../../../src/MenuConfig.cpp:470
+#: ../../../src/MenuConfig.cpp:496
 msgid "DPI scaling"
 msgstr "DPI 스케일링"
 
-#: ../../../src/MenuConfig.cpp:471
+#: ../../../src/MenuConfig.cpp:497
 msgid "Parallax Layers"
 msgstr "시차 층"
 
-#: ../../../src/MenuConfig.cpp:472
+#: ../../../src/MenuConfig.cpp:498
+msgid "Minimum Render Size"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:499
 msgid "Maximum Render Size"
 msgstr "최대 렌더 크기"
 
-#: ../../../src/MenuConfig.cpp:473
+#: ../../../src/MenuConfig.cpp:500
 msgid "Frame Limit"
 msgstr "프레임 제한"
 
-#: ../../../src/MenuConfig.cpp:474
+#: ../../../src/MenuConfig.cpp:501
 msgid "Threaded Image Loading"
 msgstr "스레드 이미지 불러오는 중"
 
-#: ../../../src/MenuConfig.cpp:475
+#: ../../../src/MenuConfig.cpp:502
 msgid "Show player behind walls"
 msgstr "벽 뒤의 플레이어를 표시"
 
-#: ../../../src/MenuConfig.cpp:477
+#: ../../../src/MenuConfig.cpp:504
 msgid "Sound Volume"
 msgstr "소리 볼륨"
 
-#: ../../../src/MenuConfig.cpp:478
+#: ../../../src/MenuConfig.cpp:505
 msgid "Music Volume"
 msgstr "음악 볼륨"
 
-#: ../../../src/MenuConfig.cpp:479
+#: ../../../src/MenuConfig.cpp:506
 msgid "Mute audio when window loses focus"
 msgstr "창이 포커스를 잃었을 때 오디오를 음소거"
 
-#: ../../../src/MenuConfig.cpp:481
+#: ../../../src/MenuConfig.cpp:508
 msgid "Automatically equip items"
 msgstr "아이템 자동 장착"
 
-#: ../../../src/MenuConfig.cpp:482
+#: ../../../src/MenuConfig.cpp:509
 msgid "Automatically pick up loot"
 msgstr "전리품들을 자동 획득"
 
-#: ../../../src/MenuConfig.cpp:483
+#: ../../../src/MenuConfig.cpp:510
 msgid "Low health notification"
 msgstr "낮은 체력 경고"
 
-#: ../../../src/MenuConfig.cpp:484
+#: ../../../src/MenuConfig.cpp:511
 msgid "Low health threshold"
 msgstr "낮은 체력 임계값"
 
-#: ../../../src/MenuConfig.cpp:487
+#: ../../../src/MenuConfig.cpp:514
 msgid "Show FPS"
 msgstr "FPS 표시"
 
-#: ../../../src/MenuConfig.cpp:488
+#: ../../../src/MenuConfig.cpp:515
 msgid "Use system mouse cursor"
 msgstr "시스템 마우스 커서를 사용"
 
-#: ../../../src/MenuConfig.cpp:489
+#: ../../../src/MenuConfig.cpp:516
 msgid "Colorblind Mode"
 msgstr "색맹 모드"
 
-#: ../../../src/MenuConfig.cpp:490
+#: ../../../src/MenuConfig.cpp:517
 msgid "Developer Mode"
 msgstr "개발자 모드"
 
-#: ../../../src/MenuConfig.cpp:491
+#: ../../../src/MenuConfig.cpp:518
 msgid "Subtitles"
 msgstr "자막"
 
-#: ../../../src/MenuConfig.cpp:493
+#: ../../../src/MenuConfig.cpp:520
 msgid "Mini-map mode"
 msgstr "미니맵 모드"
 
-#: ../../../src/MenuConfig.cpp:494
+#: ../../../src/MenuConfig.cpp:521
 msgid "Always show stat bar labels"
 msgstr "항상 상태 표시줄 레이블 표시"
 
-#: ../../../src/MenuConfig.cpp:495
+#: ../../../src/MenuConfig.cpp:522
 msgid "Allow stat bar auto-hiding"
 msgstr "상태 표시줄 자동 숨기기 허용"
 
-#: ../../../src/MenuConfig.cpp:496
+#: ../../../src/MenuConfig.cpp:523
 msgid "Show combat text"
 msgstr "싸움 글자를 표시"
 
-#: ../../../src/MenuConfig.cpp:497
+#: ../../../src/MenuConfig.cpp:524
 msgid "Show item comparison tooltips"
 msgstr "아이템 비교 풍선 도움말을 표시"
 
-#: ../../../src/MenuConfig.cpp:498
+#: ../../../src/MenuConfig.cpp:525
 msgid "Pause game when window loses focus"
 msgstr "창이 포커스를 잃었을 때 게임을 일시 정지"
 
-#: ../../../src/MenuConfig.cpp:501
+#: ../../../src/MenuConfig.cpp:528
 msgid "Joystick"
 msgstr "조이스틱"
 
-#: ../../../src/MenuConfig.cpp:502
+#: ../../../src/MenuConfig.cpp:529
 msgid "Move hero using mouse"
 msgstr "마우스를 사용하여 영웅을 움직이세요"
 
-#: ../../../src/MenuConfig.cpp:503
+#: ../../../src/MenuConfig.cpp:530
 msgid "Mouse aim"
 msgstr "마우스 조준"
 
-#: ../../../src/MenuConfig.cpp:504
+#: ../../../src/MenuConfig.cpp:531
 msgid "Do not use mouse"
 msgstr "마우스를 사용하지 마세요"
 
-#: ../../../src/MenuConfig.cpp:505
+#: ../../../src/MenuConfig.cpp:532
 msgid "Swap mouse movement button"
 msgstr "마우스 이동 버튼 교체"
 
-#: ../../../src/MenuConfig.cpp:506
+#: ../../../src/MenuConfig.cpp:533
 msgid "Attack with mouse movement"
 msgstr "마우스 움직임으로 공격"
 
-#: ../../../src/MenuConfig.cpp:507
+#: ../../../src/MenuConfig.cpp:534
 msgid "Joystick Deadzone"
 msgstr "조이스틱 데드존"
 
-#: ../../../src/MenuConfig.cpp:508
+#: ../../../src/MenuConfig.cpp:535
 msgid "Joystick Rumble"
 msgstr "조이스틱 진동"
 
-#: ../../../src/MenuConfig.cpp:509
+#: ../../../src/MenuConfig.cpp:536
+msgid "Joystick Prompts"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:537
 msgid "Touch Controls"
 msgstr "터치 컨트롤"
 
-#: ../../../src/MenuConfig.cpp:510
+#: ../../../src/MenuConfig.cpp:538
 msgid "Touch Gamepad Scaling"
 msgstr "터치 게임패드 스케일링"
 
-#: ../../../src/MenuConfig.cpp:635
+#: ../../../src/MenuConfig.cpp:663
 msgid ""
 "Will try to store surfaces in video memory versus system memory. The effect "
 "this has on performance depends on the renderer."
 msgstr "비디오 메모리 대 시스템 메모리에 표면을 저장하려고 한다. 이것이 성능에 미치는 영향은 렌더러에 따라 다르다."
 
-#: ../../../src/MenuConfig.cpp:636
+#: ../../../src/MenuConfig.cpp:664
 msgid ""
 "Prevents screen tearing. Disable if you experience \"stuttering\" in "
 "windowed mode or input lag."
 msgstr "스크린 티어링을 금지합니다. 창 모드에서 \"터치\"가 발생하거나 입력 지연이 발생할 경우 비활성화합니다."
 
-#: ../../../src/MenuConfig.cpp:637
+#: ../../../src/MenuConfig.cpp:665
 msgid ""
 "When enabled, this uses the screen DPI in addition to the window dimensions "
 "to scale the rendering resolution. Otherwise, only the window dimensions are"
 " used."
 msgstr "이 옵션을 활성화하면, 화면 DPI가 창 크기와 함께 렌더링 해상도 스케일링에 사용된다. 그렇지 않으면 창 치수만 사용된다."
 
-#: ../../../src/MenuConfig.cpp:638
+#: ../../../src/MenuConfig.cpp:666
 msgid ""
 "This enables parallax (non-tile) layers. Disabling this setting can improve "
 "performance in some cases."
 msgstr ""
 "이렇게 하면 시차(타일 아님) 레이어가 사용설정됩니다. 이 설정을 사용설정 안함으로 하면 경우에 따라 성능이 향상될 수 있습니다."
 
-#: ../../../src/MenuConfig.cpp:639
+#: ../../../src/MenuConfig.cpp:667
 msgid ""
 "Use multiple CPU threads when loading some images. Try disabling this option"
 " if you experience instability during loading."
 msgstr ""
 "일부 이미지를 불러올 때 여러 개의 CPU 스레드들을 사용합니다. 불러오기 중에 불안정 현상이 발생하면 이 옵션을 비활성화해 보세요."
 
-#: ../../../src/MenuConfig.cpp:640
+#: ../../../src/MenuConfig.cpp:668
 msgid ""
 "Lowers the opacity of wall tiles that are covering the player. Disabling "
 "this option may improve performace in some circumstances."
 msgstr "플레이어를 가리고 있는 벽 타일들의 불투명도를 낮춥니다. 이 옵션을 비활성화하면 일부 상황에서 성능이 향상될 수 있습니다."
 
-#: ../../../src/MenuConfig.cpp:641
+#: ../../../src/MenuConfig.cpp:669
 msgid ""
 "Provides additional text for information that is primarily conveyed through "
 "color."
 msgstr "주로 색을 통해 전달되는 정보에 대한 추가 텍스트를 제공합니다."
 
-#: ../../../src/MenuConfig.cpp:642
+#: ../../../src/MenuConfig.cpp:670
 msgid ""
 "Some mods will automatically hide the stat bars when they are inactive. "
 "Disabling this option will keep them displayed at all times."
 msgstr "일부 모드는 비활성 상태일 때 자동으로 상태 표시줄을 숨깁니다. 이 옵션을 비활성화하면 해당 항목이 항상 표시됩니다."
 
-#: ../../../src/MenuConfig.cpp:643
+#: ../../../src/MenuConfig.cpp:671
 msgid ""
 "When enabled, empty equipment slots will be filled with applicable items "
 "when they are obtained."
 msgstr "이 옵션을 활성화하면, 빈 장비 슬롯이 해당 항목을 획득할 때 해당 항목으로 채워집니다."
 
-#: ../../../src/MenuConfig.cpp:644
+#: ../../../src/MenuConfig.cpp:672
 msgid ""
 "When enabled, tooltips for equipped items of the same type are shown next to"
 " standard item tooltips."
 msgstr "활성화되면, 표준 아이템 풍선 도움말 옆에 같은 유형의 장착된 아이템에 대한 풍선 도움말이 표시됩니다."
 
-#: ../../../src/MenuConfig.cpp:645
+#: ../../../src/MenuConfig.cpp:673
 msgid ""
 "This allows the game to be controlled entirely with the keyboard (or "
 "joystick)."
 msgstr "이를 통해 키보드(또는 조이스틱)로 게임을 완전히 제어할 수 있다."
 
-#: ../../../src/MenuConfig.cpp:646
+#: ../../../src/MenuConfig.cpp:674
 msgid ""
 "When 'Move hero using mouse' is enabled, this setting controls if 'Main1' or"
 " 'Main2' is used to move the hero. If enabled, 'Main2' will move the hero "
@@ -1010,7 +1074,7 @@ msgstr ""
 "'마우스를 사용하여 영웅 이동'이 활성화되면, 영웅 이동에 'Main1' 또는 'Main2'가 사용되는지 여부를 제어한다. 활성화하면 "
 "'Main1' 대신 'Main2'가 영웅을 이동한다."
 
-#: ../../../src/MenuConfig.cpp:647
+#: ../../../src/MenuConfig.cpp:675
 msgid ""
 "When 'Move hero using mouse' is enabled, this setting controls if the Power "
 "assigned to the movement button can be used by targeting an enemy. If this "
@@ -1020,13 +1084,13 @@ msgstr ""
 "'마우스를 사용하여 영웅 이동'이 활성화되면, 이 설정은 이동 버튼에 할당된 파워를 적에게 조준하여 사용할 수 있는지 여부를 설정합니다."
 " 이 설정이 비활성화되면, 'Shift'를 사용하여 이동 버튼에 할당된 파워에 액세스해야 합니다."
 
-#: ../../../src/MenuConfig.cpp:648
+#: ../../../src/MenuConfig.cpp:676
 msgid ""
 "The player's attacks will be aimed in the direction of the mouse cursor when"
 " this is enabled."
 msgstr "이 옵션이 활성화될 때, 플레이어의 공격이 마우스 커서의 방향을 겨냥합니다."
 
-#: ../../../src/MenuConfig.cpp:649
+#: ../../../src/MenuConfig.cpp:677
 msgid ""
 "When enabled, a virtual gamepad will be added in-game. Other interactions, "
 "such as drag-and-drop behavior, are also altered to better suit touch input."
@@ -1034,266 +1098,274 @@ msgstr ""
 "이 옵션을 선택하면 가상 게임 패드가 게임 내에 추가됩니다. 드래그-앤-드롭 동작과 같은 다른 상호 작용도 터치 입력에 더 적합하도록 "
 "변경된다."
 
-#: ../../../src/MenuConfig.cpp:782
+#: ../../../src/MenuConfig.cpp:810
 msgid "Active Mods"
 msgstr "모드를 활성화"
 
-#: ../../../src/MenuConfig.cpp:791
+#: ../../../src/MenuConfig.cpp:819
 msgid "Available Mods"
 msgstr "이용 가능한 모드들"
 
-#: ../../../src/MenuConfig.cpp:810
+#: ../../../src/MenuConfig.cpp:838
 msgid "<< Disable"
 msgstr "<< 비활성화"
 
-#: ../../../src/MenuConfig.cpp:816
+#: ../../../src/MenuConfig.cpp:844
 msgid "Enable >>"
 msgstr "활성화 >>"
 
-#: ../../../src/MenuConfig.cpp:1063
+#: ../../../src/MenuConfig.cpp:911 ../../../src/Widget.cpp:81
+msgid "Back"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:917
+msgid "Switch navigation"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:1117
 msgid "Bindings for:"
 msgstr "바인딩;"
 
-#: ../../../src/MenuConfig.cpp:1795
+#: ../../../src/MenuConfig.cpp:1881
 msgid "Core mod"
 msgstr "핵심 모드"
 
-#: ../../../src/MenuConfig.cpp:1808
+#: ../../../src/MenuConfig.cpp:1894
 msgid "Version:"
 msgstr "버전:"
 
-#: ../../../src/MenuConfig.cpp:1813
+#: ../../../src/MenuConfig.cpp:1899
 msgid "Game:"
 msgstr "게임:"
 
-#: ../../../src/MenuConfig.cpp:1818
+#: ../../../src/MenuConfig.cpp:1904
 msgid "Engine version:"
 msgstr "엔진 버전:"
 
-#: ../../../src/MenuConfig.cpp:1826
+#: ../../../src/MenuConfig.cpp:1912
 msgid "Requires mods:"
 msgstr "필요 모드:"
 
-#: ../../../src/MenuConfig.cpp:1875
+#: ../../../src/MenuConfig.cpp:1962
 msgid "Can not remove this binding."
 msgstr "이 바인딩을 제거할 수 없습니다."
 
-#: ../../../src/MenuConfig.cpp:1940 ../../../src/SDLInputState.cpp:772
-#: ../../../src/SDLInputState.cpp:797
+#: ../../../src/MenuConfig.cpp:2027 ../../../src/SDLInputState.cpp:824
+#: ../../../src/SDLInputState.cpp:1266
 msgid "(none)"
 msgstr "(없음)"
 
-#: ../../../src/MenuConfig.cpp:1957 ../../../src/MenuGameOver.cpp:75
+#: ../../../src/MenuConfig.cpp:2044 ../../../src/MenuGameOver.cpp:75
 msgid "Save & Exit"
 msgstr "저장후 나가기"
 
-#: ../../../src/MenuDevConsole.cpp:202
+#: ../../../src/MenuDevConsole.cpp:203
 #, c-format
 msgid "Use '%s' to inspect with the cursor."
 msgstr "커서로 검사하기 위해 '%s'를 사용하세요."
 
-#: ../../../src/MenuDevConsole.cpp:207
+#: ../../../src/MenuDevConsole.cpp:208
 msgid "Arguments with spaces should be enclosed with double quotes. Example:"
 msgstr "공백이 있는 인수는 큰 따옴표로 묶어야 합니다. 예:"
 
-#: ../../../src/MenuDevConsole.cpp:208
+#: ../../../src/MenuDevConsole.cpp:209
 msgid "Type 'help' to get a list of commands."
 msgstr "명령어 목록을 얻기 위해 'help'를 입력하세요"
 
-#: ../../../src/MenuDevConsole.cpp:211
+#: ../../../src/MenuDevConsole.cpp:212
 msgid "Developer Console"
 msgstr "개발자 콘솔"
 
-#: ../../../src/MenuDevConsole.cpp:282 ../../../src/MenuDevConsole.cpp:286
+#: ../../../src/MenuDevConsole.cpp:283 ../../../src/MenuDevConsole.cpp:287
 msgid "px"
 msgstr "px"
 
-#: ../../../src/MenuDevConsole.cpp:297
+#: ../../../src/MenuDevConsole.cpp:298
 msgid "Distance"
 msgstr "거리"
 
-#: ../../../src/MenuDevConsole.cpp:312 ../../../src/MenuDevConsole.cpp:360
-#: ../../../src/MenuDevConsole.cpp:374
+#: ../../../src/MenuDevConsole.cpp:313 ../../../src/MenuDevConsole.cpp:361
+#: ../../../src/MenuDevConsole.cpp:375
 msgid "Entity"
 msgstr "개체"
 
-#: ../../../src/MenuDevConsole.cpp:334 ../../../src/MenuDevConsole.cpp:341
+#: ../../../src/MenuDevConsole.cpp:335 ../../../src/MenuDevConsole.cpp:342
 msgid "none"
 msgstr "없음"
 
-#: ../../../src/MenuDevConsole.cpp:335 ../../../src/MenuDevConsole.cpp:337
+#: ../../../src/MenuDevConsole.cpp:336 ../../../src/MenuDevConsole.cpp:338
 msgid "wall"
 msgstr "벽"
 
-#: ../../../src/MenuDevConsole.cpp:336 ../../../src/MenuDevConsole.cpp:338
+#: ../../../src/MenuDevConsole.cpp:337 ../../../src/MenuDevConsole.cpp:339
 msgid "short wall / pit"
 msgstr "낮은 벽 / 구덩이"
 
-#: ../../../src/MenuDevConsole.cpp:339
+#: ../../../src/MenuDevConsole.cpp:340
 msgid "entity"
 msgstr "개체"
 
-#: ../../../src/MenuDevConsole.cpp:340
+#: ../../../src/MenuDevConsole.cpp:341
 msgid "entity, ally"
 msgstr "개체, 아군들"
 
-#: ../../../src/MenuDevConsole.cpp:347
+#: ../../../src/MenuDevConsole.cpp:348
 msgid "Tile"
 msgstr "타일"
 
-#: ../../../src/MenuDevConsole.cpp:449
+#: ../../../src/MenuDevConsole.cpp:450
 msgid "Shortcut saved."
 msgstr "단축키가 저장되었습니다."
 
-#: ../../../src/MenuDevConsole.cpp:476
+#: ../../../src/MenuDevConsole.cpp:477
 msgid "For procedural maps, prints a color-coded map."
 msgstr "절차적 생성 지도들의 경우, 색상 코드로 구분된 맵을 출력합니다."
 
-#: ../../../src/MenuDevConsole.cpp:477
+#: ../../../src/MenuDevConsole.cpp:478
 msgid "adds a power to the action bar"
 msgstr "행동 표시줄에 파워를 추가"
 
-#: ../../../src/MenuDevConsole.cpp:478
+#: ../../../src/MenuDevConsole.cpp:479
 msgid "turns on/off the display of the FPS counter"
 msgstr "FPC 카운터 디스플레이 설정/해제"
 
-#: ../../../src/MenuDevConsole.cpp:479
+#: ../../../src/MenuDevConsole.cpp:480
 msgid "turns on/off all of the HUD elements"
 msgstr "모든 HUD 요소 설정/해제"
 
-#: ../../../src/MenuDevConsole.cpp:480
+#: ../../../src/MenuDevConsole.cpp:481
 msgid "turns on/off the developer hud"
 msgstr "개발자 hub 설정/해제"
 
-#: ../../../src/MenuDevConsole.cpp:481
+#: ../../../src/MenuDevConsole.cpp:482
 msgid ""
 "Prints a list of powers that match a search term. No search term will list "
 "all items"
 msgstr "검색어와 일치하는 파워 목록을 출력합니다. 검색어에 모든 항목이 나열되지 않습니다."
 
-#: ../../../src/MenuDevConsole.cpp:482
+#: ../../../src/MenuDevConsole.cpp:483
 msgid "Prints out all the map filenames located in the \"maps/\" directory."
 msgstr "\"maps/\" 폴더에 있는 모든 지도 파일 이름을 출력합니다."
 
-#: ../../../src/MenuDevConsole.cpp:483
+#: ../../../src/MenuDevConsole.cpp:484
 msgid ""
 "Prints out the active campaign statuses that match a search term. No search "
 "term will list all active statuses"
 msgstr "검색어와 일치하는 활성 캠페인 상태를 출력합니다. 모든 활성 상태를 나열하는 검색어가 없습니다."
 
-#: ../../../src/MenuDevConsole.cpp:484
+#: ../../../src/MenuDevConsole.cpp:485
 msgid ""
 "Prints a list of items that match a search term. No search term will list "
 "all items"
 msgstr "검색어와 일치하는 아이템 목록을 출력합니다. 검색어에 모든 아이템이 나열되지 않습니다."
 
-#: ../../../src/MenuDevConsole.cpp:485
+#: ../../../src/MenuDevConsole.cpp:486
 msgid "Assign a console command to a shortcut key."
 msgstr "단축키에 콘솔 명령어를 할당합니다."
 
-#: ../../../src/MenuDevConsole.cpp:486 ../../../src/MenuDevConsole.cpp:487
+#: ../../../src/MenuDevConsole.cpp:487 ../../../src/MenuDevConsole.cpp:488
 msgid ""
 "parses a series of event components and executes them as a single event"
 msgstr "일련의 이벤트 구성 요소를 구문 분석하고 단일 이벤트로 실행"
 
-#: ../../../src/MenuDevConsole.cpp:488
+#: ../../../src/MenuDevConsole.cpp:489
 msgid "clears the command history"
 msgstr "명령어 기록 삭제하기"
 
-#: ../../../src/MenuDevConsole.cpp:489
+#: ../../../src/MenuDevConsole.cpp:490
 msgid "displays this text"
 msgstr "이 글자를 표시"
 
-#: ../../../src/MenuDevConsole.cpp:496
+#: ../../../src/MenuDevConsole.cpp:497
 msgid "Toggled the developer hud"
 msgstr "개발자 hub을 전환했습니다."
 
-#: ../../../src/MenuDevConsole.cpp:500
+#: ../../../src/MenuDevConsole.cpp:501
 msgid "Toggled the hud"
 msgstr "hub를 전환했습니다."
 
-#: ../../../src/MenuDevConsole.cpp:504
+#: ../../../src/MenuDevConsole.cpp:505
 msgid "Toggled the FPS counter"
 msgstr "FPS 카운터를 전환했습니다."
 
-#: ../../../src/MenuDevConsole.cpp:654
+#: ../../../src/MenuDevConsole.cpp:663
 msgid "ERROR: Incorrect number of arguments"
 msgstr "오류: 잘못된 인수 수"
 
-#: ../../../src/MenuDevConsole.cpp:656 ../../../src/MenuDevConsole.cpp:669
-#: ../../../src/MenuDevConsole.cpp:715
+#: ../../../src/MenuDevConsole.cpp:665 ../../../src/MenuDevConsole.cpp:678
+#: ../../../src/MenuDevConsole.cpp:724
 msgid "HINT:"
 msgstr "힌트:"
 
-#: ../../../src/MenuDevConsole.cpp:656
+#: ../../../src/MenuDevConsole.cpp:665
 msgid "<id>"
 msgstr "<id>"
 
-#: ../../../src/MenuDevConsole.cpp:664
+#: ../../../src/MenuDevConsole.cpp:673
 #, c-format
 msgid "3 | <%s> | %s"
 msgstr "3 | <%s> | %s"
 
-#: ../../../src/MenuDevConsole.cpp:665
+#: ../../../src/MenuDevConsole.cpp:674
 #, c-format
 msgid "2 | <%s> | %s"
 msgstr "2 | <%s> | %s"
 
-#: ../../../src/MenuDevConsole.cpp:666
+#: ../../../src/MenuDevConsole.cpp:675
 #, c-format
 msgid "1 | <%s> | %s"
 msgstr "1 | <%s> | %s"
 
-#: ../../../src/MenuDevConsole.cpp:667
+#: ../../../src/MenuDevConsole.cpp:676
 msgid "Current shortcuts:"
 msgstr "현재 단축키들:"
 
-#: ../../../src/MenuDevConsole.cpp:676
+#: ../../../src/MenuDevConsole.cpp:685
 #, c-format
 msgid "Enter the command you wish to save to slot %d."
 msgstr "슬롯 %d 에 저장할 명령어를 입력하세요."
 
-#: ../../../src/MenuDevConsole.cpp:680
+#: ../../../src/MenuDevConsole.cpp:689
 msgid "ERROR: Not a valid shortcut slot."
 msgstr "오류: 유효한 단축키 슬롯이 아닙니다."
 
-#: ../../../src/MenuDevConsole.cpp:686
+#: ../../../src/MenuDevConsole.cpp:695
 msgid ""
 "Procedural chunk maps are only available for generated maps. This map is "
 "either not a procedural map, or the chunk data is corrupt."
 msgstr "절차적 청크 지도들은 생성된 지도들에서만 사용 가능합니다. 이 지도는 절차적 지도가 아니거나 청크 데이터가 손상되었습니다."
 
-#: ../../../src/MenuDevConsole.cpp:703
+#: ../../../src/MenuDevConsole.cpp:712
 #, c-format
 msgid "ERROR: '%s' is not a valid event key"
 msgstr "오류: '%s'은 올바른 이벤트 키가 아닙니다."
 
-#: ../../../src/MenuDevConsole.cpp:713
+#: ../../../src/MenuDevConsole.cpp:722
 msgid "ERROR: Too few arguments"
 msgstr "오류: 인수가 너무 적습니다."
 
-#: ../../../src/MenuDevConsole.cpp:715
+#: ../../../src/MenuDevConsole.cpp:724
 msgid "<key>=<val> <key>=<val> ..."
 msgstr "<key>=<val> <key>=<val> ..."
 
-#: ../../../src/MenuDevConsole.cpp:720
+#: ../../../src/MenuDevConsole.cpp:729
 msgid "ERROR: Unknown command"
 msgstr "오류: 알 수 없는 명령어"
 
-#: ../../../src/MenuDevConsole.cpp:722
+#: ../../../src/MenuDevConsole.cpp:731
 msgid "HINT: Type help"
 msgstr "힌트: help를 입력하세요"
 
-#: ../../../src/MenuEnemy.cpp:167
+#: ../../../src/MenuEnemy.cpp:173
 #, c-format
 msgid "%s level %d"
 msgstr "%s 레벨 %d"
 
-#: ../../../src/MenuEnemy.cpp:191
+#: ../../../src/MenuEnemy.cpp:197
 msgid "Dead"
 msgstr "죽음"
 
-#: ../../../src/MenuEnemy.cpp:193
+#: ../../../src/MenuEnemy.cpp:199
 msgid "Destroyed"
 msgstr "파괴됨"
 
@@ -1321,62 +1393,66 @@ msgstr "현재 레벨 경험치의 %s%%를 잃었습니다."
 msgid "Lost %s."
 msgstr "%s 를 잃었습니다."
 
-#: ../../../src/MenuInventory.cpp:453 ../../../src/MenuStash.cpp:308
+#: ../../../src/MenuInventory.cpp:456 ../../../src/MenuStash.cpp:308
 #, c-format
 msgid "%d %s"
 msgstr "%d %s"
 
-#: ../../../src/MenuInventory.cpp:502
+#: ../../../src/MenuInventory.cpp:505
 msgid "Pick up item(s):"
 msgstr "아이템(들) 줍기"
 
-#: ../../../src/MenuInventory.cpp:503
+#: ../../../src/MenuInventory.cpp:506
 msgid "Use or equip item:"
 msgstr "아이템 사용/장착"
 
-#: ../../../src/MenuInventory.cpp:504
+#: ../../../src/MenuInventory.cpp:507
 #, c-format
 msgid "%s modifiers"
 msgstr "%s 수정한 사람"
 
-#: ../../../src/MenuInventory.cpp:505
+#: ../../../src/MenuInventory.cpp:508
 msgid "Select a quantity of item:"
 msgstr "아이템 수량 선택:"
 
-#: ../../../src/MenuInventory.cpp:508
+#: ../../../src/MenuInventory.cpp:511
 msgid "Stash item stack:"
 msgstr "아이템 더미 저장"
 
-#: ../../../src/MenuInventory.cpp:510
+#: ../../../src/MenuInventory.cpp:513
 msgid "Sell item stack:"
 msgstr "아이템 더미 판매"
 
-#: ../../../src/MenuInventory.cpp:788
+#: ../../../src/MenuInventory.cpp:791
 msgid "You don't have enough of the required item."
 msgstr "필요한 아이템이 부족합니다."
 
-#: ../../../src/MenuInventory.cpp:800
+#: ../../../src/MenuInventory.cpp:803
 msgid "You can't use this item right now."
 msgstr "지금 당장 아이템을 사용할 수 없습니다."
 
-#: ../../../src/MenuInventory.cpp:825
+#: ../../../src/MenuInventory.cpp:828
 msgid "This item can only be used from the action bar."
 msgstr "이 항목은 행동 표시줄에서만 사용할 수 있습니다."
 
-#: ../../../src/MenuInventory.cpp:946
+#: ../../../src/MenuInventory.cpp:949
 msgid "Inventory is full."
 msgstr "인벤토리가 가득찼습니다."
 
-#: ../../../src/MenuInventory.cpp:1074
+#: ../../../src/MenuInventory.cpp:1127
+msgid "You do not have the required items to craft."
+msgstr ""
+
+#: ../../../src/MenuInventory.cpp:1129
 #, c-format
 msgid "Not enough %s."
 msgstr "%s가 부족합니다."
 
-#: ../../../src/MenuInventory.cpp:1094 ../../../src/MenuInventory.cpp:1101
+#: ../../../src/MenuInventory.cpp:1150 ../../../src/MenuInventory.cpp:1157
 msgid "This item can not be sold."
 msgstr "이 아이템은 판매될 수 없습니다."
 
-#: ../../../src/MenuInventory.cpp:1399
+#: ../../../src/MenuInventory.cpp:1459
 #, c-format
 msgid "Equipped set %d."
 msgstr "%d 번 장비 모음으로 착용하였습니다."
@@ -1393,48 +1469,50 @@ msgstr "메모"
 msgid "Choose an action:"
 msgstr "행동을 선택하세요:"
 
-#: ../../../src/MenuManager.cpp:539 ../../../src/MenuManager.cpp:1220
+#: ../../../src/MenuManager.cpp:551 ../../../src/MenuManager.cpp:1267
 msgid "This item can not be dropped."
 msgstr "이 아이템을 떨어지지 않습니다."
 
-#: ../../../src/MenuManager.cpp:1824 ../../../src/MenuManager.cpp:1841
+#: ../../../src/MenuManager.cpp:1862 ../../../src/MenuManager.cpp:1879
 msgid "Equipped"
 msgstr "장비를 착용했음"
 
-#: ../../../src/MenuManager.cpp:1888 ../../../src/MenuManager.cpp:1939
+#: ../../../src/MenuManager.cpp:1926 ../../../src/MenuManager.cpp:1977
+#: ../../../src/WidgetSlot.cpp:345
 msgid "Use"
 msgstr "사용하기"
 
-#: ../../../src/MenuManager.cpp:1892 ../../../src/MenuManager.cpp:1935
-#: ../../../src/MenuManager.cpp:1973
+#: ../../../src/MenuManager.cpp:1930 ../../../src/MenuManager.cpp:1973
+#: ../../../src/MenuManager.cpp:2011
 msgid "Move"
 msgstr "움직이기"
 
-#: ../../../src/MenuManager.cpp:1908 ../../../src/MenuManager.cpp:1943
+#: ../../../src/MenuManager.cpp:1946 ../../../src/MenuManager.cpp:1981
+#: ../../../src/WidgetSlot.cpp:347
 msgid "Equip"
 msgstr "장비를 갖추다"
 
-#: ../../../src/MenuManager.cpp:1912
+#: ../../../src/MenuManager.cpp:1950
 msgid "Upgrade"
 msgstr "개선하다"
 
-#: ../../../src/MenuManager.cpp:1927 ../../../src/MenuManager.cpp:1958
+#: ../../../src/MenuManager.cpp:1965 ../../../src/MenuManager.cpp:1996
 msgid "Sell"
 msgstr "판매하기"
 
-#: ../../../src/MenuManager.cpp:1931 ../../../src/MenuManager.cpp:1976
+#: ../../../src/MenuManager.cpp:1969 ../../../src/MenuManager.cpp:2014
 msgid "Transfer"
 msgstr "이동하기"
 
-#: ../../../src/MenuManager.cpp:1949
+#: ../../../src/MenuManager.cpp:1987
 msgid "Add to bar"
 msgstr "막대에 추가"
 
-#: ../../../src/MenuManager.cpp:1954
+#: ../../../src/MenuManager.cpp:1992
 msgid "Drop"
 msgstr "떨어트리다"
 
-#: ../../../src/MenuManager.cpp:1990
+#: ../../../src/MenuManager.cpp:2028
 msgid "Buy"
 msgstr "구매하기"
 
@@ -1442,140 +1520,140 @@ msgstr "구매하기"
 msgid "Enter amount:"
 msgstr "양을 입력하세요:"
 
-#: ../../../src/MenuPowers.cpp:968
+#: ../../../src/MenuPowers.cpp:126
+msgid "Magical Shield"
+msgstr "마법의 방패"
+
+#: ../../../src/MenuPowers.cpp:127
+msgid "Healing"
+msgstr "치유"
+
+#: ../../../src/MenuPowers.cpp:992
 msgid "Passive"
 msgstr "패시브"
 
-#: ../../../src/MenuPowers.cpp:975
+#: ../../../src/MenuPowers.cpp:999
 #, c-format
 msgid "Costs %s MP"
 msgstr "마력 %s 소비함"
 
-#: ../../../src/MenuPowers.cpp:979
+#: ../../../src/MenuPowers.cpp:1003
 #, c-format
 msgid "Costs %s HP"
 msgstr "체력 %s 소비함"
 
-#: ../../../src/MenuPowers.cpp:989
+#: ../../../src/MenuPowers.cpp:1013
 msgid "Cooldown:"
 msgstr "냉각:"
 
-#: ../../../src/MenuPowers.cpp:1097 ../../../src/MenuPowers.cpp:1100
+#: ../../../src/MenuPowers.cpp:1121 ../../../src/MenuPowers.cpp:1127
 msgid "Damage per second"
 msgstr "초당 피해량"
 
-#: ../../../src/MenuPowers.cpp:1103 ../../../src/MenuPowers.cpp:1106
+#: ../../../src/MenuPowers.cpp:1133 ../../../src/MenuPowers.cpp:1136
 msgid "HP per second"
 msgstr "초당 채력"
 
-#: ../../../src/MenuPowers.cpp:1109 ../../../src/MenuPowers.cpp:1112
+#: ../../../src/MenuPowers.cpp:1139 ../../../src/MenuPowers.cpp:1142
 msgid "MP per second"
 msgstr "초당 체력"
 
-#: ../../../src/MenuPowers.cpp:1116
+#: ../../../src/MenuPowers.cpp:1146
 msgid "Immobilize"
 msgstr "고정"
 
-#: ../../../src/MenuPowers.cpp:1124
+#: ../../../src/MenuPowers.cpp:1154
 msgid "Resist All Negative Effects"
 msgstr "모든 부정적 효과 저항들"
 
-#: ../../../src/MenuPowers.cpp:1128
+#: ../../../src/MenuPowers.cpp:1158
 msgid "Stun"
 msgstr "기절"
 
-#: ../../../src/MenuPowers.cpp:1131
+#: ../../../src/MenuPowers.cpp:1161
 msgid "Automatic revive on death"
 msgstr "사망시 자동 부활"
 
-#: ../../../src/MenuPowers.cpp:1134
+#: ../../../src/MenuPowers.cpp:1164
 msgid "Convert"
 msgstr "전환하다"
 
-#: ../../../src/MenuPowers.cpp:1137
+#: ../../../src/MenuPowers.cpp:1167
 msgid "Fear"
 msgstr "공포"
 
-#: ../../../src/MenuPowers.cpp:1140
+#: ../../../src/MenuPowers.cpp:1170
 msgid "Lifespan"
 msgstr "수명"
 
-#: ../../../src/MenuPowers.cpp:1164
-msgid "Magical Shield"
-msgstr "마법의 방패"
-
-#: ../../../src/MenuPowers.cpp:1193
-msgid "Healing"
-msgstr "치유"
-
-#: ../../../src/MenuPowers.cpp:1196
+#: ../../../src/MenuPowers.cpp:1229
 msgid "Knockback"
 msgstr "뒤로밀어내기"
 
-#: ../../../src/MenuPowers.cpp:1220
+#: ../../../src/MenuPowers.cpp:1253
 #, c-format
 msgid "%s%% chance"
 msgstr "%s%% 기회"
 
-#: ../../../src/MenuPowers.cpp:1244
+#: ../../../src/MenuPowers.cpp:1277
 msgid "Base Accuracy"
 msgstr "기본 정확도"
 
-#: ../../../src/MenuPowers.cpp:1264
+#: ../../../src/MenuPowers.cpp:1297
 msgid "Base Critical Chance"
 msgstr "기본 치명타 확률"
 
-#: ../../../src/MenuPowers.cpp:1272
+#: ../../../src/MenuPowers.cpp:1305
 msgid "Ignores Absorption"
 msgstr "흡수를 무시"
 
-#: ../../../src/MenuPowers.cpp:1277
+#: ../../../src/MenuPowers.cpp:1310
 msgid "Ignores Avoidance"
 msgstr "회피 무시"
 
-#: ../../../src/MenuPowers.cpp:1282
+#: ../../../src/MenuPowers.cpp:1315
 #, c-format
 msgid "%s%% Chance to crit slowed targets"
 msgstr "%s%% 확률로 느려진 목표물에 치명타를 가할 수 있는 기회"
 
-#: ../../../src/MenuPowers.cpp:1287
+#: ../../../src/MenuPowers.cpp:1320
 #, c-format
 msgid "Damage dealt as: %s"
 msgstr "가해진 피해: %s"
 
-#: ../../../src/MenuPowers.cpp:1299
+#: ../../../src/MenuPowers.cpp:1332
 #, c-format
 msgid "Spawn limit: %d"
 msgstr "생성 제한: %d"
 
-#: ../../../src/MenuPowers.cpp:1306
+#: ../../../src/MenuPowers.cpp:1339
 #, c-format
 msgid "Requires a %s"
 msgstr "%s가 필요합니다."
 
-#: ../../../src/MenuPowers.cpp:1344 ../../../src/MenuPowers.cpp:1347
+#: ../../../src/MenuPowers.cpp:1375 ../../../src/MenuPowers.cpp:1378
 #, c-format
 msgid "Requires Power: %s"
 msgstr "필요한 스킬: %s"
 
-#: ../../../src/MenuPowers.cpp:1356
+#: ../../../src/MenuPowers.cpp:1387
 msgid "Click to Unlock (uses 1 Skill Point)"
 msgstr "클릭하여 잠금 해제(1 스킬 포인트 사용)"
 
-#: ../../../src/MenuPowers.cpp:1360 ../../../src/MenuPowers.cpp:1362
+#: ../../../src/MenuPowers.cpp:1391 ../../../src/MenuPowers.cpp:1393
 msgid "Requires 1 Skill Point"
 msgstr "스킬 포인트 1 이 필요"
 
-#: ../../../src/MenuPowers.cpp:1605
+#: ../../../src/MenuPowers.cpp:1621
 #, c-format
 msgid "Available skill points: %d"
 msgstr "필요한 스킬 포인트: %d"
 
-#: ../../../src/MenuPowers.cpp:1637
+#: ../../../src/MenuPowers.cpp:1653
 msgid "Next Level:"
 msgstr "다음 레벨:"
 
-#: ../../../src/MenuPowers.cpp:1648
+#: ../../../src/MenuPowers.cpp:1664
 #, c-format
 msgid ""
 "Upgrade to: %s (Level %d)\n"
@@ -1609,520 +1687,538 @@ msgstr "저장소가 가득찼습니다."
 msgid "Can not store item in stash: %s"
 msgstr "저장소에 저장할 수 없습니다: %s"
 
-#: ../../../src/MenuStatBar.cpp:182
+#: ../../../src/MenuStatBar.cpp:187
 #, c-format
 msgid "XP: %lu/%lu"
 msgstr "XP: %lu/%lu"
 
-#: ../../../src/MenuTalker.cpp:475
+#: ../../../src/MenuTalker.cpp:224
+msgid "Next"
+msgstr ""
+
+#: ../../../src/MenuTalker.cpp:481
 #, c-format
 msgid "<dialog node %d>"
 msgstr "<dialog node %d>"
 
-#: ../../../src/MenuTalker.cpp:483
+#: ../../../src/MenuTalker.cpp:489
 msgid "Trade"
 msgstr "거래"
 
-#: ../../../src/MenuVendor.cpp:59
+#: ../../../src/MenuVendor.cpp:65
 msgid "Buyback"
 msgstr "재판매"
 
-#: ../../../src/MenuVendor.cpp:288
+#: ../../../src/MenuVendor.cpp:66
+msgid "Craft"
+msgstr ""
+
+#: ../../../src/MenuVendor.cpp:346
 msgid "Vendor"
 msgstr "노점상"
 
-#: ../../../src/PowerManager.cpp:1565
+#: ../../../src/PowerManager.cpp:1628
 #, c-format
 msgid "+%s Shield"
 msgstr "+%s 보호막"
 
-#: ../../../src/PowerManager.cpp:1862
+#: ../../../src/PowerManager.cpp:1940
 msgid "You are already transformed, untransform first."
 msgstr "이미 변환되었습니다. 변환을 먼저 취소하세요."
 
-#: ../../../src/PowerManager.cpp:1874
+#: ../../../src/PowerManager.cpp:1952
 msgid "Could not untransform at this position."
 msgstr "이 위치에서 변환을 취소할 수 없습니다."
 
-#: ../../../src/QuestLog.cpp:215
+#: ../../../src/QuestLog.cpp:242
 msgid "Completed Quests"
 msgstr "완료된 퀘스트"
 
-#: ../../../src/SaveLoad.cpp:272 ../../../src/SaveLoad.cpp:273
+#: ../../../src/SaveLoad.cpp:273 ../../../src/SaveLoad.cpp:274
 msgid "Game saved."
 msgstr "게임 저장됨"
 
-#: ../../../src/SDLInputState.cpp:98
+#: ../../../src/SDLInputState.cpp:99
 #, c-format
 msgid "Can not bind: %s"
 msgstr "바인딩할 수 없음: %s"
 
-#: ../../../src/SDLInputState.cpp:107
+#: ../../../src/SDLInputState.cpp:108
 #, c-format
 msgid "'%s' is no longer bound to:"
 msgstr "'%s'는 더 이상 다음 항목에 바인딩되지 않습니다."
 
-#: ../../../src/SDLInputState.cpp:672
+#: ../../../src/SDLInputState.cpp:724
 msgid "BkSp"
 msgstr "백스페이스"
 
-#: ../../../src/SDLInputState.cpp:673
+#: ../../../src/SDLInputState.cpp:725
 msgid "Caps"
 msgstr "캡스락"
 
-#: ../../../src/SDLInputState.cpp:674
+#: ../../../src/SDLInputState.cpp:726
 msgid "Del"
 msgstr "딜리트"
 
-#: ../../../src/SDLInputState.cpp:675 ../../../src/SDLInputState.cpp:705
-#: ../../../src/SDLInputState.cpp:917
+#: ../../../src/SDLInputState.cpp:727 ../../../src/SDLInputState.cpp:757
+#: ../../../src/SDLInputState.cpp:1386
 msgid "Down"
 msgstr "아래"
 
-#: ../../../src/SDLInputState.cpp:677
+#: ../../../src/SDLInputState.cpp:729
 msgid "Esc"
 msgstr "Esc"
 
-#: ../../../src/SDLInputState.cpp:678 ../../../src/SDLInputState.cpp:708
+#: ../../../src/SDLInputState.cpp:730 ../../../src/SDLInputState.cpp:760
 msgid "Home"
 msgstr "홈"
 
-#: ../../../src/SDLInputState.cpp:679
+#: ../../../src/SDLInputState.cpp:731
 msgid "Ins"
 msgstr "인서트"
 
-#: ../../../src/SDLInputState.cpp:680
+#: ../../../src/SDLInputState.cpp:732
 msgid "LAlt"
 msgstr "왼쪽 알트"
 
-#: ../../../src/SDLInputState.cpp:681
+#: ../../../src/SDLInputState.cpp:733
 msgid "LCtrl"
 msgstr "왼쪽 컨트롤"
 
-#: ../../../src/SDLInputState.cpp:682 ../../../src/SDLInputState.cpp:712
-#: ../../../src/SDLInputState.cpp:918
+#: ../../../src/SDLInputState.cpp:734 ../../../src/SDLInputState.cpp:764
+#: ../../../src/SDLInputState.cpp:1387
 msgid "Left"
 msgstr "왼쪽"
 
-#: ../../../src/SDLInputState.cpp:683
+#: ../../../src/SDLInputState.cpp:735
 msgid "LShft"
 msgstr "Left Shift"
 
-#: ../../../src/SDLInputState.cpp:684
+#: ../../../src/SDLInputState.cpp:736
 msgid "Num"
 msgstr "넘락"
 
-#: ../../../src/SDLInputState.cpp:685
+#: ../../../src/SDLInputState.cpp:737
 msgid "PgDn"
 msgstr "페이지다운"
 
-#: ../../../src/SDLInputState.cpp:686
+#: ../../../src/SDLInputState.cpp:738
 msgid "PgUp"
 msgstr "페이지업"
 
-#: ../../../src/SDLInputState.cpp:687 ../../../src/SDLInputState.cpp:717
+#: ../../../src/SDLInputState.cpp:739 ../../../src/SDLInputState.cpp:769
 msgid "Pause"
 msgstr "푸쉬"
 
-#: ../../../src/SDLInputState.cpp:688
+#: ../../../src/SDLInputState.cpp:740
 msgid "Print"
 msgstr "프린트스크린"
 
-#: ../../../src/SDLInputState.cpp:689
+#: ../../../src/SDLInputState.cpp:741
 msgid "RAlt"
 msgstr "오른쪽 알트"
 
-#: ../../../src/SDLInputState.cpp:690
+#: ../../../src/SDLInputState.cpp:742
 msgid "RCtrl"
 msgstr "오른쪽 컨트롤"
 
-#: ../../../src/SDLInputState.cpp:691
+#: ../../../src/SDLInputState.cpp:743
 msgid "Ret"
 msgstr ""
 
-#: ../../../src/SDLInputState.cpp:692 ../../../src/SDLInputState.cpp:722
-#: ../../../src/SDLInputState.cpp:919
+#: ../../../src/SDLInputState.cpp:744 ../../../src/SDLInputState.cpp:774
+#: ../../../src/SDLInputState.cpp:1388
 msgid "Right"
 msgstr "오른쪽"
 
-#: ../../../src/SDLInputState.cpp:693
+#: ../../../src/SDLInputState.cpp:745
 msgid "RShft"
 msgstr "오른쪽 쉬프트"
 
-#: ../../../src/SDLInputState.cpp:694
+#: ../../../src/SDLInputState.cpp:746
 msgid "SLock"
 msgstr "스크롤락"
 
-#: ../../../src/SDLInputState.cpp:695
+#: ../../../src/SDLInputState.cpp:747
 msgid "Spc"
 msgstr ""
 
-#: ../../../src/SDLInputState.cpp:696 ../../../src/SDLInputState.cpp:726
+#: ../../../src/SDLInputState.cpp:748 ../../../src/SDLInputState.cpp:778
 msgid "Tab"
 msgstr "탭"
 
-#: ../../../src/SDLInputState.cpp:697 ../../../src/SDLInputState.cpp:727
-#: ../../../src/SDLInputState.cpp:916
+#: ../../../src/SDLInputState.cpp:749 ../../../src/SDLInputState.cpp:779
+#: ../../../src/SDLInputState.cpp:1385
 msgid "Up"
 msgstr "위"
 
-#: ../../../src/SDLInputState.cpp:702
+#: ../../../src/SDLInputState.cpp:754
 msgid "Backspace"
 msgstr "백스페이스"
 
-#: ../../../src/SDLInputState.cpp:703
+#: ../../../src/SDLInputState.cpp:755
 msgid "CapsLock"
 msgstr "캡스락"
 
-#: ../../../src/SDLInputState.cpp:704 ../../../src/SDLInputState.cpp:957
+#: ../../../src/SDLInputState.cpp:756 ../../../src/SDLInputState.cpp:1426
 msgid "Delete"
 msgstr "딜리트"
 
-#: ../../../src/SDLInputState.cpp:707
+#: ../../../src/SDLInputState.cpp:759
 msgid "Escape"
 msgstr "Esc"
 
-#: ../../../src/SDLInputState.cpp:709
+#: ../../../src/SDLInputState.cpp:761
 msgid "Insert"
 msgstr "인서트"
 
-#: ../../../src/SDLInputState.cpp:710
+#: ../../../src/SDLInputState.cpp:762
 msgid "Left Alt"
 msgstr "왼쪽 알트"
 
-#: ../../../src/SDLInputState.cpp:711
+#: ../../../src/SDLInputState.cpp:763
 msgid "Left Ctrl"
 msgstr "왼쪽 컨트롤"
 
-#: ../../../src/SDLInputState.cpp:713
+#: ../../../src/SDLInputState.cpp:765
 msgid "Left Shift"
 msgstr "왼쪽 쉬프트"
 
-#: ../../../src/SDLInputState.cpp:714
+#: ../../../src/SDLInputState.cpp:766
 msgid "NumLock"
 msgstr "넘락"
 
-#: ../../../src/SDLInputState.cpp:715
+#: ../../../src/SDLInputState.cpp:767
 msgid "PageDown"
 msgstr "페이지다운"
 
-#: ../../../src/SDLInputState.cpp:716
+#: ../../../src/SDLInputState.cpp:768
 msgid "PageUp"
 msgstr "페이지업"
 
-#: ../../../src/SDLInputState.cpp:718
+#: ../../../src/SDLInputState.cpp:770
 msgid "PrintScreen"
 msgstr "프린트스크린"
 
-#: ../../../src/SDLInputState.cpp:719
+#: ../../../src/SDLInputState.cpp:771
 msgid "Right Alt"
 msgstr "오른쪽 알트"
 
-#: ../../../src/SDLInputState.cpp:720
+#: ../../../src/SDLInputState.cpp:772
 msgid "Right Ctrl"
 msgstr "오른쪽 컨트롤"
 
-#: ../../../src/SDLInputState.cpp:721
+#: ../../../src/SDLInputState.cpp:773
 msgid "Return"
 msgstr "리턴"
 
-#: ../../../src/SDLInputState.cpp:723
+#: ../../../src/SDLInputState.cpp:775
 msgid "Right Shift"
 msgstr "오른쪽 쉬프트"
 
-#: ../../../src/SDLInputState.cpp:724
+#: ../../../src/SDLInputState.cpp:776
 msgid "ScrollLock"
 msgstr "스크롤락"
 
-#: ../../../src/SDLInputState.cpp:725
+#: ../../../src/SDLInputState.cpp:777
 msgid "Space"
 msgstr "스페이스"
 
-#: ../../../src/SDLInputState.cpp:737
+#: ../../../src/SDLInputState.cpp:789
 #, c-format
 msgid "M%d"
 msgstr "M%d"
 
-#: ../../../src/SDLInputState.cpp:743
+#: ../../../src/SDLInputState.cpp:795
 #, c-format
 msgid "Mouse %d"
 msgstr "마우스 %d"
 
-#: ../../../src/SDLInputState.cpp:752 ../../../src/SDLInputState.cpp:761
+#: ../../../src/SDLInputState.cpp:804 ../../../src/SDLInputState.cpp:813
 msgid "(unknown)"
 msgstr "(알 수 없음)"
 
-#: ../../../src/SDLInputState.cpp:817
+#: ../../../src/SDLInputState.cpp:1286
 msgid "Touch control D-Pad"
 msgstr "터치 컨트롤 D 패드"
 
-#: ../../../src/SDLInputState.cpp:843
+#: ../../../src/SDLInputState.cpp:1312
 msgid "Touch control buttons"
 msgstr "터치 제어 버튼"
 
-#: ../../../src/SDLInputState.cpp:915
+#: ../../../src/SDLInputState.cpp:1384
 msgid "Accept"
 msgstr "수락하다"
 
-#: ../../../src/SDLInputState.cpp:920
+#: ../../../src/SDLInputState.cpp:1389
 msgid "Bar1"
 msgstr "Bar1"
 
-#: ../../../src/SDLInputState.cpp:921
+#: ../../../src/SDLInputState.cpp:1390
 msgid "Bar2"
 msgstr "Bar2"
 
-#: ../../../src/SDLInputState.cpp:922
+#: ../../../src/SDLInputState.cpp:1391
 msgid "Bar3"
 msgstr "Bar3"
 
-#: ../../../src/SDLInputState.cpp:923
+#: ../../../src/SDLInputState.cpp:1392
 msgid "Bar4"
 msgstr "Bar4"
 
-#: ../../../src/SDLInputState.cpp:924
+#: ../../../src/SDLInputState.cpp:1393
 msgid "Bar5"
 msgstr "Bar5"
 
-#: ../../../src/SDLInputState.cpp:925
+#: ../../../src/SDLInputState.cpp:1394
 msgid "Bar6"
 msgstr "Bar6"
 
-#: ../../../src/SDLInputState.cpp:926
+#: ../../../src/SDLInputState.cpp:1395
 msgid "Bar7"
 msgstr "Bar7"
 
-#: ../../../src/SDLInputState.cpp:927
+#: ../../../src/SDLInputState.cpp:1396
 msgid "Bar8"
 msgstr "Bar8"
 
-#: ../../../src/SDLInputState.cpp:928
+#: ../../../src/SDLInputState.cpp:1397
 msgid "Bar9"
 msgstr "Bar9"
 
-#: ../../../src/SDLInputState.cpp:929
+#: ../../../src/SDLInputState.cpp:1398
 msgid "Bar0"
 msgstr "Bar0"
 
-#: ../../../src/SDLInputState.cpp:934
+#: ../../../src/SDLInputState.cpp:1403
 msgid "Main1"
 msgstr "Main1"
 
-#: ../../../src/SDLInputState.cpp:935
+#: ../../../src/SDLInputState.cpp:1404
 msgid "Main2"
 msgstr "Main2"
 
-#: ../../../src/SDLInputState.cpp:936
+#: ../../../src/SDLInputState.cpp:1405
 msgid "Next Equip Set"
 msgstr "다음 장착 세트 장비"
 
-#: ../../../src/SDLInputState.cpp:937
+#: ../../../src/SDLInputState.cpp:1406
 msgid "Previous Equip Set"
 msgstr "이전 장착 세트 장비"
 
-#: ../../../src/SDLInputState.cpp:938
+#: ../../../src/SDLInputState.cpp:1407
 msgid "Mini-map Mode"
 msgstr "미니맵 모드"
 
-#: ../../../src/SDLInputState.cpp:939
+#: ../../../src/SDLInputState.cpp:1408
 msgid "Loot Tooltip Mode"
 msgstr "전리품 풍선 도움말 모드"
 
-#: ../../../src/SDLInputState.cpp:940
+#: ../../../src/SDLInputState.cpp:1409
 msgid "Action Bar Edit"
 msgstr "행동 표시줄 편집"
 
-#: ../../../src/SDLInputState.cpp:941
+#: ../../../src/SDLInputState.cpp:1410 ../../../src/WidgetTabControl.cpp:288
 msgid "Menu: Next Page"
 msgstr "메뉴: 다음 페이지"
 
-#: ../../../src/SDLInputState.cpp:942
+#: ../../../src/SDLInputState.cpp:1411 ../../../src/WidgetTabControl.cpp:290
 msgid "Menu: Previous Page"
 msgstr "메뉴: 이전 페이지"
 
-#: ../../../src/SDLInputState.cpp:943
+#: ../../../src/SDLInputState.cpp:1412
 msgid "Menu: Activate"
 msgstr "메뉴: 활성화"
 
-#: ../../../src/SDLInputState.cpp:944
+#: ../../../src/SDLInputState.cpp:1413
 msgid "Pause Game"
 msgstr "게임을 일시정지"
 
-#: ../../../src/SDLInputState.cpp:945
+#: ../../../src/SDLInputState.cpp:1414
 msgid "Cycle Menus"
 msgstr "순환 차림표들"
 
-#: ../../../src/SDLInputState.cpp:946
+#: ../../../src/SDLInputState.cpp:1415
 msgid "Aim Up"
 msgstr "조준 위"
 
-#: ../../../src/SDLInputState.cpp:947
+#: ../../../src/SDLInputState.cpp:1416
 msgid "Aim Down"
 msgstr "조준 아래"
 
-#: ../../../src/SDLInputState.cpp:948
+#: ../../../src/SDLInputState.cpp:1417
 msgid "Aim Left"
 msgstr "조준 왼쪽"
 
-#: ../../../src/SDLInputState.cpp:949
+#: ../../../src/SDLInputState.cpp:1418
 msgid "Aim Right"
 msgstr "조준 오른쪽"
 
-#: ../../../src/SDLInputState.cpp:950
+#: ../../../src/SDLInputState.cpp:1419
 msgid "Developer Menu"
 msgstr "개발자 메뉴"
 
-#: ../../../src/SDLInputState.cpp:951
+#: ../../../src/SDLInputState.cpp:1420
 msgid "Developer Command 1"
 msgstr "개발자 명령 1"
 
-#: ../../../src/SDLInputState.cpp:952
+#: ../../../src/SDLInputState.cpp:1421
 msgid "Developer Command 2"
 msgstr "개발자 명령 2"
 
-#: ../../../src/SDLInputState.cpp:953
+#: ../../../src/SDLInputState.cpp:1422
 msgid "Developer Command 3"
 msgstr "개발자 명령 3"
 
-#: ../../../src/SDLInputState.cpp:954
+#: ../../../src/SDLInputState.cpp:1423
 msgid "Ctrl"
 msgstr "컨트롤"
 
-#: ../../../src/SDLInputState.cpp:955
+#: ../../../src/SDLInputState.cpp:1424
 msgid "Shift"
 msgstr "Shift"
 
-#: ../../../src/SDLInputState.cpp:956
+#: ../../../src/SDLInputState.cpp:1425
 msgid "Alt"
 msgstr "알트"
 
-#: ../../../src/SDLInputState.cpp:959
+#: ../../../src/SDLInputState.cpp:1428
 msgid "Left Mouse"
 msgstr "왼쪽 마우스"
 
-#: ../../../src/SDLInputState.cpp:960
+#: ../../../src/SDLInputState.cpp:1429
 msgid "Middle Mouse"
 msgstr "중간 마우스"
 
-#: ../../../src/SDLInputState.cpp:961
+#: ../../../src/SDLInputState.cpp:1430
 msgid "Right Mouse"
 msgstr "오른쪽 마우스"
 
-#: ../../../src/SDLInputState.cpp:962
+#: ../../../src/SDLInputState.cpp:1431
 msgid "Wheel Up"
 msgstr "휠 업"
 
-#: ../../../src/SDLInputState.cpp:963
+#: ../../../src/SDLInputState.cpp:1432
 msgid "Wheel Down"
 msgstr "휠 다운"
 
-#: ../../../src/SDLInputState.cpp:964
+#: ../../../src/SDLInputState.cpp:1433
 msgid "Mouse X1"
 msgstr "마우스 X1"
 
-#: ../../../src/SDLInputState.cpp:965
+#: ../../../src/SDLInputState.cpp:1434
 msgid "Mouse X2"
 msgstr "마우스 X2"
 
-#: ../../../src/SDLInputState.cpp:967
+#: ../../../src/SDLInputState.cpp:1436
 msgid "X360: A"
 msgstr "X360: A"
 
-#: ../../../src/SDLInputState.cpp:968
+#: ../../../src/SDLInputState.cpp:1437
 msgid "X360: B"
 msgstr "X360: B"
 
-#: ../../../src/SDLInputState.cpp:969
+#: ../../../src/SDLInputState.cpp:1438
 msgid "X360: X"
 msgstr "X360: X"
 
-#: ../../../src/SDLInputState.cpp:970
+#: ../../../src/SDLInputState.cpp:1439
 msgid "X360: Y"
 msgstr "X360: Y"
 
-#: ../../../src/SDLInputState.cpp:971
+#: ../../../src/SDLInputState.cpp:1440
 msgid "X360: Back"
 msgstr "X360: 뒤로"
 
-#: ../../../src/SDLInputState.cpp:972
+#: ../../../src/SDLInputState.cpp:1441
 msgid "X360: Guide"
 msgstr "X360: 가이드"
 
-#: ../../../src/SDLInputState.cpp:973
+#: ../../../src/SDLInputState.cpp:1442
 msgid "X360: Start"
 msgstr "X360: 시작"
 
-#: ../../../src/SDLInputState.cpp:974
+#: ../../../src/SDLInputState.cpp:1443
 msgid "X360: L3"
 msgstr "X360: L3"
 
-#: ../../../src/SDLInputState.cpp:975
+#: ../../../src/SDLInputState.cpp:1444
 msgid "X360: R3"
 msgstr "X360: R3"
 
-#: ../../../src/SDLInputState.cpp:976
+#: ../../../src/SDLInputState.cpp:1445
 msgid "X360: L1"
 msgstr "X360: L1"
 
-#: ../../../src/SDLInputState.cpp:977
+#: ../../../src/SDLInputState.cpp:1446
 msgid "X360: R1"
 msgstr "X360: R1"
 
-#: ../../../src/SDLInputState.cpp:978
+#: ../../../src/SDLInputState.cpp:1447
 msgid "X360: D-Up"
 msgstr "X360: D-위"
 
-#: ../../../src/SDLInputState.cpp:979
+#: ../../../src/SDLInputState.cpp:1448
 msgid "X360: D-Down"
 msgstr "X360: D-아래"
 
-#: ../../../src/SDLInputState.cpp:980
+#: ../../../src/SDLInputState.cpp:1449
 msgid "X360: D-Left"
 msgstr "X360: D-왼쪽"
 
-#: ../../../src/SDLInputState.cpp:981
+#: ../../../src/SDLInputState.cpp:1450
 msgid "X360: D-Right"
 msgstr "X360: D-오른쪽"
 
-#: ../../../src/SDLInputState.cpp:983
+#: ../../../src/SDLInputState.cpp:1452
 msgid "X360: Left X+"
 msgstr "X360: 왼쪽 X+"
 
-#: ../../../src/SDLInputState.cpp:984
+#: ../../../src/SDLInputState.cpp:1453
 msgid "X360: Left X-"
 msgstr "X360: 왼쪽 X-"
 
-#: ../../../src/SDLInputState.cpp:985
+#: ../../../src/SDLInputState.cpp:1454
 msgid "X360: Left Y+"
 msgstr "X360: 왼쪽 Y+"
 
-#: ../../../src/SDLInputState.cpp:986
+#: ../../../src/SDLInputState.cpp:1455
 msgid "X360: Left Y-"
 msgstr "X360: 왼쪽 Y-"
 
-#: ../../../src/SDLInputState.cpp:987
+#: ../../../src/SDLInputState.cpp:1456
 msgid "X360: Right X+"
 msgstr "X360: 오른쪽 X+"
 
-#: ../../../src/SDLInputState.cpp:988
+#: ../../../src/SDLInputState.cpp:1457
 msgid "X360: Right X-"
 msgstr "X360: 오른쪽 X-"
 
-#: ../../../src/SDLInputState.cpp:989
+#: ../../../src/SDLInputState.cpp:1458
 msgid "X360: Right Y+"
 msgstr "X360: 오른쪽 Y+"
 
-#: ../../../src/SDLInputState.cpp:990
+#: ../../../src/SDLInputState.cpp:1459
 msgid "X360: Right Y-"
 msgstr "X360: 오른쪽 Y-"
 
-#: ../../../src/SDLInputState.cpp:991
+#: ../../../src/SDLInputState.cpp:1460
 msgid "X360: L2"
 msgstr "X360: L2"
 
-#: ../../../src/SDLInputState.cpp:992
+#: ../../../src/SDLInputState.cpp:1461
 msgid "X360: R2"
 msgstr "X360: R2"
+
+#: ../../../src/StatBlock.cpp:1243 ../../../src/StatBlock.cpp:1253
+#, c-format
+msgid "%s HP"
+msgstr ""
+
+#: ../../../src/StatBlock.cpp:1263 ../../../src/StatBlock.cpp:1273
+#, c-format
+msgid "%s MP"
+msgstr ""
 
 #: ../../../src/Stats.cpp:39
 msgid "Max HP"
@@ -2326,16 +2422,21 @@ msgstr "마력 흡수 저항"
 msgid "Percentage chance that MP steal will be negated."
 msgstr "마력 훔치기가 무효화될 확률입니다."
 
-#: ../../../src/Utils.cpp:375
+#: ../../../src/TooltipManager.cpp:112
+#, c-format
+msgid "[%s] %s"
+msgstr ""
+
+#: ../../../src/Utils.cpp:384
 msgid "k"
 msgstr "k"
 
-#: ../../../src/Utils.cpp:668
+#: ../../../src/Utils.cpp:677
 #, c-format
 msgid "%s second"
 msgstr "%s 초"
 
-#: ../../../src/Utils.cpp:671
+#: ../../../src/Utils.cpp:680
 #, c-format
 msgid "%s seconds"
 msgstr "%s 초"
@@ -2348,6 +2449,23 @@ msgstr "또는 더 새것"
 msgid "or older"
 msgstr "또는 더오래됨"
 
+#: ../../../src/WidgetButton.cpp:255 ../../../src/WidgetHorizontalList.cpp:390
+#: ../../../src/WidgetListBox.cpp:638 ../../../src/WidgetSlot.cpp:332
+msgid "Select"
+msgstr ""
+
+#: ../../../src/WidgetCheckBox.cpp:171
+msgid "Toggle"
+msgstr ""
+
+#: ../../../src/WidgetListBox.cpp:652
+msgid "Details"
+msgstr ""
+
 #: ../../../src/WidgetLog.cpp:108
 msgid "ERROR: Text output too large"
 msgstr "오류: 텍스트 출력이 너무 큼"
+
+#: ../../../src/WidgetSlot.cpp:346
+msgid "Read"
+msgstr ""

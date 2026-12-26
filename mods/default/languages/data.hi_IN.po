@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 08:42+\n"
+"POT-Creation-Date: 2026-12-19 21:02+\n"
 "PO-Revision-Date: 2018-03-28 19:16+0000\n"
 "Last-Translator: Ansh Mishra, 2023\n"
 "Language-Team: Hindi (India) (https://app.transifex.com/flareorg/teams/84925/hi_IN/)\n"
@@ -71,30 +71,26 @@ msgstr "प्रमुख प्रोग्रामर"
 msgid "Programmers"
 msgstr "प्रोग्रामर"
 
-#: ../cutscenes/credits_engine.txt:51
-msgid "Default Art"
-msgstr "डिफ़ॉल्ट कला"
-
-#: ../cutscenes/credits_engine.txt:56
+#: ../cutscenes/credits_engine.txt:59
 msgid "Translators"
 msgstr "अनुवादक"
 
-#: ../cutscenes/credits_engine.txt:142
+#: ../cutscenes/credits_engine.txt:145
 msgid "Distributors"
 msgstr "वितरक"
 
-#: ../cutscenes/credits_engine.txt:151
+#: ../cutscenes/credits_engine.txt:154
 msgid "Special Thanks"
 msgstr "विशेष धन्यवाद"
 
-#: ../cutscenes/credits_engine.txt:155
+#: ../cutscenes/credits_engine.txt:158
 msgid "For giving constant feedback and testing:"
 msgstr "लगातार फीडबैक और परीक्षण देने के लिए:"
 
-#: ../cutscenes/credits_engine.txt:157
+#: ../cutscenes/credits_engine.txt:160
 msgid "The community at OpenGameArt"
 msgstr "OpenGameArt पर समुदाय"
 
-#: ../cutscenes/credits_engine.txt:161
+#: ../cutscenes/credits_engine.txt:164
 msgid "For Tiled and the Flare map exporter:"
 msgstr "टाइल और फ़्लेयर मानचित्र निर्यातक के लिए:"

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 08:42+\n"
+"POT-Creation-Date: 2026-12-19 21:02+\n"
 "PO-Revision-Date: 2018-03-28 19:16+0000\n"
 "Last-Translator: Kirim Saja <kirim.aja1111@gmail.com>, 2021\n"
 "Language-Team: Indonesian (https://app.transifex.com/flareorg/teams/84925/id/)\n"
@@ -77,30 +77,26 @@ msgstr "Pemimpin Programmer"
 msgid "Programmers"
 msgstr "Programmer"
 
-#: ../cutscenes/credits_engine.txt:51
-msgid "Default Art"
-msgstr "Seni Default"
-
-#: ../cutscenes/credits_engine.txt:56
+#: ../cutscenes/credits_engine.txt:59
 msgid "Translators"
 msgstr "Penerjemah"
 
-#: ../cutscenes/credits_engine.txt:142
+#: ../cutscenes/credits_engine.txt:145
 msgid "Distributors"
 msgstr "Distributor"
 
-#: ../cutscenes/credits_engine.txt:151
+#: ../cutscenes/credits_engine.txt:154
 msgid "Special Thanks"
 msgstr "Terima Kasih Khusus"
 
-#: ../cutscenes/credits_engine.txt:155
+#: ../cutscenes/credits_engine.txt:158
 msgid "For giving constant feedback and testing:"
 msgstr "Untuk memberikan umpan balik dan pengujian yang konstan:"
 
-#: ../cutscenes/credits_engine.txt:157
+#: ../cutscenes/credits_engine.txt:160
 msgid "The community at OpenGameArt"
 msgstr "Komunitas di OpenGameArt"
 
-#: ../cutscenes/credits_engine.txt:161
+#: ../cutscenes/credits_engine.txt:164
 msgid "For Tiled and the Flare map exporter:"
 msgstr "Untuk Tiled dan eksportir peta Flare:"

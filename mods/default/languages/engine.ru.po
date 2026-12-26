@@ -7,16 +7,16 @@
 # Ademaro <ademaro@ya.ru>, 2018
 # David Bell <ooliterplus@gmail.com>, 2021
 # Justin Jacobs <jajdorkster@gmail.com>, 2022
-# Blueberryy <igory.ygr200@gmail.com>, 2026
+# Blueberr <igory.ygr200@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-23 12:01-0400\n"
+"POT-Creation-Date: 2026-12-19 21:02-0500\n"
 "PO-Revision-Date: 2018-03-28 19:16+0000\n"
-"Last-Translator: Blueberryy <igory.ygr200@gmail.com>, 2026\n"
+"Last-Translator: Blueberr <igory.ygr200@gmail.com>, 2026\n"
 "Language-Team: Russian (https://app.transifex.com/flareorg/teams/84925/ru/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -47,62 +47,62 @@ msgstr ""
 msgid "You are defeated."
 msgstr "Вы проиграли."
 
-#: ../../../src/Avatar.cpp:1062
+#: ../../../src/Avatar.cpp:1072
 msgid "Transformation expired. You have been moved back to a safe place."
 msgstr "Трансформация завершилась. Вы были возвращены в безопасное место."
 
-#: ../../../src/CampaignManager.cpp:155
+#: ../../../src/CampaignManager.cpp:180
 #, c-format
 msgid "%d %s removed."
 msgstr "Предмет удалён: %d — %s."
 
-#: ../../../src/CampaignManager.cpp:174
+#: ../../../src/CampaignManager.cpp:199
 #, c-format
 msgid "%s x%d removed."
 msgstr "Предмет удалён: %s x%d."
 
-#: ../../../src/CampaignManager.cpp:176
+#: ../../../src/CampaignManager.cpp:201
 #, c-format
 msgid "%s removed."
 msgstr "Предмет удалён: %s."
 
-#: ../../../src/CampaignManager.cpp:190
+#: ../../../src/CampaignManager.cpp:215
 #, c-format
 msgid "You receive %d %s."
 msgstr "Вы получили предмет: %d — %s."
 
-#: ../../../src/CampaignManager.cpp:194
+#: ../../../src/CampaignManager.cpp:219
 #, c-format
 msgid "You receive %s x%d."
 msgstr "Вы получили предмет: %s x%d."
 
-#: ../../../src/CampaignManager.cpp:196
+#: ../../../src/CampaignManager.cpp:221
 #, c-format
 msgid "You receive %s."
 msgstr "Вы получили предмет: %s."
 
-#: ../../../src/CampaignManager.cpp:221
+#: ../../../src/CampaignManager.cpp:246
 #, c-format
 msgid "You receive %d XP."
 msgstr "Вы получили %d опыта."
 
-#: ../../../src/CampaignManager.cpp:231
+#: ../../../src/CampaignManager.cpp:256
 msgid "HP restored."
 msgstr "Здоровье восстановлено."
 
-#: ../../../src/CampaignManager.cpp:235
+#: ../../../src/CampaignManager.cpp:260
 msgid "MP restored."
 msgstr "Мана восстановлена."
 
-#: ../../../src/CampaignManager.cpp:240
+#: ../../../src/CampaignManager.cpp:265
 msgid "HP and MP restored."
 msgstr "Здоровье и мана восстановлены."
 
-#: ../../../src/CampaignManager.cpp:244
+#: ../../../src/CampaignManager.cpp:269
 msgid "Negative effects removed."
 msgstr "Негативные эффекты сняты."
 
-#: ../../../src/CampaignManager.cpp:250
+#: ../../../src/CampaignManager.cpp:275
 msgid "HP and MP restored, negative effects removed"
 msgstr "Здоровье и мана восстановлены, негативные эффекты сняты"
 
@@ -126,50 +126,50 @@ msgstr ""
 "\n"
 "Отображение по умолчанию. Быстрее, чем программное."
 
-#: ../../../src/EffectManager.cpp:503 ../../../src/EffectManager.cpp:507
-#: ../../../src/EffectManager.cpp:511 ../../../src/EffectManager.cpp:515
-#: ../../../src/EffectManager.cpp:519 ../../../src/Entity.cpp:557
-#: ../../../src/Entity.cpp:571 ../../../src/Entity.cpp:586
-#: ../../../src/Entity.cpp:604
+#: ../../../src/EffectManager.cpp:534 ../../../src/EffectManager.cpp:538
+#: ../../../src/EffectManager.cpp:542 ../../../src/EffectManager.cpp:546
+#: ../../../src/EffectManager.cpp:550 ../../../src/Entity.cpp:547
+#: ../../../src/Entity.cpp:561 ../../../src/Entity.cpp:576
+#: ../../../src/Entity.cpp:594
 msgid "Resist"
 msgstr "Сопр."
 
-#: ../../../src/EngineSettings.cpp:708
+#: ../../../src/EngineSettings.cpp:765
 msgid "Adventurer"
 msgstr "Авантюрист"
 
-#: ../../../src/EngineSettings.cpp:881 ../../../src/Stats.cpp:81
+#: ../../../src/EngineSettings.cpp:940 ../../../src/Stats.cpp:81
 #, c-format
 msgid "%s (Min.)"
 msgstr "%s (мин.)"
 
-#: ../../../src/EngineSettings.cpp:884 ../../../src/Stats.cpp:88
+#: ../../../src/EngineSettings.cpp:943 ../../../src/Stats.cpp:88
 #, c-format
 msgid "%s (Max.)"
 msgstr "%s (макс.)"
 
-#: ../../../src/EngineSettings.cpp:887
+#: ../../../src/EngineSettings.cpp:946
 #, c-format
 msgid "Resist Damage (%s)"
 msgstr "Сопр. урону (%s)"
 
-#: ../../../src/Entity.cpp:520
+#: ../../../src/Entity.cpp:510
 msgid "miss"
 msgstr "промах"
 
-#: ../../../src/Entity.cpp:563 ../../../src/PowerManager.cpp:1581
-#: ../../../src/StatBlock.cpp:1162 ../../../src/StatBlock.cpp:1169
+#: ../../../src/Entity.cpp:553 ../../../src/PowerManager.cpp:1644
+#: ../../../src/StatBlock.cpp:1245 ../../../src/StatBlock.cpp:1255
 #, c-format
 msgid "+%s HP"
 msgstr "+%s ед. здоровья"
 
-#: ../../../src/Entity.cpp:577 ../../../src/StatBlock.cpp:1176
-#: ../../../src/StatBlock.cpp:1183
+#: ../../../src/Entity.cpp:567 ../../../src/StatBlock.cpp:1265
+#: ../../../src/StatBlock.cpp:1275
 #, c-format
 msgid "+%s MP"
 msgstr "+%s ед. маны"
 
-#: ../../../src/EventManager.cpp:1013
+#: ../../../src/EventManager.cpp:1014
 msgid "Unknown destination"
 msgstr "Неизвестная цель"
 
@@ -177,79 +177,79 @@ msgstr "Неизвестная цель"
 msgid "Loading..."
 msgstr "Загрузка..."
 
-#: ../../../src/GameStateLoad.cpp:97
+#: ../../../src/GameStateLoad.cpp:100
 msgid "Delete this save?"
 msgstr "Удалить эту сохранённую игру?"
 
-#: ../../../src/GameStateLoad.cpp:98 ../../../src/GameStateTitle.cpp:195
-#: ../../../src/MenuConfig.cpp:263
+#: ../../../src/GameStateLoad.cpp:101 ../../../src/GameStateTitle.cpp:200
+#: ../../../src/MenuConfig.cpp:267
 msgid "No"
 msgstr "Нет"
 
-#: ../../../src/GameStateLoad.cpp:99 ../../../src/GameStateTitle.cpp:196
-#: ../../../src/MenuConfig.cpp:264
+#: ../../../src/GameStateLoad.cpp:102 ../../../src/GameStateTitle.cpp:201
+#: ../../../src/MenuConfig.cpp:268
 msgid "Yes"
 msgstr "Да"
 
-#: ../../../src/GameStateLoad.cpp:102
+#: ../../../src/GameStateLoad.cpp:105
 msgid "Exit to Title"
 msgstr "Выйти в меню"
 
-#: ../../../src/GameStateLoad.cpp:105
+#: ../../../src/GameStateLoad.cpp:108
 msgid "New Game"
 msgstr "Новая игра"
 
-#: ../../../src/GameStateLoad.cpp:109 ../../../src/GameStateLoad.cpp:856
+#: ../../../src/GameStateLoad.cpp:112 ../../../src/GameStateLoad.cpp:873
 msgid "Choose a Slot"
 msgstr "Выбрать ячейку"
 
-#: ../../../src/GameStateLoad.cpp:113
+#: ../../../src/GameStateLoad.cpp:116
 msgid "Delete Save"
 msgstr "Удалить игру"
 
-#: ../../../src/GameStateLoad.cpp:245 ../../../src/MenuStash.cpp:81
+#: ../../../src/GameStateLoad.cpp:248 ../../../src/MenuStash.cpp:81
 #: ../../../src/MenuStash.cpp:170
 msgid "Stash"
 msgstr "Тайник"
 
-#: ../../../src/GameStateLoad.cpp:288 ../../../src/MenuStash.cpp:181
+#: ../../../src/GameStateLoad.cpp:291 ../../../src/MenuStash.cpp:181
 #: ../../../src/MenuStash.cpp:195
 msgid "Private"
 msgstr "Личный"
 
-#: ../../../src/GameStateLoad.cpp:829 ../../../src/GameStateLoad.cpp:850
-msgid "Enable a story mod to continue"
-msgstr "Вкл. сюжетную мод. для продолжения"
-
-#: ../../../src/GameStateLoad.cpp:845
+#: ../../../src/GameStateLoad.cpp:778 ../../../src/GameStateLoad.cpp:862
 msgid "Load Game"
 msgstr "Загрузить игру"
 
-#: ../../../src/GameStateLoad.cpp:967
+#: ../../../src/GameStateLoad.cpp:846 ../../../src/GameStateLoad.cpp:867
+msgid "Enable a story mod to continue"
+msgstr "Вкл. сюжетную мод. для продолжения"
+
+#: ../../../src/GameStateLoad.cpp:984
 msgid "Entering game world..."
 msgstr "Вход в игровой мир..."
 
-#: ../../../src/GameStateLoad.cpp:970
+#: ../../../src/GameStateLoad.cpp:987
 msgid "Loading saved game..."
 msgstr "Загрузка сохранённой игры..."
 
-#: ../../../src/GameStateLoad.cpp:1003
+#: ../../../src/GameStateLoad.cpp:1022
 msgid "Invalid save"
 msgstr "Недопустимая игра"
 
-#: ../../../src/GameStateLoad.cpp:1027 ../../../src/ItemManager.cpp:1385
-#: ../../../src/MenuPowers.cpp:956 ../../../src/MenuPowers.cpp:1337
-#: ../../../src/MenuPowers.cpp:1817
+#: ../../../src/GameStateLoad.cpp:1046 ../../../src/ItemManager.cpp:1438
+#: ../../../src/MenuPowers.cpp:980 ../../../src/MenuPowers.cpp:1368
+#: ../../../src/MenuPowers.cpp:1833
 #, c-format
 msgid "Level %d"
 msgstr "%d-й уровень"
 
-#: ../../../src/GameStateLoad.cpp:1069
+#: ../../../src/GameStateLoad.cpp:1088
 msgid "#"
 msgstr "№"
 
-#: ../../../src/GameStateNew.cpp:71 ../../../src/GameStateTitle.cpp:140
-#: ../../../src/MenuConfig.cpp:275 ../../../src/SDLInputState.cpp:914
+#: ../../../src/GameStateNew.cpp:71 ../../../src/GameStateTitle.cpp:145
+#: ../../../src/MenuConfig.cpp:279 ../../../src/SDLInputState.cpp:1383
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -277,35 +277,35 @@ msgstr "Одна жизнь?"
 msgid "Choose a Class"
 msgstr "Выберите класс"
 
-#: ../../../src/GameStateTitle.cpp:113
+#: ../../../src/GameStateTitle.cpp:117
 msgid "Play Game"
 msgstr "Играть"
 
-#: ../../../src/GameStateTitle.cpp:116 ../../../src/MenuMiniMap.cpp:159
+#: ../../../src/GameStateTitle.cpp:120 ../../../src/MenuMiniMap.cpp:159
 msgid "Configuration"
 msgstr "Настройки"
 
-#: ../../../src/GameStateTitle.cpp:119
+#: ../../../src/GameStateTitle.cpp:123
 msgid "Credits"
 msgstr "Авторы"
 
-#: ../../../src/GameStateTitle.cpp:122
+#: ../../../src/GameStateTitle.cpp:126 ../../../src/GameStateTitle.cpp:139
 msgid "Exit Game"
 msgstr "Выйти из игры"
 
-#: ../../../src/GameStateTitle.cpp:138
+#: ../../../src/GameStateTitle.cpp:143
 msgid "Enable a core mod to continue"
 msgstr "Вкл. главную мод. для продолжения"
 
-#: ../../../src/GameStateTitle.cpp:139 ../../../src/MenuConfig.cpp:443
+#: ../../../src/GameStateTitle.cpp:144 ../../../src/MenuConfig.cpp:469
 msgid "Mods"
 msgstr "Модификации"
 
-#: ../../../src/GameStateTitle.cpp:156 ../../../src/MenuConfig.cpp:486
+#: ../../../src/GameStateTitle.cpp:161 ../../../src/MenuConfig.cpp:513
 msgid "Language"
 msgstr "Язык"
 
-#: ../../../src/GameStateTitle.cpp:194
+#: ../../../src/GameStateTitle.cpp:199
 msgid "Use mouse to move player?"
 msgstr "Использовать мышь для перемещения игрока?"
 
@@ -314,267 +314,284 @@ msgstr "Использовать мышь для перемещения игро
 msgid "%s FPS"
 msgstr "%s К/С"
 
-#: ../../../src/ItemManager.cpp:982
+#: ../../../src/ItemManager.cpp:1009
 msgid "Unknown Item"
 msgstr "Неизвестный предмет"
 
-#: ../../../src/ItemManager.cpp:1274 ../../../src/MenuPowers.cpp:1118
+#: ../../../src/ItemManager.cpp:1301 ../../../src/MenuPowers.cpp:1148
 #, c-format
 msgid "%s%% Speed"
 msgstr "Скорость передвижения: %s%%"
 
-#: ../../../src/ItemManager.cpp:1278 ../../../src/MenuPowers.cpp:1121
+#: ../../../src/ItemManager.cpp:1305 ../../../src/MenuPowers.cpp:1151
 #, c-format
 msgid "%s%% Attack Speed"
 msgstr "Скорость атаки: %s%%"
 
-#: ../../../src/ItemManager.cpp:1315
+#: ../../../src/ItemManager.cpp:1342
 #, c-format
 msgid "Requires %s"
 msgstr "Требуется %s"
 
-#: ../../../src/ItemManager.cpp:1373
+#: ../../../src/ItemManager.cpp:1426
 msgid "Quest Item"
 msgstr "Предмет задания"
 
-#: ../../../src/ItemManager.cpp:1398
+#: ../../../src/ItemManager.cpp:1451
 #, c-format
 msgid "Prevents use of slot: %s"
 msgstr "Не позволяет использовать ячейку: %s"
 
-#: ../../../src/ItemManager.cpp:1406
+#: ../../../src/ItemManager.cpp:1459
 #, c-format
 msgid "Quality: %s"
 msgstr "Качество: %s"
 
-#: ../../../src/ItemManager.cpp:1422 ../../../src/MenuCharacter.cpp:415
+#: ../../../src/ItemManager.cpp:1481 ../../../src/MenuCharacter.cpp:416
 #: ../../../src/Stats.cpp:81 ../../../src/Stats.cpp:88
 msgid "Absorb"
 msgstr "Поглощение"
 
-#: ../../../src/ItemManager.cpp:1473 ../../../src/MenuPowers.cpp:1324
-#: ../../../src/MenuPowers.cpp:1327
+#: ../../../src/ItemManager.cpp:1521
+msgid "Unknown Property"
+msgstr "Неизвестное свойство"
+
+#: ../../../src/ItemManager.cpp:1543 ../../../src/MenuPowers.cpp:1355
+#: ../../../src/MenuPowers.cpp:1358
 #, c-format
 msgid "Requires Level %d"
 msgstr "Требуемый уровень: %d-й"
 
-#: ../../../src/ItemManager.cpp:1485 ../../../src/MenuPowers.cpp:1316
-#: ../../../src/MenuPowers.cpp:1318
+#: ../../../src/ItemManager.cpp:1555 ../../../src/MenuPowers.cpp:1347
+#: ../../../src/MenuPowers.cpp:1349
 #, c-format
 msgid "Requires %s %d"
 msgstr "Требуется: %s %d"
 
-#: ../../../src/ItemManager.cpp:1496
+#: ../../../src/ItemManager.cpp:1566
 #, c-format
 msgid "Requires Class: %s"
 msgstr "Требуемый класс: %s"
 
-#: ../../../src/ItemManager.cpp:1517 ../../../src/ItemManager.cpp:1529
+#: ../../../src/ItemManager.cpp:1587 ../../../src/ItemManager.cpp:1599
 #, c-format
 msgid "Buy Price: %d %s"
 msgstr "Цена покупки: %d — %s"
 
-#: ../../../src/ItemManager.cpp:1519 ../../../src/ItemManager.cpp:1531
+#: ../../../src/ItemManager.cpp:1589 ../../../src/ItemManager.cpp:1601
 #, c-format
 msgid "Buy Price: %d %s each"
 msgstr "Цена покупки: %d — %s (за каждый)"
 
-#: ../../../src/ItemManager.cpp:1539
+#: ../../../src/ItemManager.cpp:1605
+msgid "Crafting requires:"
+msgstr "Для создания требуется:"
+
+#: ../../../src/ItemManager.cpp:1629
 #, c-format
 msgid "Sell Price: %d %s"
 msgstr "Цена продажи: %d — %s"
 
-#: ../../../src/ItemManager.cpp:1541
+#: ../../../src/ItemManager.cpp:1631
 #, c-format
 msgid "Sell Price: %d %s each"
 msgstr "Цена продажи: %d — %s (за каждый)"
 
-#: ../../../src/ItemManager.cpp:1552
+#: ../../../src/ItemManager.cpp:1642
 msgid "Set:"
 msgstr "Набор:"
 
-#: ../../../src/ItemManager.cpp:1584 ../../../src/MenuPowers.cpp:1376
+#: ../../../src/ItemManager.cpp:1674 ../../../src/MenuPowers.cpp:1407
 msgid "Tap icon again for more options"
 msgstr "Нажмите по значку ещё раз для дополнительных опций"
 
-#: ../../../src/ItemManager.cpp:1616
+#: ../../../src/ItemManager.cpp:1691
 #, c-format
 msgid "Press [%s] to read"
 msgstr "Нажмите [%s], чтобы прочитать"
 
-#: ../../../src/ItemManager.cpp:1619 ../../../src/MenuPowers.cpp:1406
+#: ../../../src/ItemManager.cpp:1694 ../../../src/MenuPowers.cpp:1420
 #, c-format
 msgid "Press [%s] to use"
 msgstr "Нажмите [%s], чтобы использовать"
 
-#: ../../../src/ItemManager.cpp:1623 ../../../src/MenuPowers.cpp:1410
+#: ../../../src/ItemManager.cpp:1698 ../../../src/MenuPowers.cpp:1424
 #, c-format
 msgid "Press [%s] for more options"
 msgstr "Нажмите [%s] для дополнительных опций"
 
-#: ../../../src/ItemStorage.cpp:483
+#: ../../../src/ItemStorage.cpp:514
 msgid "Sort by: Type"
 msgstr "Упорядочить по: тип"
 
-#: ../../../src/ItemStorage.cpp:485
+#: ../../../src/ItemStorage.cpp:516
 msgid "Sort by: Quality"
 msgstr "Упорядочить по: качество"
 
-#: ../../../src/ItemStorage.cpp:487
+#: ../../../src/ItemStorage.cpp:518
 msgid "Sort by: Level"
 msgstr "Упорядочить по: уровень"
 
-#: ../../../src/ItemStorage.cpp:489
+#: ../../../src/ItemStorage.cpp:520
 msgid "Sort by: Sell Price"
 msgstr "Упорядочить по: цена продажи"
 
-#: ../../../src/LootManager.cpp:107 ../../../src/LootManager.cpp:109
-#: ../../../src/LootManager.cpp:111 ../../../src/MenuConfig.cpp:492
+#: ../../../src/LootManager.cpp:112 ../../../src/LootManager.cpp:114
+#: ../../../src/LootManager.cpp:116 ../../../src/MenuConfig.cpp:519
 msgid "Loot tooltip visibility"
 msgstr "Подсказка для выпадающих вещей"
 
-#: ../../../src/LootManager.cpp:107 ../../../src/MenuConfig.cpp:356
-#: ../../../src/MenuConfig.cpp:361
+#: ../../../src/LootManager.cpp:112 ../../../src/MenuConfig.cpp:363
+#: ../../../src/MenuConfig.cpp:378
 msgid "Hidden"
 msgstr "Скрывать"
 
-#: ../../../src/LootManager.cpp:109 ../../../src/MenuConfig.cpp:354
-#: ../../../src/MenuConfig.cpp:411
+#: ../../../src/LootManager.cpp:114 ../../../src/MenuConfig.cpp:361
+#: ../../../src/MenuConfig.cpp:428 ../../../src/MenuConfig.cpp:431
 msgid "Default"
 msgstr "По умолчанию"
 
-#: ../../../src/LootManager.cpp:111
+#: ../../../src/LootManager.cpp:116
 msgid "Show All"
 msgstr "Показать все"
 
-#: ../../../src/MapRenderer.cpp:1766
+#: ../../../src/LootManager.cpp:589
+#, c-format
+msgid "Pick up: %s"
+msgstr "Подобрать: %s"
+
+#: ../../../src/MapRenderer.cpp:1423
+msgid "Activate"
+msgstr "Активировать"
+
+#: ../../../src/MapRenderer.cpp:1771
 msgid "Map Legend"
 msgstr "Легенда карты"
 
-#: ../../../src/MapRenderer.cpp:1767
+#: ../../../src/MapRenderer.cpp:1772
 msgid "Start"
 msgstr "Начало"
 
-#: ../../../src/MapRenderer.cpp:1768 ../../../src/SDLInputState.cpp:676
-#: ../../../src/SDLInputState.cpp:706
+#: ../../../src/MapRenderer.cpp:1773 ../../../src/SDLInputState.cpp:728
+#: ../../../src/SDLInputState.cpp:758
 msgid "End"
 msgstr "End"
 
-#: ../../../src/MapRenderer.cpp:1769
+#: ../../../src/MapRenderer.cpp:1774
 msgid "Door"
 msgstr "Дверь"
 
-#: ../../../src/MapRenderer.cpp:1770
+#: ../../../src/MapRenderer.cpp:1775
 msgid "Key"
 msgstr "Ключ"
 
-#: ../../../src/MenuActionBar.cpp:92 ../../../src/MenuCharacter.cpp:54
-#: ../../../src/SDLInputState.cpp:930
+#: ../../../src/MenuActionBar.cpp:94 ../../../src/MenuCharacter.cpp:55
+#: ../../../src/SDLInputState.cpp:1399
 msgid "Character"
 msgstr "Персонаж"
 
-#: ../../../src/MenuActionBar.cpp:93 ../../../src/MenuInventory.cpp:180
-#: ../../../src/MenuVendor.cpp:58 ../../../src/SDLInputState.cpp:931
+#: ../../../src/MenuActionBar.cpp:95 ../../../src/MenuInventory.cpp:180
+#: ../../../src/MenuVendor.cpp:64 ../../../src/SDLInputState.cpp:1400
 msgid "Inventory"
 msgstr "Инвентарь"
 
-#: ../../../src/MenuActionBar.cpp:94 ../../../src/MenuPowers.cpp:160
-#: ../../../src/SDLInputState.cpp:932
+#: ../../../src/MenuActionBar.cpp:96 ../../../src/MenuPowers.cpp:174
+#: ../../../src/SDLInputState.cpp:1401
 msgid "Powers"
 msgstr "Способности"
 
-#: ../../../src/MenuActionBar.cpp:95 ../../../src/MenuLog.cpp:72
-#: ../../../src/SDLInputState.cpp:933
+#: ../../../src/MenuActionBar.cpp:97 ../../../src/MenuLog.cpp:72
+#: ../../../src/SDLInputState.cpp:1402
 msgid "Log"
 msgstr "Журнал"
 
-#: ../../../src/MenuActionBar.cpp:251 ../../../src/MenuActionBar.cpp:258
-#: ../../../src/MenuActionBar.cpp:261 ../../../src/MenuActionBar.cpp:267
+#: ../../../src/MenuActionBar.cpp:257 ../../../src/MenuActionBar.cpp:264
+#: ../../../src/MenuActionBar.cpp:267 ../../../src/MenuActionBar.cpp:273
 #, c-format
 msgid "Hotkey: %s"
 msgstr "Горячая клавиша: %s"
 
-#: ../../../src/MenuActionBar.cpp:668
+#: ../../../src/MenuActionBar.cpp:686
 msgid "Not enough MP."
 msgstr "Недостаточно маны."
 
-#: ../../../src/MenuActiveEffects.cpp:230
+#: ../../../src/MenuActiveEffects.cpp:260
 msgid "Remaining:"
 msgstr "Осталось:"
 
-#: ../../../src/MenuCharacter.cpp:73 ../../../src/MenuCharacter.cpp:78
+#: ../../../src/MenuCharacter.cpp:74 ../../../src/MenuCharacter.cpp:79
 msgid "Name"
 msgstr "Имя"
 
-#: ../../../src/MenuCharacter.cpp:74 ../../../src/MenuCharacter.cpp:79
+#: ../../../src/MenuCharacter.cpp:75 ../../../src/MenuCharacter.cpp:80
 msgid "Level"
 msgstr "Уровень"
 
-#: ../../../src/MenuCharacter.cpp:314
+#: ../../../src/MenuCharacter.cpp:315
 #, c-format
 msgid "Available stat points: %d"
 msgstr "Доступные очки атрибутов: %d"
 
-#: ../../../src/MenuCharacter.cpp:326
+#: ../../../src/MenuCharacter.cpp:327
 msgid "Core Stats"
 msgstr "Основные атрибуты"
 
-#: ../../../src/MenuCharacter.cpp:360
+#: ../../../src/MenuCharacter.cpp:361
 msgid "Offensive Stats"
 msgstr "Атрибуты атаки"
 
-#: ../../../src/MenuCharacter.cpp:375
+#: ../../../src/MenuCharacter.cpp:376
 #, c-format
 msgid "Elemental Damage (%s)"
 msgstr "Стихийный урон (%s)"
 
-#: ../../../src/MenuCharacter.cpp:409
+#: ../../../src/MenuCharacter.cpp:410
 msgid "Defensive Stats"
 msgstr "Атрибуты защиты"
 
-#: ../../../src/MenuCharacter.cpp:458
+#: ../../../src/MenuCharacter.cpp:459
 msgid "Miscellaneous Stats"
 msgstr "Разные атрибуты"
 
-#: ../../../src/MenuCharacter.cpp:478
+#: ../../../src/MenuCharacter.cpp:479
 msgid "Movement Speed"
 msgstr "Скорость передвижения"
 
-#: ../../../src/MenuCharacter.cpp:485
+#: ../../../src/MenuCharacter.cpp:486
 msgid "Attack Speed"
 msgstr "Скорость атаки"
 
-#: ../../../src/MenuCharacter.cpp:496 ../../../src/MenuStatBar.cpp:179
+#: ../../../src/MenuCharacter.cpp:497 ../../../src/MenuStatBar.cpp:184
 #, c-format
 msgid "XP: %lu"
 msgstr "Опыт: %lu"
 
-#: ../../../src/MenuCharacter.cpp:498
+#: ../../../src/MenuCharacter.cpp:499
 #, c-format
 msgid "Next: %lu"
 msgstr "Следующий: %lu"
 
-#: ../../../src/MenuCharacter.cpp:526 ../../../src/MenuCharacter.cpp:541
-#: ../../../src/MenuCharacter.cpp:549 ../../../src/MenuCharacter.cpp:560
-#: ../../../src/MenuCharacter.cpp:574 ../../../src/MenuCharacter.cpp:586
+#: ../../../src/MenuCharacter.cpp:527 ../../../src/MenuCharacter.cpp:542
+#: ../../../src/MenuCharacter.cpp:550 ../../../src/MenuCharacter.cpp:561
+#: ../../../src/MenuCharacter.cpp:575 ../../../src/MenuCharacter.cpp:587
 msgid "Related stats:"
 msgstr "Связанные атрибуты:"
 
-#: ../../../src/MenuCharacter.cpp:611 ../../../src/MenuCharacter.cpp:615
+#: ../../../src/MenuCharacter.cpp:612 ../../../src/MenuCharacter.cpp:616
 #, c-format
 msgid "Each level grants %s."
 msgstr "Каждый уровень прибавляет %s."
 
-#: ../../../src/MenuCharacter.cpp:627 ../../../src/MenuCharacter.cpp:634
+#: ../../../src/MenuCharacter.cpp:628 ../../../src/MenuCharacter.cpp:635
 #, c-format
 msgid "Each point of %s grants %s."
 msgstr "%s прибавляет %s при увеличении атрибута."
 
-#: ../../../src/MenuCharacter.cpp:719
+#: ../../../src/MenuCharacter.cpp:720
 msgid "Reduces damage taken from attacks of this damage type."
 msgstr "Уменьшает урон, получаемый от атак этого типа."
 
-#: ../../../src/MenuCharacter.cpp:771
+#: ../../../src/MenuCharacter.cpp:938
 #, c-format
 msgid ""
 "Upgrade Stat: %s\n"
@@ -583,51 +600,51 @@ msgstr ""
 "Улучшить атрибут: %s\n"
 "Использует 1 очко атрибутов"
 
-#: ../../../src/MenuConfig.cpp:258 ../../../src/MenuConfig.cpp:1476
+#: ../../../src/MenuConfig.cpp:262 ../../../src/MenuConfig.cpp:1555
 msgid "Assign:"
 msgstr "Назначение:"
 
-#: ../../../src/MenuConfig.cpp:259
+#: ../../../src/MenuConfig.cpp:263
 msgid "New"
 msgstr "Новое"
 
-#: ../../../src/MenuConfig.cpp:260 ../../../src/MenuManager.cpp:1895
+#: ../../../src/MenuConfig.cpp:264 ../../../src/MenuManager.cpp:1933
 msgid "Clear"
 msgstr "Очистить"
 
-#: ../../../src/MenuConfig.cpp:262
+#: ../../../src/MenuConfig.cpp:266
 msgid "Reset ALL settings?"
 msgstr "Сбросить ВСЕ настройки?"
 
-#: ../../../src/MenuConfig.cpp:273 ../../../src/MenuNumPicker.cpp:49
+#: ../../../src/MenuConfig.cpp:277 ../../../src/MenuNumPicker.cpp:49
 msgid "OK"
 msgstr "ОК"
 
-#: ../../../src/MenuConfig.cpp:274
+#: ../../../src/MenuConfig.cpp:278
 msgid "Defaults"
 msgstr "По умолчанию"
 
-#: ../../../src/MenuConfig.cpp:277 ../../../src/MenuGameOver.cpp:73
+#: ../../../src/MenuConfig.cpp:281 ../../../src/MenuGameOver.cpp:73
 msgid "Continue"
 msgstr "Продолжить"
 
-#: ../../../src/MenuConfig.cpp:279
+#: ../../../src/MenuConfig.cpp:283
 msgid "Save Game"
 msgstr "Сохранить игру"
 
-#: ../../../src/MenuConfig.cpp:333
+#: ../../../src/MenuConfig.cpp:340
 msgid "<unknown>"
 msgstr "<unknown>"
 
-#: ../../../src/MenuConfig.cpp:336
+#: ../../../src/MenuConfig.cpp:343
 msgid "All Mods"
 msgstr "Все модификации"
 
-#: ../../../src/MenuConfig.cpp:337
+#: ../../../src/MenuConfig.cpp:344
 msgid "All Core Mods"
 msgstr "Все основные модификации"
 
-#: ../../../src/MenuConfig.cpp:354
+#: ../../../src/MenuConfig.cpp:361
 msgid ""
 "Show all loot tooltips, except for those that would be obscured by the "
 "player or an enemy. Temporarily show all loot tooltips with 'Alt'."
@@ -635,18 +652,18 @@ msgstr ""
 "Показывать подсказку выпавших предметов на удалении от игрока или "
 "противника, при нажатии клавиши «Alt» и наведении курсора."
 
-#: ../../../src/MenuConfig.cpp:355
+#: ../../../src/MenuConfig.cpp:362
 msgid "Show all"
 msgstr "Показывать всегда"
 
-#: ../../../src/MenuConfig.cpp:355
+#: ../../../src/MenuConfig.cpp:362
 msgid ""
 "Always show loot tooltips. Temporarily hide all loot tooltips with 'Alt'."
 msgstr ""
 "Всегда показывать подсказку выпавших предметов. Временно скрыть подсказку "
 "клавишей «Alt»."
 
-#: ../../../src/MenuConfig.cpp:356
+#: ../../../src/MenuConfig.cpp:363
 msgid ""
 "Always hide loot tooltips, except for when a piece of loot is hovered with "
 "the mouse cursor. Temporarily show all loot tooltips with 'Alt'."
@@ -654,15 +671,47 @@ msgstr ""
 "Не показывать подсказку выпавших предметов до наведения на них курсора. "
 "Временная подсказка для всех предметов клавишей «Alt»."
 
-#: ../../../src/MenuConfig.cpp:359
+#: ../../../src/MenuConfig.cpp:366
+msgid "Automatic"
+msgstr "Автоматически"
+
+#: ../../../src/MenuConfig.cpp:367
+msgid "Xbox"
+msgstr "Xbox"
+
+#: ../../../src/MenuConfig.cpp:368
+msgid "PlayStation 3"
+msgstr "PlayStation 3"
+
+#: ../../../src/MenuConfig.cpp:369
+msgid "PlayStation 4"
+msgstr "PlayStation 4"
+
+#: ../../../src/MenuConfig.cpp:370
+msgid "PlayStation 5"
+msgstr "PlayStation 5"
+
+#: ../../../src/MenuConfig.cpp:371
+msgid "Nintendo Switch"
+msgstr "Nintendo Switch"
+
+#: ../../../src/MenuConfig.cpp:372
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
+#: ../../../src/MenuConfig.cpp:373
+msgid "Steam Controller"
+msgstr "Steam Controller"
+
+#: ../../../src/MenuConfig.cpp:376
 msgid "Visible"
 msgstr "Видно"
 
-#: ../../../src/MenuConfig.cpp:360
+#: ../../../src/MenuConfig.cpp:377
 msgid "Visible (2x zoom)"
 msgstr "Видно (2x увеличение)"
 
-#: ../../../src/MenuConfig.cpp:364
+#: ../../../src/MenuConfig.cpp:381
 msgid ""
 "Controls the type of warning to be activated when the player is below the "
 "low health threshold."
@@ -670,51 +719,51 @@ msgstr ""
 "Управляет типом уведомления, которое будет активировано, когда игрок "
 "находится ниже порога низкого уровня здоровья."
 
-#: ../../../src/MenuConfig.cpp:365
+#: ../../../src/MenuConfig.cpp:382
 msgid "- Display a message"
 msgstr "- Отображение сообщения"
 
-#: ../../../src/MenuConfig.cpp:366
+#: ../../../src/MenuConfig.cpp:383
 msgid "- Play a sound"
 msgstr "- Воспроизвести звук"
 
-#: ../../../src/MenuConfig.cpp:367
+#: ../../../src/MenuConfig.cpp:384
 msgid "- Change the cursor"
 msgstr "- Изменение курсора"
 
-#: ../../../src/MenuConfig.cpp:369 ../../../src/MenuConfig.cpp:387
+#: ../../../src/MenuConfig.cpp:386 ../../../src/MenuConfig.cpp:404
 msgid "Disabled"
 msgstr "Отключено"
 
-#: ../../../src/MenuConfig.cpp:370
+#: ../../../src/MenuConfig.cpp:387
 msgid "All"
 msgstr "Все"
 
-#: ../../../src/MenuConfig.cpp:371
+#: ../../../src/MenuConfig.cpp:388
 msgid "Message & Cursor"
 msgstr "Сообщение и курсор"
 
-#: ../../../src/MenuConfig.cpp:372
+#: ../../../src/MenuConfig.cpp:389
 msgid "Message & Sound"
 msgstr "Сообщение и звук"
 
-#: ../../../src/MenuConfig.cpp:373
+#: ../../../src/MenuConfig.cpp:390
 msgid "Sound & Cursor"
 msgstr "Звук и курсор"
 
-#: ../../../src/MenuConfig.cpp:374
+#: ../../../src/MenuConfig.cpp:391
 msgid "Message"
 msgstr "Сообщение"
 
-#: ../../../src/MenuConfig.cpp:375
+#: ../../../src/MenuConfig.cpp:392
 msgid "Cursor"
 msgstr "Курсор"
 
-#: ../../../src/MenuConfig.cpp:376
+#: ../../../src/MenuConfig.cpp:393
 msgid "Sound"
 msgstr "Звук"
 
-#: ../../../src/MenuConfig.cpp:382
+#: ../../../src/MenuConfig.cpp:399
 msgid ""
 "When the player's health drops below the given threshold, the low health "
 "notifications are triggered if one or more of them is enabled."
@@ -722,26 +771,36 @@ msgstr ""
 "Когда здоровье игрока падает ниже заданного порога, срабатывают уведомления "
 "о низком уровне здоровья, если одно или несколько из них включены."
 
-#: ../../../src/MenuConfig.cpp:386
+#: ../../../src/MenuConfig.cpp:403
 msgid ""
 "When enabled, eligible loot will be picked up automatically when nearby."
 msgstr ""
 "Если включено, подходящая добыча будет подобрана автоматически, когда вы "
 "окажетесь поблизости."
 
-#: ../../../src/MenuConfig.cpp:388
+#: ../../../src/MenuConfig.cpp:405
 msgid "Enabled"
 msgstr "Включено"
 
-#: ../../../src/MenuConfig.cpp:389
+#: ../../../src/MenuConfig.cpp:406
 msgid "Only currency"
 msgstr "Только валюта"
 
-#: ../../../src/MenuConfig.cpp:406
+#: ../../../src/MenuConfig.cpp:423
 msgid "The maximum frame rate that the game will be allowed to run at."
 msgstr "Максимальная частота кадров, с которой будет работать игра."
 
-#: ../../../src/MenuConfig.cpp:410
+#: ../../../src/MenuConfig.cpp:427
+msgid ""
+"The render size refers to the height in pixels of the surface used to draw "
+"the game. Mods define the allowed render sizes, but this option allows "
+"overriding the minimum size."
+msgstr ""
+"Размер рендеринга означает высоту в пикселях поверхности, используемой для "
+"отрисовки игры. Моды определяют допустимые размеры рендеринга, но этот "
+"параметр позволяет переопределить минимальный размер."
+
+#: ../../../src/MenuConfig.cpp:430
 msgid ""
 "The render size refers to the height in pixels of the surface used to draw "
 "the game. Mods define the allowed render sizes, but this option allows "
@@ -751,200 +810,208 @@ msgstr ""
 "для отрисовки игры. Модификации определяют допустимые размеры отображения, "
 "но эта опция позволяет переопределить максимальный размер."
 
-#: ../../../src/MenuConfig.cpp:436 ../../../src/MenuConfig.cpp:1957
+#: ../../../src/MenuConfig.cpp:462 ../../../src/MenuConfig.cpp:2044
 #: ../../../src/MenuGameOver.cpp:77 ../../../src/MenuGameOver.cpp:121
 msgid "Exit"
 msgstr "Выйти"
 
-#: ../../../src/MenuConfig.cpp:437
+#: ../../../src/MenuConfig.cpp:463
 msgid "Video"
 msgstr "Видео"
 
-#: ../../../src/MenuConfig.cpp:438
+#: ../../../src/MenuConfig.cpp:464
 msgid "Audio"
 msgstr "Аудио"
 
-#: ../../../src/MenuConfig.cpp:439
+#: ../../../src/MenuConfig.cpp:465
 msgid "Game"
 msgstr "Игра"
 
-#: ../../../src/MenuConfig.cpp:440
+#: ../../../src/MenuConfig.cpp:466
 msgid "Interface"
 msgstr "Интерфейс"
 
-#: ../../../src/MenuConfig.cpp:441
+#: ../../../src/MenuConfig.cpp:467
 msgid "Input"
 msgstr "Управление"
 
-#: ../../../src/MenuConfig.cpp:442
+#: ../../../src/MenuConfig.cpp:468
 msgid "Keybindings"
 msgstr "Привязки клавиш"
 
-#: ../../../src/MenuConfig.cpp:456
+#: ../../../src/MenuConfig.cpp:482
 msgid "Paused"
 msgstr "Игра на паузе"
 
-#: ../../../src/MenuConfig.cpp:459
+#: ../../../src/MenuConfig.cpp:485
 msgid "Time Played"
 msgstr "Время в игре"
 
-#: ../../../src/MenuConfig.cpp:465
+#: ../../../src/MenuConfig.cpp:491
 msgid "Renderer"
 msgstr "Отображение"
 
-#: ../../../src/MenuConfig.cpp:466
+#: ../../../src/MenuConfig.cpp:492
 msgid "Full Screen Mode"
 msgstr "Полноэкранный режим"
 
-#: ../../../src/MenuConfig.cpp:467
+#: ../../../src/MenuConfig.cpp:493
 msgid "Hardware surfaces"
 msgstr "Аппаратные поверхности"
 
-#: ../../../src/MenuConfig.cpp:468
+#: ../../../src/MenuConfig.cpp:494
 msgid "V-Sync"
 msgstr "Верт. синхронизация"
 
-#: ../../../src/MenuConfig.cpp:469
+#: ../../../src/MenuConfig.cpp:495
 msgid "Texture Filtering"
 msgstr "Фильтрация текстур"
 
-#: ../../../src/MenuConfig.cpp:470
+#: ../../../src/MenuConfig.cpp:496
 msgid "DPI scaling"
 msgstr "Масштабирование DPI"
 
-#: ../../../src/MenuConfig.cpp:471
+#: ../../../src/MenuConfig.cpp:497
 msgid "Parallax Layers"
 msgstr "Слои параллакса"
 
-#: ../../../src/MenuConfig.cpp:472
+#: ../../../src/MenuConfig.cpp:498
+msgid "Minimum Render Size"
+msgstr "Мин. размер рендеринга"
+
+#: ../../../src/MenuConfig.cpp:499
 msgid "Maximum Render Size"
 msgstr "Максимальный размер отображения"
 
-#: ../../../src/MenuConfig.cpp:473
+#: ../../../src/MenuConfig.cpp:500
 msgid "Frame Limit"
 msgstr "Ограничение кадров"
 
-#: ../../../src/MenuConfig.cpp:474
+#: ../../../src/MenuConfig.cpp:501
 msgid "Threaded Image Loading"
 msgstr "Потоковая загрузка изображений"
 
-#: ../../../src/MenuConfig.cpp:475
+#: ../../../src/MenuConfig.cpp:502
 msgid "Show player behind walls"
 msgstr "Показывать игрока за стенами"
 
-#: ../../../src/MenuConfig.cpp:477
+#: ../../../src/MenuConfig.cpp:504
 msgid "Sound Volume"
 msgstr "Громкость звука"
 
-#: ../../../src/MenuConfig.cpp:478
+#: ../../../src/MenuConfig.cpp:505
 msgid "Music Volume"
 msgstr "Громкость музыки"
 
-#: ../../../src/MenuConfig.cpp:479
+#: ../../../src/MenuConfig.cpp:506
 msgid "Mute audio when window loses focus"
 msgstr "Отключение звука при потере фокуса окна"
 
-#: ../../../src/MenuConfig.cpp:481
+#: ../../../src/MenuConfig.cpp:508
 msgid "Automatically equip items"
 msgstr "Сразу надевать предметы"
 
-#: ../../../src/MenuConfig.cpp:482
+#: ../../../src/MenuConfig.cpp:509
 msgid "Automatically pick up loot"
 msgstr "Автоматический сбор добычи"
 
-#: ../../../src/MenuConfig.cpp:483
+#: ../../../src/MenuConfig.cpp:510
 msgid "Low health notification"
 msgstr "Уведомл. при низк. уров. здоровья"
 
-#: ../../../src/MenuConfig.cpp:484
+#: ../../../src/MenuConfig.cpp:511
 msgid "Low health threshold"
 msgstr "Порог низкого уровня здоровья"
 
-#: ../../../src/MenuConfig.cpp:487
+#: ../../../src/MenuConfig.cpp:514
 msgid "Show FPS"
 msgstr "Показывать частоту кадров"
 
-#: ../../../src/MenuConfig.cpp:488
+#: ../../../src/MenuConfig.cpp:515
 msgid "Use system mouse cursor"
 msgstr "Использовать системный курсор мыши"
 
-#: ../../../src/MenuConfig.cpp:489
+#: ../../../src/MenuConfig.cpp:516
 msgid "Colorblind Mode"
 msgstr "Режим адаптации для дальтоников"
 
-#: ../../../src/MenuConfig.cpp:490
+#: ../../../src/MenuConfig.cpp:517
 msgid "Developer Mode"
 msgstr "Режим разработчика"
 
-#: ../../../src/MenuConfig.cpp:491
+#: ../../../src/MenuConfig.cpp:518
 msgid "Subtitles"
 msgstr "Субтитры"
 
-#: ../../../src/MenuConfig.cpp:493
+#: ../../../src/MenuConfig.cpp:520
 msgid "Mini-map mode"
 msgstr "Режим мини-карты"
 
-#: ../../../src/MenuConfig.cpp:494
+#: ../../../src/MenuConfig.cpp:521
 msgid "Always show stat bar labels"
 msgstr "Всегда показывать текст в строке состояния"
 
-#: ../../../src/MenuConfig.cpp:495
+#: ../../../src/MenuConfig.cpp:522
 msgid "Allow stat bar auto-hiding"
 msgstr "Разрешить модам автоскрытие панелей"
 
-#: ../../../src/MenuConfig.cpp:496
+#: ../../../src/MenuConfig.cpp:523
 msgid "Show combat text"
 msgstr "Показывать сообщения битвы"
 
-#: ../../../src/MenuConfig.cpp:497
+#: ../../../src/MenuConfig.cpp:524
 msgid "Show item comparison tooltips"
 msgstr "Показать всплывающие подсказки сравнения предметов"
 
-#: ../../../src/MenuConfig.cpp:498
+#: ../../../src/MenuConfig.cpp:525
 msgid "Pause game when window loses focus"
 msgstr "Пауза при потере фокуса окна"
 
-#: ../../../src/MenuConfig.cpp:501
+#: ../../../src/MenuConfig.cpp:528
 msgid "Joystick"
 msgstr "Геймпад"
 
-#: ../../../src/MenuConfig.cpp:502
+#: ../../../src/MenuConfig.cpp:529
 msgid "Move hero using mouse"
 msgstr "Управлять героем мышью"
 
-#: ../../../src/MenuConfig.cpp:503
+#: ../../../src/MenuConfig.cpp:530
 msgid "Mouse aim"
 msgstr "Целиться мышью"
 
-#: ../../../src/MenuConfig.cpp:504
+#: ../../../src/MenuConfig.cpp:531
 msgid "Do not use mouse"
 msgstr "Не использовать мышь"
 
-#: ../../../src/MenuConfig.cpp:505
+#: ../../../src/MenuConfig.cpp:532
 msgid "Swap mouse movement button"
 msgstr "Поменять кнопки перемещения мыши"
 
-#: ../../../src/MenuConfig.cpp:506
+#: ../../../src/MenuConfig.cpp:533
 msgid "Attack with mouse movement"
 msgstr "Атака движением мыши"
 
-#: ../../../src/MenuConfig.cpp:507
+#: ../../../src/MenuConfig.cpp:534
 msgid "Joystick Deadzone"
 msgstr "Мёртвая зона геймпада"
 
-#: ../../../src/MenuConfig.cpp:508
+#: ../../../src/MenuConfig.cpp:535
 msgid "Joystick Rumble"
 msgstr "Вибрация геймпада"
 
-#: ../../../src/MenuConfig.cpp:509
+#: ../../../src/MenuConfig.cpp:536
+msgid "Joystick Prompts"
+msgstr "Подсказки джойстика"
+
+#: ../../../src/MenuConfig.cpp:537
 msgid "Touch Controls"
 msgstr "Сенсорное управление"
 
-#: ../../../src/MenuConfig.cpp:510
+#: ../../../src/MenuConfig.cpp:538
 msgid "Touch Gamepad Scaling"
 msgstr "Масштабир. сенсорного геймпада"
 
-#: ../../../src/MenuConfig.cpp:635
+#: ../../../src/MenuConfig.cpp:663
 msgid ""
 "Will try to store surfaces in video memory versus system memory. The effect "
 "this has on performance depends on the renderer."
@@ -952,7 +1019,7 @@ msgstr ""
 "Будет нагружать память видеокарты вместо системной памяти. Эффект зависит от"
 " настройки отображения."
 
-#: ../../../src/MenuConfig.cpp:636
+#: ../../../src/MenuConfig.cpp:664
 msgid ""
 "Prevents screen tearing. Disable if you experience \"stuttering\" in "
 "windowed mode or input lag."
@@ -960,7 +1027,7 @@ msgstr ""
 "Предотвращает разрывы экрана. Отключите, если вы испытываете прерывания в "
 "оконном режиме или задержку в игре."
 
-#: ../../../src/MenuConfig.cpp:637
+#: ../../../src/MenuConfig.cpp:665
 msgid ""
 "When enabled, this uses the screen DPI in addition to the window dimensions "
 "to scale the rendering resolution. Otherwise, only the window dimensions are"
@@ -970,7 +1037,7 @@ msgstr ""
 "DPI экрана в дополнение к размерам окна. В противном случае используются "
 "только размеры окна."
 
-#: ../../../src/MenuConfig.cpp:638
+#: ../../../src/MenuConfig.cpp:666
 msgid ""
 "This enables parallax (non-tile) layers. Disabling this setting can improve "
 "performance in some cases."
@@ -978,7 +1045,7 @@ msgstr ""
 "Включает параллаксные (не плиточные) слои. Отключение этой настройки может "
 "повысить производительность в некоторых случаях."
 
-#: ../../../src/MenuConfig.cpp:639
+#: ../../../src/MenuConfig.cpp:667
 msgid ""
 "Use multiple CPU threads when loading some images. Try disabling this option"
 " if you experience instability during loading."
@@ -986,7 +1053,7 @@ msgstr ""
 "Использовать несколько потоков процессора при загрузке некоторых "
 "изображений. Попробуйте отключить этот параметр, если загрузка нестабильна."
 
-#: ../../../src/MenuConfig.cpp:640
+#: ../../../src/MenuConfig.cpp:668
 msgid ""
 "Lowers the opacity of wall tiles that are covering the player. Disabling "
 "this option may improve performace in some circumstances."
@@ -994,13 +1061,13 @@ msgstr ""
 "Уменьшает полупрозрачность настенной плитки, покрывающей игрока. Отключение "
 "этого параметра может улучшить производительность в некоторых случаях."
 
-#: ../../../src/MenuConfig.cpp:641
+#: ../../../src/MenuConfig.cpp:669
 msgid ""
 "Provides additional text for information that is primarily conveyed through "
 "color."
 msgstr "Предоставлять дополнительный текст для информации связанной с цветом."
 
-#: ../../../src/MenuConfig.cpp:642
+#: ../../../src/MenuConfig.cpp:670
 msgid ""
 "Some mods will automatically hide the stat bars when they are inactive. "
 "Disabling this option will keep them displayed at all times."
@@ -1008,7 +1075,7 @@ msgstr ""
 "Некоторые модификации автоматически скрывают панель опыта/маны/здоровья. "
 "Отключив эту опцию панели будут отображаться постоянно."
 
-#: ../../../src/MenuConfig.cpp:643
+#: ../../../src/MenuConfig.cpp:671
 msgid ""
 "When enabled, empty equipment slots will be filled with applicable items "
 "when they are obtained."
@@ -1016,7 +1083,7 @@ msgstr ""
 "Если включено, то пустые ячейки предметов сразу будут заполняться "
 "подходящими предметами."
 
-#: ../../../src/MenuConfig.cpp:644
+#: ../../../src/MenuConfig.cpp:672
 msgid ""
 "When enabled, tooltips for equipped items of the same type are shown next to"
 " standard item tooltips."
@@ -1024,14 +1091,14 @@ msgstr ""
 "Если включено, подсказки для надетых предметов одного типа отображаются "
 "рядом со стандартными подсказками предметов."
 
-#: ../../../src/MenuConfig.cpp:645
+#: ../../../src/MenuConfig.cpp:673
 msgid ""
 "This allows the game to be controlled entirely with the keyboard (or "
 "joystick)."
 msgstr ""
 "Это позволяет управлять игрой полностью с помощью клавиатуры (или геймпада)."
 
-#: ../../../src/MenuConfig.cpp:646
+#: ../../../src/MenuConfig.cpp:674
 msgid ""
 "When 'Move hero using mouse' is enabled, this setting controls if 'Main1' or"
 " 'Main2' is used to move the hero. If enabled, 'Main2' will move the hero "
@@ -1041,7 +1108,7 @@ msgstr ""
 "для перемещения героя использоваться клавиши «Главная1» или «Главная2». Если"
 " включено, вместо «Главная1» будет использоваться «Главная2»."
 
-#: ../../../src/MenuConfig.cpp:647
+#: ../../../src/MenuConfig.cpp:675
 msgid ""
 "When 'Move hero using mouse' is enabled, this setting controls if the Power "
 "assigned to the movement button can be used by targeting an enemy. If this "
@@ -1053,13 +1120,13 @@ msgstr ""
 "на противника. Если отключено, то для доступа к меню способностей, "
 "назначенной кнопке перемещения, необходимо использовать «Shift»."
 
-#: ../../../src/MenuConfig.cpp:648
+#: ../../../src/MenuConfig.cpp:676
 msgid ""
 "The player's attacks will be aimed in the direction of the mouse cursor when"
 " this is enabled."
 msgstr "Атаки игрока будут направлены в сторону курсора мыши, если включено."
 
-#: ../../../src/MenuConfig.cpp:649
+#: ../../../src/MenuConfig.cpp:677
 msgid ""
 "When enabled, a virtual gamepad will be added in-game. Other interactions, "
 "such as drag-and-drop behavior, are also altered to better suit touch input."
@@ -1068,139 +1135,147 @@ msgstr ""
 "взаимодействия, такие как перетаскивание, также будут изменены, чтобы лучше "
 "соответствовать сенсорному управлению."
 
-#: ../../../src/MenuConfig.cpp:782
+#: ../../../src/MenuConfig.cpp:810
 msgid "Active Mods"
 msgstr "Запущенные модификации"
 
-#: ../../../src/MenuConfig.cpp:791
+#: ../../../src/MenuConfig.cpp:819
 msgid "Available Mods"
 msgstr "Доступные модификации"
 
-#: ../../../src/MenuConfig.cpp:810
+#: ../../../src/MenuConfig.cpp:838
 msgid "<< Disable"
 msgstr "<< Отключить"
 
-#: ../../../src/MenuConfig.cpp:816
+#: ../../../src/MenuConfig.cpp:844
 msgid "Enable >>"
 msgstr "Включить >>"
 
-#: ../../../src/MenuConfig.cpp:1063
+#: ../../../src/MenuConfig.cpp:911 ../../../src/Widget.cpp:81
+msgid "Back"
+msgstr "Назад"
+
+#: ../../../src/MenuConfig.cpp:917
+msgid "Switch navigation"
+msgstr "Переключить навигацию"
+
+#: ../../../src/MenuConfig.cpp:1117
 msgid "Bindings for:"
 msgstr "Привязки для:"
 
-#: ../../../src/MenuConfig.cpp:1795
+#: ../../../src/MenuConfig.cpp:1881
 msgid "Core mod"
 msgstr "Основная модификация"
 
-#: ../../../src/MenuConfig.cpp:1808
+#: ../../../src/MenuConfig.cpp:1894
 msgid "Version:"
 msgstr "Версия:"
 
-#: ../../../src/MenuConfig.cpp:1813
+#: ../../../src/MenuConfig.cpp:1899
 msgid "Game:"
 msgstr "Игра:"
 
-#: ../../../src/MenuConfig.cpp:1818
+#: ../../../src/MenuConfig.cpp:1904
 msgid "Engine version:"
 msgstr "Версия движка:"
 
-#: ../../../src/MenuConfig.cpp:1826
+#: ../../../src/MenuConfig.cpp:1912
 msgid "Requires mods:"
 msgstr "Требуются модификации:"
 
-#: ../../../src/MenuConfig.cpp:1875
+#: ../../../src/MenuConfig.cpp:1962
 msgid "Can not remove this binding."
 msgstr "Невозможно удалить эту привязку."
 
-#: ../../../src/MenuConfig.cpp:1940 ../../../src/SDLInputState.cpp:772
-#: ../../../src/SDLInputState.cpp:797
+#: ../../../src/MenuConfig.cpp:2027 ../../../src/SDLInputState.cpp:824
+#: ../../../src/SDLInputState.cpp:1266
 msgid "(none)"
 msgstr "(нет)"
 
-#: ../../../src/MenuConfig.cpp:1957 ../../../src/MenuGameOver.cpp:75
+#: ../../../src/MenuConfig.cpp:2044 ../../../src/MenuGameOver.cpp:75
 msgid "Save & Exit"
 msgstr "Сохр. и выйти"
 
-#: ../../../src/MenuDevConsole.cpp:202
+#: ../../../src/MenuDevConsole.cpp:203
 #, c-format
 msgid "Use '%s' to inspect with the cursor."
 msgstr "Используй «%s», чтобы исследовать с помощью курсора."
 
-#: ../../../src/MenuDevConsole.cpp:207
+#: ../../../src/MenuDevConsole.cpp:208
 msgid "Arguments with spaces should be enclosed with double quotes. Example:"
 msgstr ""
 "Аргументы с пробелами должны быть заключены в двойные кавычки. Пример:"
 
-#: ../../../src/MenuDevConsole.cpp:208
+#: ../../../src/MenuDevConsole.cpp:209
 msgid "Type 'help' to get a list of commands."
 msgstr "Введи «help», чтобы увидеть список команд."
 
-#: ../../../src/MenuDevConsole.cpp:211
+#: ../../../src/MenuDevConsole.cpp:212
 msgid "Developer Console"
 msgstr "Консоль разработчика"
 
-#: ../../../src/MenuDevConsole.cpp:282 ../../../src/MenuDevConsole.cpp:286
+#: ../../../src/MenuDevConsole.cpp:283 ../../../src/MenuDevConsole.cpp:287
 msgid "px"
 msgstr "пикс."
 
-#: ../../../src/MenuDevConsole.cpp:297
+#: ../../../src/MenuDevConsole.cpp:298
 msgid "Distance"
 msgstr "Дистанция"
 
-#: ../../../src/MenuDevConsole.cpp:312 ../../../src/MenuDevConsole.cpp:360
-#: ../../../src/MenuDevConsole.cpp:374
+#: ../../../src/MenuDevConsole.cpp:313 ../../../src/MenuDevConsole.cpp:361
+#: ../../../src/MenuDevConsole.cpp:375
 msgid "Entity"
 msgstr "Объект"
 
-#: ../../../src/MenuDevConsole.cpp:334 ../../../src/MenuDevConsole.cpp:341
+#: ../../../src/MenuDevConsole.cpp:335 ../../../src/MenuDevConsole.cpp:342
 msgid "none"
 msgstr "отсутствует"
 
-#: ../../../src/MenuDevConsole.cpp:335 ../../../src/MenuDevConsole.cpp:337
+#: ../../../src/MenuDevConsole.cpp:336 ../../../src/MenuDevConsole.cpp:338
 msgid "wall"
 msgstr "стена"
 
-#: ../../../src/MenuDevConsole.cpp:336 ../../../src/MenuDevConsole.cpp:338
+#: ../../../src/MenuDevConsole.cpp:337 ../../../src/MenuDevConsole.cpp:339
 msgid "short wall / pit"
 msgstr "короткая стена / бездна"
 
-#: ../../../src/MenuDevConsole.cpp:339
+#: ../../../src/MenuDevConsole.cpp:340
 msgid "entity"
 msgstr "объект"
 
-#: ../../../src/MenuDevConsole.cpp:340
+#: ../../../src/MenuDevConsole.cpp:341
 msgid "entity, ally"
 msgstr "объект, союзник"
 
-#: ../../../src/MenuDevConsole.cpp:347
+#: ../../../src/MenuDevConsole.cpp:348
 msgid "Tile"
 msgstr "Плитка"
 
-#: ../../../src/MenuDevConsole.cpp:449
+#: ../../../src/MenuDevConsole.cpp:450
 msgid "Shortcut saved."
 msgstr "Горячая клавиша сохранена."
 
-#: ../../../src/MenuDevConsole.cpp:476
+#: ../../../src/MenuDevConsole.cpp:477
 msgid "For procedural maps, prints a color-coded map."
 msgstr "Для процедурных карт печатается карта с цветовой кодировкой."
 
-#: ../../../src/MenuDevConsole.cpp:477
+#: ../../../src/MenuDevConsole.cpp:478
 msgid "adds a power to the action bar"
 msgstr "добавляет способность в панель действий"
 
-#: ../../../src/MenuDevConsole.cpp:478
+#: ../../../src/MenuDevConsole.cpp:479
 msgid "turns on/off the display of the FPS counter"
 msgstr "переключает счётчик частоты кадров"
 
-#: ../../../src/MenuDevConsole.cpp:479
+#: ../../../src/MenuDevConsole.cpp:480
 msgid "turns on/off all of the HUD elements"
 msgstr "переключает отображение элементов интерфейса"
 
-#: ../../../src/MenuDevConsole.cpp:480
+#: ../../../src/MenuDevConsole.cpp:481
 msgid "turns on/off the developer hud"
 msgstr "переключает интерфейс разработчика"
 
-#: ../../../src/MenuDevConsole.cpp:481
+#: ../../../src/MenuDevConsole.cpp:482
 msgid ""
 "Prints a list of powers that match a search term. No search term will list "
 "all items"
@@ -1208,11 +1283,11 @@ msgstr ""
 "Выводит найденные способности. Если ничего не указать, показывает все "
 "доступные способности"
 
-#: ../../../src/MenuDevConsole.cpp:482
+#: ../../../src/MenuDevConsole.cpp:483
 msgid "Prints out all the map filenames located in the \"maps/\" directory."
 msgstr "Печатает все названия файлов в каталоге «maps/»."
 
-#: ../../../src/MenuDevConsole.cpp:483
+#: ../../../src/MenuDevConsole.cpp:484
 msgid ""
 "Prints out the active campaign statuses that match a search term. No search "
 "term will list all active statuses"
@@ -1220,7 +1295,7 @@ msgstr ""
 "Выводит найденные состояния активных кампаний. Если ничего не указать, "
 "показывает все активные состояния"
 
-#: ../../../src/MenuDevConsole.cpp:484
+#: ../../../src/MenuDevConsole.cpp:485
 msgid ""
 "Prints a list of items that match a search term. No search term will list "
 "all items"
@@ -1228,77 +1303,77 @@ msgstr ""
 "Выводит список найденных предметов. Если ничего не указать, показывает все "
 "предметы"
 
-#: ../../../src/MenuDevConsole.cpp:485
+#: ../../../src/MenuDevConsole.cpp:486
 msgid "Assign a console command to a shortcut key."
 msgstr "Назначение консольной команды горячей клавише."
 
-#: ../../../src/MenuDevConsole.cpp:486 ../../../src/MenuDevConsole.cpp:487
+#: ../../../src/MenuDevConsole.cpp:487 ../../../src/MenuDevConsole.cpp:488
 msgid ""
 "parses a series of event components and executes them as a single event"
 msgstr "анализирует набор компонентов событий и выполняет их как одно событие"
 
-#: ../../../src/MenuDevConsole.cpp:488
+#: ../../../src/MenuDevConsole.cpp:489
 msgid "clears the command history"
 msgstr "очищает историю команд"
 
-#: ../../../src/MenuDevConsole.cpp:489
+#: ../../../src/MenuDevConsole.cpp:490
 msgid "displays this text"
 msgstr "показывает этот текст"
 
-#: ../../../src/MenuDevConsole.cpp:496
+#: ../../../src/MenuDevConsole.cpp:497
 msgid "Toggled the developer hud"
 msgstr "Переключён интерфейс разработчика"
 
-#: ../../../src/MenuDevConsole.cpp:500
+#: ../../../src/MenuDevConsole.cpp:501
 msgid "Toggled the hud"
 msgstr "Переключён интерфейс"
 
-#: ../../../src/MenuDevConsole.cpp:504
+#: ../../../src/MenuDevConsole.cpp:505
 msgid "Toggled the FPS counter"
 msgstr "Переключён счётчик частоты кадров"
 
-#: ../../../src/MenuDevConsole.cpp:654
+#: ../../../src/MenuDevConsole.cpp:663
 msgid "ERROR: Incorrect number of arguments"
 msgstr "ОШИБКА: Неверное количество аргументов"
 
-#: ../../../src/MenuDevConsole.cpp:656 ../../../src/MenuDevConsole.cpp:669
-#: ../../../src/MenuDevConsole.cpp:715
+#: ../../../src/MenuDevConsole.cpp:665 ../../../src/MenuDevConsole.cpp:678
+#: ../../../src/MenuDevConsole.cpp:724
 msgid "HINT:"
 msgstr "ПОДСКАЗКА:"
 
-#: ../../../src/MenuDevConsole.cpp:656
+#: ../../../src/MenuDevConsole.cpp:665
 msgid "<id>"
 msgstr "<id>"
 
-#: ../../../src/MenuDevConsole.cpp:664
+#: ../../../src/MenuDevConsole.cpp:673
 #, c-format
 msgid "3 | <%s> | %s"
 msgstr "3 | <%s> | %s"
 
-#: ../../../src/MenuDevConsole.cpp:665
+#: ../../../src/MenuDevConsole.cpp:674
 #, c-format
 msgid "2 | <%s> | %s"
 msgstr "2 | <%s> | %s"
 
-#: ../../../src/MenuDevConsole.cpp:666
+#: ../../../src/MenuDevConsole.cpp:675
 #, c-format
 msgid "1 | <%s> | %s"
 msgstr "1 | <%s> | %s"
 
-#: ../../../src/MenuDevConsole.cpp:667
+#: ../../../src/MenuDevConsole.cpp:676
 msgid "Current shortcuts:"
 msgstr "Текущие горячие клавиши:"
 
-#: ../../../src/MenuDevConsole.cpp:676
+#: ../../../src/MenuDevConsole.cpp:685
 #, c-format
 msgid "Enter the command you wish to save to slot %d."
 msgstr "Введите команду, которую вы хотите сохранить в ячейке %d."
 
-#: ../../../src/MenuDevConsole.cpp:680
+#: ../../../src/MenuDevConsole.cpp:689
 msgid "ERROR: Not a valid shortcut slot."
 msgstr "ОШИБКА: Недействительная ячейка для горячей клавиши."
 
-#: ../../../src/MenuDevConsole.cpp:686
+#: ../../../src/MenuDevConsole.cpp:695
 msgid ""
 "Procedural chunk maps are only available for generated maps. This map is "
 "either not a procedural map, or the chunk data is corrupt."
@@ -1306,37 +1381,37 @@ msgstr ""
 "Процедурные карты чанков доступны только для сгенерированных карт. Эта карта"
 " либо не является процедурной, либо данные чанков повреждены."
 
-#: ../../../src/MenuDevConsole.cpp:703
+#: ../../../src/MenuDevConsole.cpp:712
 #, c-format
 msgid "ERROR: '%s' is not a valid event key"
 msgstr "ОШИБКА: «%s» — недопустимый ключ события"
 
-#: ../../../src/MenuDevConsole.cpp:713
+#: ../../../src/MenuDevConsole.cpp:722
 msgid "ERROR: Too few arguments"
 msgstr "ОШИБКА: недостаточно аргументов"
 
-#: ../../../src/MenuDevConsole.cpp:715
+#: ../../../src/MenuDevConsole.cpp:724
 msgid "<key>=<val> <key>=<val> ..."
 msgstr "<key>=<val> <key>=<val> ..."
 
-#: ../../../src/MenuDevConsole.cpp:720
+#: ../../../src/MenuDevConsole.cpp:729
 msgid "ERROR: Unknown command"
 msgstr "ОШИБКА: неизвестная команда"
 
-#: ../../../src/MenuDevConsole.cpp:722
+#: ../../../src/MenuDevConsole.cpp:731
 msgid "HINT: Type help"
 msgstr "ПОДСКАЗКА: введите help"
 
-#: ../../../src/MenuEnemy.cpp:167
+#: ../../../src/MenuEnemy.cpp:173
 #, c-format
 msgid "%s level %d"
 msgstr "%s %d-го уровня"
 
-#: ../../../src/MenuEnemy.cpp:191
+#: ../../../src/MenuEnemy.cpp:197
 msgid "Dead"
 msgstr "Мёртв"
 
-#: ../../../src/MenuEnemy.cpp:193
+#: ../../../src/MenuEnemy.cpp:199
 msgid "Destroyed"
 msgstr "Разрушено"
 
@@ -1364,62 +1439,66 @@ msgstr "Потеряно %s%% от текущего опыта."
 msgid "Lost %s."
 msgstr "Потеряно %s."
 
-#: ../../../src/MenuInventory.cpp:453 ../../../src/MenuStash.cpp:308
+#: ../../../src/MenuInventory.cpp:456 ../../../src/MenuStash.cpp:308
 #, c-format
 msgid "%d %s"
 msgstr "%d — %s"
 
-#: ../../../src/MenuInventory.cpp:502
+#: ../../../src/MenuInventory.cpp:505
 msgid "Pick up item(s):"
 msgstr "Подобрать предметы:"
 
-#: ../../../src/MenuInventory.cpp:503
+#: ../../../src/MenuInventory.cpp:506
 msgid "Use or equip item:"
 msgstr "Использовать или надеть предмет:"
 
-#: ../../../src/MenuInventory.cpp:504
+#: ../../../src/MenuInventory.cpp:507
 #, c-format
 msgid "%s modifiers"
 msgstr "Переместить предмет - %s "
 
-#: ../../../src/MenuInventory.cpp:505
+#: ../../../src/MenuInventory.cpp:508
 msgid "Select a quantity of item:"
 msgstr "Выбор количества предметов:"
 
-#: ../../../src/MenuInventory.cpp:508
+#: ../../../src/MenuInventory.cpp:511
 msgid "Stash item stack:"
 msgstr "Спрятать связку предметов в тайник:"
 
-#: ../../../src/MenuInventory.cpp:510
+#: ../../../src/MenuInventory.cpp:513
 msgid "Sell item stack:"
 msgstr "Продать связку предметов:"
 
-#: ../../../src/MenuInventory.cpp:788
+#: ../../../src/MenuInventory.cpp:791
 msgid "You don't have enough of the required item."
 msgstr "Недостаточно требуемых предметов."
 
-#: ../../../src/MenuInventory.cpp:800
+#: ../../../src/MenuInventory.cpp:803
 msgid "You can't use this item right now."
 msgstr "Вы не можете использовать этот предмет сейчас."
 
-#: ../../../src/MenuInventory.cpp:825
+#: ../../../src/MenuInventory.cpp:828
 msgid "This item can only be used from the action bar."
 msgstr "Этот предмет можно использовать только с панели действия."
 
-#: ../../../src/MenuInventory.cpp:946
+#: ../../../src/MenuInventory.cpp:949
 msgid "Inventory is full."
 msgstr "Инвентарь полон."
 
-#: ../../../src/MenuInventory.cpp:1074
+#: ../../../src/MenuInventory.cpp:1127
+msgid "You do not have the required items to craft."
+msgstr "У вас нет необходимых предметов для создания."
+
+#: ../../../src/MenuInventory.cpp:1129
 #, c-format
 msgid "Not enough %s."
 msgstr "Недостаточно %s."
 
-#: ../../../src/MenuInventory.cpp:1094 ../../../src/MenuInventory.cpp:1101
+#: ../../../src/MenuInventory.cpp:1150 ../../../src/MenuInventory.cpp:1157
 msgid "This item can not be sold."
 msgstr "Этот предмет нельзя продать."
 
-#: ../../../src/MenuInventory.cpp:1399
+#: ../../../src/MenuInventory.cpp:1459
 #, c-format
 msgid "Equipped set %d."
 msgstr "Надет набор %d."
@@ -1436,48 +1515,50 @@ msgstr "Заметки"
 msgid "Choose an action:"
 msgstr "Выберите действие:"
 
-#: ../../../src/MenuManager.cpp:539 ../../../src/MenuManager.cpp:1220
+#: ../../../src/MenuManager.cpp:551 ../../../src/MenuManager.cpp:1267
 msgid "This item can not be dropped."
 msgstr "Этот предмет нельзя выбросить."
 
-#: ../../../src/MenuManager.cpp:1824 ../../../src/MenuManager.cpp:1841
+#: ../../../src/MenuManager.cpp:1862 ../../../src/MenuManager.cpp:1879
 msgid "Equipped"
 msgstr "Надето"
 
-#: ../../../src/MenuManager.cpp:1888 ../../../src/MenuManager.cpp:1939
+#: ../../../src/MenuManager.cpp:1926 ../../../src/MenuManager.cpp:1977
+#: ../../../src/WidgetSlot.cpp:345
 msgid "Use"
 msgstr "Использовать"
 
-#: ../../../src/MenuManager.cpp:1892 ../../../src/MenuManager.cpp:1935
-#: ../../../src/MenuManager.cpp:1973
+#: ../../../src/MenuManager.cpp:1930 ../../../src/MenuManager.cpp:1973
+#: ../../../src/MenuManager.cpp:2011
 msgid "Move"
 msgstr "Передвижение"
 
-#: ../../../src/MenuManager.cpp:1908 ../../../src/MenuManager.cpp:1943
+#: ../../../src/MenuManager.cpp:1946 ../../../src/MenuManager.cpp:1981
+#: ../../../src/WidgetSlot.cpp:347
 msgid "Equip"
 msgstr "Надеть"
 
-#: ../../../src/MenuManager.cpp:1912
+#: ../../../src/MenuManager.cpp:1950
 msgid "Upgrade"
 msgstr "Улучшить"
 
-#: ../../../src/MenuManager.cpp:1927 ../../../src/MenuManager.cpp:1958
+#: ../../../src/MenuManager.cpp:1965 ../../../src/MenuManager.cpp:1996
 msgid "Sell"
 msgstr "Продать"
 
-#: ../../../src/MenuManager.cpp:1931 ../../../src/MenuManager.cpp:1976
+#: ../../../src/MenuManager.cpp:1969 ../../../src/MenuManager.cpp:2014
 msgid "Transfer"
 msgstr "Передать"
 
-#: ../../../src/MenuManager.cpp:1949
+#: ../../../src/MenuManager.cpp:1987
 msgid "Add to bar"
 msgstr "Добавить в меню"
 
-#: ../../../src/MenuManager.cpp:1954
+#: ../../../src/MenuManager.cpp:1992
 msgid "Drop"
 msgstr "Выбросить"
 
-#: ../../../src/MenuManager.cpp:1990
+#: ../../../src/MenuManager.cpp:2028
 msgid "Buy"
 msgstr "Купить"
 
@@ -1485,140 +1566,140 @@ msgstr "Купить"
 msgid "Enter amount:"
 msgstr "Введите количество:"
 
-#: ../../../src/MenuPowers.cpp:968
+#: ../../../src/MenuPowers.cpp:126
+msgid "Magical Shield"
+msgstr "Магический щит"
+
+#: ../../../src/MenuPowers.cpp:127
+msgid "Healing"
+msgstr "Лечение"
+
+#: ../../../src/MenuPowers.cpp:992
 msgid "Passive"
 msgstr "Пассивное"
 
-#: ../../../src/MenuPowers.cpp:975
+#: ../../../src/MenuPowers.cpp:999
 #, c-format
 msgid "Costs %s MP"
 msgstr "Тратит %s ед. маны"
 
-#: ../../../src/MenuPowers.cpp:979
+#: ../../../src/MenuPowers.cpp:1003
 #, c-format
 msgid "Costs %s HP"
 msgstr "Тратит %s ед. здоровья"
 
-#: ../../../src/MenuPowers.cpp:989
+#: ../../../src/MenuPowers.cpp:1013
 msgid "Cooldown:"
 msgstr "Задержка использования:"
 
-#: ../../../src/MenuPowers.cpp:1097 ../../../src/MenuPowers.cpp:1100
+#: ../../../src/MenuPowers.cpp:1121 ../../../src/MenuPowers.cpp:1127
 msgid "Damage per second"
 msgstr "Урона в секунду"
 
-#: ../../../src/MenuPowers.cpp:1103 ../../../src/MenuPowers.cpp:1106
+#: ../../../src/MenuPowers.cpp:1133 ../../../src/MenuPowers.cpp:1136
 msgid "HP per second"
 msgstr "Жизни в секунду"
 
-#: ../../../src/MenuPowers.cpp:1109 ../../../src/MenuPowers.cpp:1112
+#: ../../../src/MenuPowers.cpp:1139 ../../../src/MenuPowers.cpp:1142
 msgid "MP per second"
 msgstr "Маны в секунду"
 
-#: ../../../src/MenuPowers.cpp:1116
+#: ../../../src/MenuPowers.cpp:1146
 msgid "Immobilize"
 msgstr "Удержание"
 
-#: ../../../src/MenuPowers.cpp:1124
+#: ../../../src/MenuPowers.cpp:1154
 msgid "Resist All Negative Effects"
 msgstr "Сопр. всем негат. эффектам"
 
-#: ../../../src/MenuPowers.cpp:1128
+#: ../../../src/MenuPowers.cpp:1158
 msgid "Stun"
 msgstr "Оглушение"
 
-#: ../../../src/MenuPowers.cpp:1131
+#: ../../../src/MenuPowers.cpp:1161
 msgid "Automatic revive on death"
 msgstr "Автоматически возрождаться после смерти"
 
-#: ../../../src/MenuPowers.cpp:1134
+#: ../../../src/MenuPowers.cpp:1164
 msgid "Convert"
 msgstr "Преобразовать"
 
-#: ../../../src/MenuPowers.cpp:1137
+#: ../../../src/MenuPowers.cpp:1167
 msgid "Fear"
 msgstr "Страх"
 
-#: ../../../src/MenuPowers.cpp:1140
+#: ../../../src/MenuPowers.cpp:1170
 msgid "Lifespan"
 msgstr "Продолжительность жизни"
 
-#: ../../../src/MenuPowers.cpp:1164
-msgid "Magical Shield"
-msgstr "Магический щит"
-
-#: ../../../src/MenuPowers.cpp:1193
-msgid "Healing"
-msgstr "Лечение"
-
-#: ../../../src/MenuPowers.cpp:1196
+#: ../../../src/MenuPowers.cpp:1229
 msgid "Knockback"
 msgstr "силы отдачи"
 
-#: ../../../src/MenuPowers.cpp:1220
+#: ../../../src/MenuPowers.cpp:1253
 #, c-format
 msgid "%s%% chance"
 msgstr "Шанс: %s%%"
 
-#: ../../../src/MenuPowers.cpp:1244
+#: ../../../src/MenuPowers.cpp:1277
 msgid "Base Accuracy"
 msgstr "Базовая меткость"
 
-#: ../../../src/MenuPowers.cpp:1264
+#: ../../../src/MenuPowers.cpp:1297
 msgid "Base Critical Chance"
 msgstr "Базовый шанс критич. урона"
 
-#: ../../../src/MenuPowers.cpp:1272
+#: ../../../src/MenuPowers.cpp:1305
 msgid "Ignores Absorption"
 msgstr "Игнорирует поглощение"
 
-#: ../../../src/MenuPowers.cpp:1277
+#: ../../../src/MenuPowers.cpp:1310
 msgid "Ignores Avoidance"
 msgstr "Игнорирует уклонение"
 
-#: ../../../src/MenuPowers.cpp:1282
+#: ../../../src/MenuPowers.cpp:1315
 #, c-format
 msgid "%s%% Chance to crit slowed targets"
 msgstr "Шанс критического урона по замедленным целям: %s%%"
 
-#: ../../../src/MenuPowers.cpp:1287
+#: ../../../src/MenuPowers.cpp:1320
 #, c-format
 msgid "Damage dealt as: %s"
 msgstr "Наносимый тип урона: %s"
 
-#: ../../../src/MenuPowers.cpp:1299
+#: ../../../src/MenuPowers.cpp:1332
 #, c-format
 msgid "Spawn limit: %d"
 msgstr "Предел призыва: %d"
 
-#: ../../../src/MenuPowers.cpp:1306
+#: ../../../src/MenuPowers.cpp:1339
 #, c-format
 msgid "Requires a %s"
 msgstr "Требуется %s"
 
-#: ../../../src/MenuPowers.cpp:1344 ../../../src/MenuPowers.cpp:1347
+#: ../../../src/MenuPowers.cpp:1375 ../../../src/MenuPowers.cpp:1378
 #, c-format
 msgid "Requires Power: %s"
 msgstr "Требуемая способность: %s"
 
-#: ../../../src/MenuPowers.cpp:1356
+#: ../../../src/MenuPowers.cpp:1387
 msgid "Click to Unlock (uses 1 Skill Point)"
 msgstr "Щёлкните, чтобы открыть (за 1 очко навыка)"
 
-#: ../../../src/MenuPowers.cpp:1360 ../../../src/MenuPowers.cpp:1362
+#: ../../../src/MenuPowers.cpp:1391 ../../../src/MenuPowers.cpp:1393
 msgid "Requires 1 Skill Point"
 msgstr "Требуется 1 очко навыка"
 
-#: ../../../src/MenuPowers.cpp:1605
+#: ../../../src/MenuPowers.cpp:1621
 #, c-format
 msgid "Available skill points: %d"
 msgstr "Доступные очки навыков: %d"
 
-#: ../../../src/MenuPowers.cpp:1637
+#: ../../../src/MenuPowers.cpp:1653
 msgid "Next Level:"
 msgstr "Следующий уровень:"
 
-#: ../../../src/MenuPowers.cpp:1648
+#: ../../../src/MenuPowers.cpp:1664
 #, c-format
 msgid ""
 "Upgrade to: %s (Level %d)\n"
@@ -1652,520 +1733,538 @@ msgstr "Тайник заполнен."
 msgid "Can not store item in stash: %s"
 msgstr "Невозможно положить предмет в тайник: %s"
 
-#: ../../../src/MenuStatBar.cpp:182
+#: ../../../src/MenuStatBar.cpp:187
 #, c-format
 msgid "XP: %lu/%lu"
 msgstr "Опыт: %lu/%lu"
 
-#: ../../../src/MenuTalker.cpp:475
+#: ../../../src/MenuTalker.cpp:224
+msgid "Next"
+msgstr "Далее"
+
+#: ../../../src/MenuTalker.cpp:481
 #, c-format
 msgid "<dialog node %d>"
 msgstr "<диалоговый выбор %d>"
 
-#: ../../../src/MenuTalker.cpp:483
+#: ../../../src/MenuTalker.cpp:489
 msgid "Trade"
 msgstr "Обмен"
 
-#: ../../../src/MenuVendor.cpp:59
+#: ../../../src/MenuVendor.cpp:65
 msgid "Buyback"
 msgstr "Выкуп"
 
-#: ../../../src/MenuVendor.cpp:288
+#: ../../../src/MenuVendor.cpp:66
+msgid "Craft"
+msgstr "Создание"
+
+#: ../../../src/MenuVendor.cpp:346
 msgid "Vendor"
 msgstr "Торговец"
 
-#: ../../../src/PowerManager.cpp:1565
+#: ../../../src/PowerManager.cpp:1628
 #, c-format
 msgid "+%s Shield"
 msgstr "+%s щит"
 
-#: ../../../src/PowerManager.cpp:1862
+#: ../../../src/PowerManager.cpp:1940
 msgid "You are already transformed, untransform first."
 msgstr "Вы уже трансформированы, сперва перетрансформируйтесь."
 
-#: ../../../src/PowerManager.cpp:1874
+#: ../../../src/PowerManager.cpp:1952
 msgid "Could not untransform at this position."
 msgstr "Здесь нельзя перетрансформироваться."
 
-#: ../../../src/QuestLog.cpp:215
+#: ../../../src/QuestLog.cpp:242
 msgid "Completed Quests"
 msgstr "Выполненные задания"
 
-#: ../../../src/SaveLoad.cpp:272 ../../../src/SaveLoad.cpp:273
+#: ../../../src/SaveLoad.cpp:273 ../../../src/SaveLoad.cpp:274
 msgid "Game saved."
 msgstr "Игра сохранена."
 
-#: ../../../src/SDLInputState.cpp:98
+#: ../../../src/SDLInputState.cpp:99
 #, c-format
 msgid "Can not bind: %s"
 msgstr "Невозможно привязать: %s"
 
-#: ../../../src/SDLInputState.cpp:107
+#: ../../../src/SDLInputState.cpp:108
 #, c-format
 msgid "'%s' is no longer bound to:"
 msgstr "«%s» больше не привязана(-о) к:"
 
-#: ../../../src/SDLInputState.cpp:672
+#: ../../../src/SDLInputState.cpp:724
 msgid "BkSp"
 msgstr "BkSp"
 
-#: ../../../src/SDLInputState.cpp:673
+#: ../../../src/SDLInputState.cpp:725
 msgid "Caps"
 msgstr "Caps"
 
-#: ../../../src/SDLInputState.cpp:674
+#: ../../../src/SDLInputState.cpp:726
 msgid "Del"
 msgstr "Del"
 
-#: ../../../src/SDLInputState.cpp:675 ../../../src/SDLInputState.cpp:705
-#: ../../../src/SDLInputState.cpp:917
+#: ../../../src/SDLInputState.cpp:727 ../../../src/SDLInputState.cpp:757
+#: ../../../src/SDLInputState.cpp:1386
 msgid "Down"
 msgstr "Вниз"
 
-#: ../../../src/SDLInputState.cpp:677
+#: ../../../src/SDLInputState.cpp:729
 msgid "Esc"
 msgstr "Esc"
 
-#: ../../../src/SDLInputState.cpp:678 ../../../src/SDLInputState.cpp:708
+#: ../../../src/SDLInputState.cpp:730 ../../../src/SDLInputState.cpp:760
 msgid "Home"
 msgstr "Home"
 
-#: ../../../src/SDLInputState.cpp:679
+#: ../../../src/SDLInputState.cpp:731
 msgid "Ins"
 msgstr "Ins"
 
-#: ../../../src/SDLInputState.cpp:680
+#: ../../../src/SDLInputState.cpp:732
 msgid "LAlt"
 msgstr "Л. Alt"
 
-#: ../../../src/SDLInputState.cpp:681
+#: ../../../src/SDLInputState.cpp:733
 msgid "LCtrl"
 msgstr "Л. Ctrl"
 
-#: ../../../src/SDLInputState.cpp:682 ../../../src/SDLInputState.cpp:712
-#: ../../../src/SDLInputState.cpp:918
+#: ../../../src/SDLInputState.cpp:734 ../../../src/SDLInputState.cpp:764
+#: ../../../src/SDLInputState.cpp:1387
 msgid "Left"
 msgstr "Влево"
 
-#: ../../../src/SDLInputState.cpp:683
+#: ../../../src/SDLInputState.cpp:735
 msgid "LShft"
 msgstr "Л. Shift"
 
-#: ../../../src/SDLInputState.cpp:684
+#: ../../../src/SDLInputState.cpp:736
 msgid "Num"
 msgstr "Num"
 
-#: ../../../src/SDLInputState.cpp:685
+#: ../../../src/SDLInputState.cpp:737
 msgid "PgDn"
 msgstr "PgDn"
 
-#: ../../../src/SDLInputState.cpp:686
+#: ../../../src/SDLInputState.cpp:738
 msgid "PgUp"
 msgstr "PgUp"
 
-#: ../../../src/SDLInputState.cpp:687 ../../../src/SDLInputState.cpp:717
+#: ../../../src/SDLInputState.cpp:739 ../../../src/SDLInputState.cpp:769
 msgid "Pause"
 msgstr "Pause"
 
-#: ../../../src/SDLInputState.cpp:688
+#: ../../../src/SDLInputState.cpp:740
 msgid "Print"
 msgstr "PrntScr"
 
-#: ../../../src/SDLInputState.cpp:689
+#: ../../../src/SDLInputState.cpp:741
 msgid "RAlt"
 msgstr "П. Alt"
 
-#: ../../../src/SDLInputState.cpp:690
+#: ../../../src/SDLInputState.cpp:742
 msgid "RCtrl"
 msgstr "П. Ctrl"
 
-#: ../../../src/SDLInputState.cpp:691
+#: ../../../src/SDLInputState.cpp:743
 msgid "Ret"
 msgstr "Return"
 
-#: ../../../src/SDLInputState.cpp:692 ../../../src/SDLInputState.cpp:722
-#: ../../../src/SDLInputState.cpp:919
+#: ../../../src/SDLInputState.cpp:744 ../../../src/SDLInputState.cpp:774
+#: ../../../src/SDLInputState.cpp:1388
 msgid "Right"
 msgstr "Вправо"
 
-#: ../../../src/SDLInputState.cpp:693
+#: ../../../src/SDLInputState.cpp:745
 msgid "RShft"
 msgstr "П. Shift"
 
-#: ../../../src/SDLInputState.cpp:694
+#: ../../../src/SDLInputState.cpp:746
 msgid "SLock"
 msgstr "Scroll Lock"
 
-#: ../../../src/SDLInputState.cpp:695
+#: ../../../src/SDLInputState.cpp:747
 msgid "Spc"
 msgstr "Прбл"
 
-#: ../../../src/SDLInputState.cpp:696 ../../../src/SDLInputState.cpp:726
+#: ../../../src/SDLInputState.cpp:748 ../../../src/SDLInputState.cpp:778
 msgid "Tab"
 msgstr "Tab"
 
-#: ../../../src/SDLInputState.cpp:697 ../../../src/SDLInputState.cpp:727
-#: ../../../src/SDLInputState.cpp:916
+#: ../../../src/SDLInputState.cpp:749 ../../../src/SDLInputState.cpp:779
+#: ../../../src/SDLInputState.cpp:1385
 msgid "Up"
 msgstr "Вверх"
 
-#: ../../../src/SDLInputState.cpp:702
+#: ../../../src/SDLInputState.cpp:754
 msgid "Backspace"
 msgstr "Backspace"
 
-#: ../../../src/SDLInputState.cpp:703
+#: ../../../src/SDLInputState.cpp:755
 msgid "CapsLock"
 msgstr "Caps Lock"
 
-#: ../../../src/SDLInputState.cpp:704 ../../../src/SDLInputState.cpp:957
+#: ../../../src/SDLInputState.cpp:756 ../../../src/SDLInputState.cpp:1426
 msgid "Delete"
 msgstr "Удалить"
 
-#: ../../../src/SDLInputState.cpp:707
+#: ../../../src/SDLInputState.cpp:759
 msgid "Escape"
 msgstr "Escape"
 
-#: ../../../src/SDLInputState.cpp:709
+#: ../../../src/SDLInputState.cpp:761
 msgid "Insert"
 msgstr "Insert"
 
-#: ../../../src/SDLInputState.cpp:710
+#: ../../../src/SDLInputState.cpp:762
 msgid "Left Alt"
 msgstr "Левый Alt"
 
-#: ../../../src/SDLInputState.cpp:711
+#: ../../../src/SDLInputState.cpp:763
 msgid "Left Ctrl"
 msgstr "Левый Ctrl"
 
-#: ../../../src/SDLInputState.cpp:713
+#: ../../../src/SDLInputState.cpp:765
 msgid "Left Shift"
 msgstr "Левый Shift"
 
-#: ../../../src/SDLInputState.cpp:714
+#: ../../../src/SDLInputState.cpp:766
 msgid "NumLock"
 msgstr "NumLock"
 
-#: ../../../src/SDLInputState.cpp:715
+#: ../../../src/SDLInputState.cpp:767
 msgid "PageDown"
 msgstr "PageDown"
 
-#: ../../../src/SDLInputState.cpp:716
+#: ../../../src/SDLInputState.cpp:768
 msgid "PageUp"
 msgstr "PageUp"
 
-#: ../../../src/SDLInputState.cpp:718
+#: ../../../src/SDLInputState.cpp:770
 msgid "PrintScreen"
 msgstr "Print Screen"
 
-#: ../../../src/SDLInputState.cpp:719
+#: ../../../src/SDLInputState.cpp:771
 msgid "Right Alt"
 msgstr "Правый Alt"
 
-#: ../../../src/SDLInputState.cpp:720
+#: ../../../src/SDLInputState.cpp:772
 msgid "Right Ctrl"
 msgstr "Правый Ctrl"
 
-#: ../../../src/SDLInputState.cpp:721
+#: ../../../src/SDLInputState.cpp:773
 msgid "Return"
 msgstr "Return"
 
-#: ../../../src/SDLInputState.cpp:723
+#: ../../../src/SDLInputState.cpp:775
 msgid "Right Shift"
 msgstr "Правый Shift"
 
-#: ../../../src/SDLInputState.cpp:724
+#: ../../../src/SDLInputState.cpp:776
 msgid "ScrollLock"
 msgstr "Scroll Lock"
 
-#: ../../../src/SDLInputState.cpp:725
+#: ../../../src/SDLInputState.cpp:777
 msgid "Space"
 msgstr "Пробел"
 
-#: ../../../src/SDLInputState.cpp:737
+#: ../../../src/SDLInputState.cpp:789
 #, c-format
 msgid "M%d"
 msgstr "М%d"
 
-#: ../../../src/SDLInputState.cpp:743
+#: ../../../src/SDLInputState.cpp:795
 #, c-format
 msgid "Mouse %d"
 msgstr "Мышь %d"
 
-#: ../../../src/SDLInputState.cpp:752 ../../../src/SDLInputState.cpp:761
+#: ../../../src/SDLInputState.cpp:804 ../../../src/SDLInputState.cpp:813
 msgid "(unknown)"
 msgstr "(неизвестно)"
 
-#: ../../../src/SDLInputState.cpp:817
+#: ../../../src/SDLInputState.cpp:1286
 msgid "Touch control D-Pad"
 msgstr "Сенсорное управление крестовиной"
 
-#: ../../../src/SDLInputState.cpp:843
+#: ../../../src/SDLInputState.cpp:1312
 msgid "Touch control buttons"
 msgstr "Сенсорные клавиши"
 
-#: ../../../src/SDLInputState.cpp:915
+#: ../../../src/SDLInputState.cpp:1384
 msgid "Accept"
 msgstr "Принять"
 
-#: ../../../src/SDLInputState.cpp:920
+#: ../../../src/SDLInputState.cpp:1389
 msgid "Bar1"
 msgstr "Меню1"
 
-#: ../../../src/SDLInputState.cpp:921
+#: ../../../src/SDLInputState.cpp:1390
 msgid "Bar2"
 msgstr "Меню2"
 
-#: ../../../src/SDLInputState.cpp:922
+#: ../../../src/SDLInputState.cpp:1391
 msgid "Bar3"
 msgstr "Меню3"
 
-#: ../../../src/SDLInputState.cpp:923
+#: ../../../src/SDLInputState.cpp:1392
 msgid "Bar4"
 msgstr "Меню4"
 
-#: ../../../src/SDLInputState.cpp:924
+#: ../../../src/SDLInputState.cpp:1393
 msgid "Bar5"
 msgstr "Меню5"
 
-#: ../../../src/SDLInputState.cpp:925
+#: ../../../src/SDLInputState.cpp:1394
 msgid "Bar6"
 msgstr "Меню6"
 
-#: ../../../src/SDLInputState.cpp:926
+#: ../../../src/SDLInputState.cpp:1395
 msgid "Bar7"
 msgstr "Меню7"
 
-#: ../../../src/SDLInputState.cpp:927
+#: ../../../src/SDLInputState.cpp:1396
 msgid "Bar8"
 msgstr "Меню8"
 
-#: ../../../src/SDLInputState.cpp:928
+#: ../../../src/SDLInputState.cpp:1397
 msgid "Bar9"
 msgstr "Меню9"
 
-#: ../../../src/SDLInputState.cpp:929
+#: ../../../src/SDLInputState.cpp:1398
 msgid "Bar0"
 msgstr "Меню0"
 
-#: ../../../src/SDLInputState.cpp:934
+#: ../../../src/SDLInputState.cpp:1403
 msgid "Main1"
 msgstr "Главная1"
 
-#: ../../../src/SDLInputState.cpp:935
+#: ../../../src/SDLInputState.cpp:1404
 msgid "Main2"
 msgstr "Главная2"
 
-#: ../../../src/SDLInputState.cpp:936
+#: ../../../src/SDLInputState.cpp:1405
 msgid "Next Equip Set"
 msgstr "Следующий набор снаряжения"
 
-#: ../../../src/SDLInputState.cpp:937
+#: ../../../src/SDLInputState.cpp:1406
 msgid "Previous Equip Set"
 msgstr "Предыдущий набор снаряжения"
 
-#: ../../../src/SDLInputState.cpp:938
+#: ../../../src/SDLInputState.cpp:1407
 msgid "Mini-map Mode"
 msgstr "Режим мини-карты"
 
-#: ../../../src/SDLInputState.cpp:939
+#: ../../../src/SDLInputState.cpp:1408
 msgid "Loot Tooltip Mode"
 msgstr "Режим подсказки для выпавших вещей"
 
-#: ../../../src/SDLInputState.cpp:940
+#: ../../../src/SDLInputState.cpp:1409
 msgid "Action Bar Edit"
 msgstr "Изменить панель действий"
 
-#: ../../../src/SDLInputState.cpp:941
+#: ../../../src/SDLInputState.cpp:1410 ../../../src/WidgetTabControl.cpp:288
 msgid "Menu: Next Page"
 msgstr "Меню: Следующая страница"
 
-#: ../../../src/SDLInputState.cpp:942
+#: ../../../src/SDLInputState.cpp:1411 ../../../src/WidgetTabControl.cpp:290
 msgid "Menu: Previous Page"
 msgstr "Меню: Предыдущая страница"
 
-#: ../../../src/SDLInputState.cpp:943
+#: ../../../src/SDLInputState.cpp:1412
 msgid "Menu: Activate"
 msgstr "Меню: Активировать"
 
-#: ../../../src/SDLInputState.cpp:944
+#: ../../../src/SDLInputState.cpp:1413
 msgid "Pause Game"
 msgstr "Пауза"
 
-#: ../../../src/SDLInputState.cpp:945
+#: ../../../src/SDLInputState.cpp:1414
 msgid "Cycle Menus"
 msgstr "Переключение меню"
 
-#: ../../../src/SDLInputState.cpp:946
+#: ../../../src/SDLInputState.cpp:1415
 msgid "Aim Up"
 msgstr "Целься вверх"
 
-#: ../../../src/SDLInputState.cpp:947
+#: ../../../src/SDLInputState.cpp:1416
 msgid "Aim Down"
 msgstr "Целься вниз"
 
-#: ../../../src/SDLInputState.cpp:948
+#: ../../../src/SDLInputState.cpp:1417
 msgid "Aim Left"
 msgstr "Целься влево"
 
-#: ../../../src/SDLInputState.cpp:949
+#: ../../../src/SDLInputState.cpp:1418
 msgid "Aim Right"
 msgstr "Целься вправо"
 
-#: ../../../src/SDLInputState.cpp:950
+#: ../../../src/SDLInputState.cpp:1419
 msgid "Developer Menu"
 msgstr "Меню разработчика"
 
-#: ../../../src/SDLInputState.cpp:951
+#: ../../../src/SDLInputState.cpp:1420
 msgid "Developer Command 1"
 msgstr "Команда разработчика 1"
 
-#: ../../../src/SDLInputState.cpp:952
+#: ../../../src/SDLInputState.cpp:1421
 msgid "Developer Command 2"
 msgstr "Команда разработчика 2"
 
-#: ../../../src/SDLInputState.cpp:953
+#: ../../../src/SDLInputState.cpp:1422
 msgid "Developer Command 3"
 msgstr "Команда разработчика 3"
 
-#: ../../../src/SDLInputState.cpp:954
+#: ../../../src/SDLInputState.cpp:1423
 msgid "Ctrl"
 msgstr "CTRL"
 
-#: ../../../src/SDLInputState.cpp:955
+#: ../../../src/SDLInputState.cpp:1424
 msgid "Shift"
 msgstr "SHIFT"
 
-#: ../../../src/SDLInputState.cpp:956
+#: ../../../src/SDLInputState.cpp:1425
 msgid "Alt"
 msgstr "ALT"
 
-#: ../../../src/SDLInputState.cpp:959
+#: ../../../src/SDLInputState.cpp:1428
 msgid "Left Mouse"
 msgstr "ЛКМ"
 
-#: ../../../src/SDLInputState.cpp:960
+#: ../../../src/SDLInputState.cpp:1429
 msgid "Middle Mouse"
 msgstr "СКМ"
 
-#: ../../../src/SDLInputState.cpp:961
+#: ../../../src/SDLInputState.cpp:1430
 msgid "Right Mouse"
 msgstr "ПКМ"
 
-#: ../../../src/SDLInputState.cpp:962
+#: ../../../src/SDLInputState.cpp:1431
 msgid "Wheel Up"
 msgstr "Колёсико вверх"
 
-#: ../../../src/SDLInputState.cpp:963
+#: ../../../src/SDLInputState.cpp:1432
 msgid "Wheel Down"
 msgstr "Колёсико вниз"
 
-#: ../../../src/SDLInputState.cpp:964
+#: ../../../src/SDLInputState.cpp:1433
 msgid "Mouse X1"
 msgstr "Мышь X1"
 
-#: ../../../src/SDLInputState.cpp:965
+#: ../../../src/SDLInputState.cpp:1434
 msgid "Mouse X2"
 msgstr "Мышь X2"
 
-#: ../../../src/SDLInputState.cpp:967
+#: ../../../src/SDLInputState.cpp:1436
 msgid "X360: A"
 msgstr "X360: A"
 
-#: ../../../src/SDLInputState.cpp:968
+#: ../../../src/SDLInputState.cpp:1437
 msgid "X360: B"
 msgstr "X360: B"
 
-#: ../../../src/SDLInputState.cpp:969
+#: ../../../src/SDLInputState.cpp:1438
 msgid "X360: X"
 msgstr "X360: X"
 
-#: ../../../src/SDLInputState.cpp:970
+#: ../../../src/SDLInputState.cpp:1439
 msgid "X360: Y"
 msgstr "X360: Y"
 
-#: ../../../src/SDLInputState.cpp:971
+#: ../../../src/SDLInputState.cpp:1440
 msgid "X360: Back"
 msgstr "X360: Back"
 
-#: ../../../src/SDLInputState.cpp:972
+#: ../../../src/SDLInputState.cpp:1441
 msgid "X360: Guide"
 msgstr "X360: Guide"
 
-#: ../../../src/SDLInputState.cpp:973
+#: ../../../src/SDLInputState.cpp:1442
 msgid "X360: Start"
 msgstr "X360: Start"
 
-#: ../../../src/SDLInputState.cpp:974
+#: ../../../src/SDLInputState.cpp:1443
 msgid "X360: L3"
 msgstr "X360: L3"
 
-#: ../../../src/SDLInputState.cpp:975
+#: ../../../src/SDLInputState.cpp:1444
 msgid "X360: R3"
 msgstr "X360: R3"
 
-#: ../../../src/SDLInputState.cpp:976
+#: ../../../src/SDLInputState.cpp:1445
 msgid "X360: L1"
 msgstr "X360: L1"
 
-#: ../../../src/SDLInputState.cpp:977
+#: ../../../src/SDLInputState.cpp:1446
 msgid "X360: R1"
 msgstr "X360: R1"
 
-#: ../../../src/SDLInputState.cpp:978
+#: ../../../src/SDLInputState.cpp:1447
 msgid "X360: D-Up"
 msgstr "X360: Крест. вверх"
 
-#: ../../../src/SDLInputState.cpp:979
+#: ../../../src/SDLInputState.cpp:1448
 msgid "X360: D-Down"
 msgstr "X360: Крест. вниз"
 
-#: ../../../src/SDLInputState.cpp:980
+#: ../../../src/SDLInputState.cpp:1449
 msgid "X360: D-Left"
 msgstr "X360: Крест. влево"
 
-#: ../../../src/SDLInputState.cpp:981
+#: ../../../src/SDLInputState.cpp:1450
 msgid "X360: D-Right"
 msgstr "X360: Крест. вправо"
 
-#: ../../../src/SDLInputState.cpp:983
+#: ../../../src/SDLInputState.cpp:1452
 msgid "X360: Left X+"
 msgstr "X360: Левый X+"
 
-#: ../../../src/SDLInputState.cpp:984
+#: ../../../src/SDLInputState.cpp:1453
 msgid "X360: Left X-"
 msgstr "X360: Левый X-"
 
-#: ../../../src/SDLInputState.cpp:985
+#: ../../../src/SDLInputState.cpp:1454
 msgid "X360: Left Y+"
 msgstr "X360: Левый Y+"
 
-#: ../../../src/SDLInputState.cpp:986
+#: ../../../src/SDLInputState.cpp:1455
 msgid "X360: Left Y-"
 msgstr "X360: Левый Y-"
 
-#: ../../../src/SDLInputState.cpp:987
+#: ../../../src/SDLInputState.cpp:1456
 msgid "X360: Right X+"
 msgstr "X360: Правый X+"
 
-#: ../../../src/SDLInputState.cpp:988
+#: ../../../src/SDLInputState.cpp:1457
 msgid "X360: Right X-"
 msgstr "X360: Правый X-"
 
-#: ../../../src/SDLInputState.cpp:989
+#: ../../../src/SDLInputState.cpp:1458
 msgid "X360: Right Y+"
 msgstr "X360: Правый Y+"
 
-#: ../../../src/SDLInputState.cpp:990
+#: ../../../src/SDLInputState.cpp:1459
 msgid "X360: Right Y-"
 msgstr "X360: Правый Y-"
 
-#: ../../../src/SDLInputState.cpp:991
+#: ../../../src/SDLInputState.cpp:1460
 msgid "X360: L2"
 msgstr "X360: L2"
 
-#: ../../../src/SDLInputState.cpp:992
+#: ../../../src/SDLInputState.cpp:1461
 msgid "X360: R2"
 msgstr "X360: R2"
+
+#: ../../../src/StatBlock.cpp:1243 ../../../src/StatBlock.cpp:1253
+#, c-format
+msgid "%s HP"
+msgstr "%s ед. здоровья"
+
+#: ../../../src/StatBlock.cpp:1263 ../../../src/StatBlock.cpp:1273
+#, c-format
+msgid "%s MP"
+msgstr "%s ед. маны"
 
 #: ../../../src/Stats.cpp:39
 msgid "Max HP"
@@ -2376,16 +2475,21 @@ msgstr "Сопр. краже маны"
 msgid "Percentage chance that MP steal will be negated."
 msgstr "Процентный шанс того, что кража маны проигнорируется."
 
-#: ../../../src/Utils.cpp:375
+#: ../../../src/TooltipManager.cpp:112
+#, c-format
+msgid "[%s] %s"
+msgstr "[%s] %s"
+
+#: ../../../src/Utils.cpp:384
 msgid "k"
 msgstr "ыс."
 
-#: ../../../src/Utils.cpp:668
+#: ../../../src/Utils.cpp:677
 #, c-format
 msgid "%s second"
 msgstr "%s сек."
 
-#: ../../../src/Utils.cpp:671
+#: ../../../src/Utils.cpp:680
 #, c-format
 msgid "%s seconds"
 msgstr "%s сек."
@@ -2398,6 +2502,23 @@ msgstr "или выше"
 msgid "or older"
 msgstr "или ниже"
 
+#: ../../../src/WidgetButton.cpp:255 ../../../src/WidgetHorizontalList.cpp:390
+#: ../../../src/WidgetListBox.cpp:638 ../../../src/WidgetSlot.cpp:332
+msgid "Select"
+msgstr "Выбрать"
+
+#: ../../../src/WidgetCheckBox.cpp:171
+msgid "Toggle"
+msgstr "Переключить"
+
+#: ../../../src/WidgetListBox.cpp:652
+msgid "Details"
+msgstr "Подробности"
+
 #: ../../../src/WidgetLog.cpp:108
 msgid "ERROR: Text output too large"
 msgstr "ОШИБКА: выводится слишком большой текст"
+
+#: ../../../src/WidgetSlot.cpp:346
+msgid "Read"
+msgstr "Читать"

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 08:42+\n"
+"POT-Creation-Date: 2026-12-19 21:02+\n"
 "PO-Revision-Date: 2018-03-28 19:16+0000\n"
 "Last-Translator: Justin Jacobs <jajdorkster@gmail.com>, 2024\n"
 "Language-Team: Vietnamese (https://app.transifex.com/flareorg/teams/84925/vi/)\n"
@@ -71,30 +71,26 @@ msgstr "Các Lập Trình Viên Đứng Đầu"
 msgid "Programmers"
 msgstr "Các Lập Trình Viên"
 
-#: ../cutscenes/credits_engine.txt:51
-msgid "Default Art"
-msgstr "Đồ Hoạ Mặc Định"
-
-#: ../cutscenes/credits_engine.txt:56
+#: ../cutscenes/credits_engine.txt:59
 msgid "Translators"
 msgstr "Các Dịch Giả"
 
-#: ../cutscenes/credits_engine.txt:142
+#: ../cutscenes/credits_engine.txt:145
 msgid "Distributors"
 msgstr "Các Nhà Phân Phối"
 
-#: ../cutscenes/credits_engine.txt:151
+#: ../cutscenes/credits_engine.txt:154
 msgid "Special Thanks"
 msgstr "Đặc Biệt Cảm Ơn"
 
-#: ../cutscenes/credits_engine.txt:155
+#: ../cutscenes/credits_engine.txt:158
 msgid "For giving constant feedback and testing:"
 msgstr "Trong Việc Thử Nghiệm Và Phản Hồi Thường Xuyên:"
 
-#: ../cutscenes/credits_engine.txt:157
+#: ../cutscenes/credits_engine.txt:160
 msgid "The community at OpenGameArt"
 msgstr "Cộng Đồng Ở OpenGameArt"
 
-#: ../cutscenes/credits_engine.txt:161
+#: ../cutscenes/credits_engine.txt:164
 msgid "For Tiled and the Flare map exporter:"
 msgstr "Cho Tiled Và Công Cụ Kết Xuất Bản Đồ Cho Flare:"

@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-23 12:01-0400\n"
+"POT-Creation-Date: 2026-12-19 21:02-0500\n"
 "PO-Revision-Date: 2018-03-28 19:16+0000\n"
 "Last-Translator: Eugenio “Ryo567” Martínez Seguín <eumase-04@hotmail.com>, 2023\n"
 "Language-Team: Spanish (https://app.transifex.com/flareorg/teams/84925/es/)\n"
@@ -47,62 +47,62 @@ msgstr "Puedes desbloquear una o más habilidades a través del Menú de Poderes
 msgid "You are defeated."
 msgstr "Te han derrotado."
 
-#: ../../../src/Avatar.cpp:1062
+#: ../../../src/Avatar.cpp:1072
 msgid "Transformation expired. You have been moved back to a safe place."
 msgstr "La transformación ha expirado. Se te ha movido a un lugar seguro."
 
-#: ../../../src/CampaignManager.cpp:155
+#: ../../../src/CampaignManager.cpp:180
 #, c-format
 msgid "%d %s removed."
 msgstr "%d %s quitado."
 
-#: ../../../src/CampaignManager.cpp:174
+#: ../../../src/CampaignManager.cpp:199
 #, c-format
 msgid "%s x%d removed."
 msgstr "%s x%d quitado."
 
-#: ../../../src/CampaignManager.cpp:176
+#: ../../../src/CampaignManager.cpp:201
 #, c-format
 msgid "%s removed."
 msgstr "%s quitado."
 
-#: ../../../src/CampaignManager.cpp:190
+#: ../../../src/CampaignManager.cpp:215
 #, c-format
 msgid "You receive %d %s."
 msgstr "Recibes %d %s."
 
-#: ../../../src/CampaignManager.cpp:194
+#: ../../../src/CampaignManager.cpp:219
 #, c-format
 msgid "You receive %s x%d."
 msgstr "Recibes %s x%d."
 
-#: ../../../src/CampaignManager.cpp:196
+#: ../../../src/CampaignManager.cpp:221
 #, c-format
 msgid "You receive %s."
 msgstr "Recibes %s."
 
-#: ../../../src/CampaignManager.cpp:221
+#: ../../../src/CampaignManager.cpp:246
 #, c-format
 msgid "You receive %d XP."
 msgstr "Recibes %d XP."
 
-#: ../../../src/CampaignManager.cpp:231
+#: ../../../src/CampaignManager.cpp:256
 msgid "HP restored."
 msgstr "PV restaurados."
 
-#: ../../../src/CampaignManager.cpp:235
+#: ../../../src/CampaignManager.cpp:260
 msgid "MP restored."
 msgstr "PM restaurados."
 
-#: ../../../src/CampaignManager.cpp:240
+#: ../../../src/CampaignManager.cpp:265
 msgid "HP and MP restored."
 msgstr "PV y PM restaurados."
 
-#: ../../../src/CampaignManager.cpp:244
+#: ../../../src/CampaignManager.cpp:269
 msgid "Negative effects removed."
 msgstr "Efectos negativos eliminados."
 
-#: ../../../src/CampaignManager.cpp:250
+#: ../../../src/CampaignManager.cpp:275
 msgid "HP and MP restored, negative effects removed"
 msgstr "Restaurados PV y PM, efectos negativos eliminados"
 
@@ -126,50 +126,50 @@ msgstr ""
 "\n"
 "El renderizador por defecto suele ser más rápido que el renderizador SDL por software."
 
-#: ../../../src/EffectManager.cpp:503 ../../../src/EffectManager.cpp:507
-#: ../../../src/EffectManager.cpp:511 ../../../src/EffectManager.cpp:515
-#: ../../../src/EffectManager.cpp:519 ../../../src/Entity.cpp:557
-#: ../../../src/Entity.cpp:571 ../../../src/Entity.cpp:586
-#: ../../../src/Entity.cpp:604
+#: ../../../src/EffectManager.cpp:534 ../../../src/EffectManager.cpp:538
+#: ../../../src/EffectManager.cpp:542 ../../../src/EffectManager.cpp:546
+#: ../../../src/EffectManager.cpp:550 ../../../src/Entity.cpp:547
+#: ../../../src/Entity.cpp:561 ../../../src/Entity.cpp:576
+#: ../../../src/Entity.cpp:594
 msgid "Resist"
 msgstr "Resistir"
 
-#: ../../../src/EngineSettings.cpp:708
+#: ../../../src/EngineSettings.cpp:765
 msgid "Adventurer"
 msgstr "Aventurero"
 
-#: ../../../src/EngineSettings.cpp:881 ../../../src/Stats.cpp:81
+#: ../../../src/EngineSettings.cpp:940 ../../../src/Stats.cpp:81
 #, c-format
 msgid "%s (Min.)"
 msgstr ""
 
-#: ../../../src/EngineSettings.cpp:884 ../../../src/Stats.cpp:88
+#: ../../../src/EngineSettings.cpp:943 ../../../src/Stats.cpp:88
 #, c-format
 msgid "%s (Max.)"
 msgstr ""
 
-#: ../../../src/EngineSettings.cpp:887
+#: ../../../src/EngineSettings.cpp:946
 #, c-format
 msgid "Resist Damage (%s)"
 msgstr ""
 
-#: ../../../src/Entity.cpp:520
+#: ../../../src/Entity.cpp:510
 msgid "miss"
 msgstr "fallo"
 
-#: ../../../src/Entity.cpp:563 ../../../src/PowerManager.cpp:1581
-#: ../../../src/StatBlock.cpp:1162 ../../../src/StatBlock.cpp:1169
+#: ../../../src/Entity.cpp:553 ../../../src/PowerManager.cpp:1644
+#: ../../../src/StatBlock.cpp:1245 ../../../src/StatBlock.cpp:1255
 #, c-format
 msgid "+%s HP"
 msgstr "+%s PV"
 
-#: ../../../src/Entity.cpp:577 ../../../src/StatBlock.cpp:1176
-#: ../../../src/StatBlock.cpp:1183
+#: ../../../src/Entity.cpp:567 ../../../src/StatBlock.cpp:1265
+#: ../../../src/StatBlock.cpp:1275
 #, c-format
 msgid "+%s MP"
 msgstr "+%s PM"
 
-#: ../../../src/EventManager.cpp:1013
+#: ../../../src/EventManager.cpp:1014
 msgid "Unknown destination"
 msgstr "Destino desconocido"
 
@@ -177,79 +177,79 @@ msgstr "Destino desconocido"
 msgid "Loading..."
 msgstr "Cargando..."
 
-#: ../../../src/GameStateLoad.cpp:97
+#: ../../../src/GameStateLoad.cpp:100
 msgid "Delete this save?"
 msgstr "¿Eliminar esta partida guardada?"
 
-#: ../../../src/GameStateLoad.cpp:98 ../../../src/GameStateTitle.cpp:195
-#: ../../../src/MenuConfig.cpp:263
+#: ../../../src/GameStateLoad.cpp:101 ../../../src/GameStateTitle.cpp:200
+#: ../../../src/MenuConfig.cpp:267
 msgid "No"
 msgstr "No"
 
-#: ../../../src/GameStateLoad.cpp:99 ../../../src/GameStateTitle.cpp:196
-#: ../../../src/MenuConfig.cpp:264
+#: ../../../src/GameStateLoad.cpp:102 ../../../src/GameStateTitle.cpp:201
+#: ../../../src/MenuConfig.cpp:268
 msgid "Yes"
 msgstr "Sí"
 
-#: ../../../src/GameStateLoad.cpp:102
+#: ../../../src/GameStateLoad.cpp:105
 msgid "Exit to Title"
 msgstr "Salir al Título"
 
-#: ../../../src/GameStateLoad.cpp:105
+#: ../../../src/GameStateLoad.cpp:108
 msgid "New Game"
 msgstr "Nuevo Juego"
 
-#: ../../../src/GameStateLoad.cpp:109 ../../../src/GameStateLoad.cpp:856
+#: ../../../src/GameStateLoad.cpp:112 ../../../src/GameStateLoad.cpp:873
 msgid "Choose a Slot"
 msgstr "Elija una ranura"
 
-#: ../../../src/GameStateLoad.cpp:113
+#: ../../../src/GameStateLoad.cpp:116
 msgid "Delete Save"
 msgstr "Eliminar"
 
-#: ../../../src/GameStateLoad.cpp:245 ../../../src/MenuStash.cpp:81
+#: ../../../src/GameStateLoad.cpp:248 ../../../src/MenuStash.cpp:81
 #: ../../../src/MenuStash.cpp:170
 msgid "Stash"
 msgstr "Almacén"
 
-#: ../../../src/GameStateLoad.cpp:288 ../../../src/MenuStash.cpp:181
+#: ../../../src/GameStateLoad.cpp:291 ../../../src/MenuStash.cpp:181
 #: ../../../src/MenuStash.cpp:195
 msgid "Private"
 msgstr "Privado"
 
-#: ../../../src/GameStateLoad.cpp:829 ../../../src/GameStateLoad.cpp:850
-msgid "Enable a story mod to continue"
-msgstr "Habilitar un mod de historia para continuar"
-
-#: ../../../src/GameStateLoad.cpp:845
+#: ../../../src/GameStateLoad.cpp:778 ../../../src/GameStateLoad.cpp:862
 msgid "Load Game"
 msgstr "Cargar Juego"
 
-#: ../../../src/GameStateLoad.cpp:967
+#: ../../../src/GameStateLoad.cpp:846 ../../../src/GameStateLoad.cpp:867
+msgid "Enable a story mod to continue"
+msgstr "Habilitar un mod de historia para continuar"
+
+#: ../../../src/GameStateLoad.cpp:984
 msgid "Entering game world..."
 msgstr "Entrando en mundo del juego..."
 
-#: ../../../src/GameStateLoad.cpp:970
+#: ../../../src/GameStateLoad.cpp:987
 msgid "Loading saved game..."
 msgstr "Cargando partida guardada..."
 
-#: ../../../src/GameStateLoad.cpp:1003
+#: ../../../src/GameStateLoad.cpp:1022
 msgid "Invalid save"
 msgstr "Partida guardada inválida"
 
-#: ../../../src/GameStateLoad.cpp:1027 ../../../src/ItemManager.cpp:1385
-#: ../../../src/MenuPowers.cpp:956 ../../../src/MenuPowers.cpp:1337
-#: ../../../src/MenuPowers.cpp:1817
+#: ../../../src/GameStateLoad.cpp:1046 ../../../src/ItemManager.cpp:1438
+#: ../../../src/MenuPowers.cpp:980 ../../../src/MenuPowers.cpp:1368
+#: ../../../src/MenuPowers.cpp:1833
 #, c-format
 msgid "Level %d"
 msgstr "Nivel %d"
 
-#: ../../../src/GameStateLoad.cpp:1069
+#: ../../../src/GameStateLoad.cpp:1088
 msgid "#"
 msgstr "#"
 
-#: ../../../src/GameStateNew.cpp:71 ../../../src/GameStateTitle.cpp:140
-#: ../../../src/MenuConfig.cpp:275 ../../../src/SDLInputState.cpp:914
+#: ../../../src/GameStateNew.cpp:71 ../../../src/GameStateTitle.cpp:145
+#: ../../../src/MenuConfig.cpp:279 ../../../src/SDLInputState.cpp:1383
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -277,35 +277,35 @@ msgstr "¿Muerte permanente?"
 msgid "Choose a Class"
 msgstr "Elige una clase"
 
-#: ../../../src/GameStateTitle.cpp:113
+#: ../../../src/GameStateTitle.cpp:117
 msgid "Play Game"
 msgstr "Jugar"
 
-#: ../../../src/GameStateTitle.cpp:116 ../../../src/MenuMiniMap.cpp:159
+#: ../../../src/GameStateTitle.cpp:120 ../../../src/MenuMiniMap.cpp:159
 msgid "Configuration"
 msgstr "Configuración"
 
-#: ../../../src/GameStateTitle.cpp:119
+#: ../../../src/GameStateTitle.cpp:123
 msgid "Credits"
 msgstr "Créditos"
 
-#: ../../../src/GameStateTitle.cpp:122
+#: ../../../src/GameStateTitle.cpp:126 ../../../src/GameStateTitle.cpp:139
 msgid "Exit Game"
 msgstr "Salir del juego"
 
-#: ../../../src/GameStateTitle.cpp:138
+#: ../../../src/GameStateTitle.cpp:143
 msgid "Enable a core mod to continue"
 msgstr "Activa un mod de núcleo para continuar"
 
-#: ../../../src/GameStateTitle.cpp:139 ../../../src/MenuConfig.cpp:443
+#: ../../../src/GameStateTitle.cpp:144 ../../../src/MenuConfig.cpp:469
 msgid "Mods"
 msgstr "Mods"
 
-#: ../../../src/GameStateTitle.cpp:156 ../../../src/MenuConfig.cpp:486
+#: ../../../src/GameStateTitle.cpp:161 ../../../src/MenuConfig.cpp:513
 msgid "Language"
 msgstr "Idioma"
 
-#: ../../../src/GameStateTitle.cpp:194
+#: ../../../src/GameStateTitle.cpp:199
 msgid "Use mouse to move player?"
 msgstr ""
 
@@ -314,318 +314,335 @@ msgstr ""
 msgid "%s FPS"
 msgstr "%s FPS"
 
-#: ../../../src/ItemManager.cpp:982
+#: ../../../src/ItemManager.cpp:1009
 msgid "Unknown Item"
 msgstr "Objeto desconocido"
 
-#: ../../../src/ItemManager.cpp:1274 ../../../src/MenuPowers.cpp:1118
+#: ../../../src/ItemManager.cpp:1301 ../../../src/MenuPowers.cpp:1148
 #, c-format
 msgid "%s%% Speed"
 msgstr "%s%% velocidad"
 
-#: ../../../src/ItemManager.cpp:1278 ../../../src/MenuPowers.cpp:1121
+#: ../../../src/ItemManager.cpp:1305 ../../../src/MenuPowers.cpp:1151
 #, c-format
 msgid "%s%% Attack Speed"
 msgstr "%s%% velocidad de ataque"
 
-#: ../../../src/ItemManager.cpp:1315
+#: ../../../src/ItemManager.cpp:1342
 #, c-format
 msgid "Requires %s"
 msgstr "Requiere %s"
 
-#: ../../../src/ItemManager.cpp:1373
+#: ../../../src/ItemManager.cpp:1426
 msgid "Quest Item"
 msgstr "Objeto de gesta"
 
-#: ../../../src/ItemManager.cpp:1398
+#: ../../../src/ItemManager.cpp:1451
 #, c-format
 msgid "Prevents use of slot: %s"
 msgstr ""
 
-#: ../../../src/ItemManager.cpp:1406
+#: ../../../src/ItemManager.cpp:1459
 #, c-format
 msgid "Quality: %s"
 msgstr "Calidad: %s"
 
-#: ../../../src/ItemManager.cpp:1422 ../../../src/MenuCharacter.cpp:415
+#: ../../../src/ItemManager.cpp:1481 ../../../src/MenuCharacter.cpp:416
 #: ../../../src/Stats.cpp:81 ../../../src/Stats.cpp:88
 msgid "Absorb"
 msgstr "Absorber"
 
-#: ../../../src/ItemManager.cpp:1473 ../../../src/MenuPowers.cpp:1324
-#: ../../../src/MenuPowers.cpp:1327
+#: ../../../src/ItemManager.cpp:1521
+msgid "Unknown Property"
+msgstr ""
+
+#: ../../../src/ItemManager.cpp:1543 ../../../src/MenuPowers.cpp:1355
+#: ../../../src/MenuPowers.cpp:1358
 #, c-format
 msgid "Requires Level %d"
 msgstr "Requiere nivel %d"
 
-#: ../../../src/ItemManager.cpp:1485 ../../../src/MenuPowers.cpp:1316
-#: ../../../src/MenuPowers.cpp:1318
+#: ../../../src/ItemManager.cpp:1555 ../../../src/MenuPowers.cpp:1347
+#: ../../../src/MenuPowers.cpp:1349
 #, c-format
 msgid "Requires %s %d"
 msgstr "Requiere %s %d"
 
-#: ../../../src/ItemManager.cpp:1496
+#: ../../../src/ItemManager.cpp:1566
 #, c-format
 msgid "Requires Class: %s"
 msgstr "Requiere clase: %s"
 
-#: ../../../src/ItemManager.cpp:1517 ../../../src/ItemManager.cpp:1529
+#: ../../../src/ItemManager.cpp:1587 ../../../src/ItemManager.cpp:1599
 #, c-format
 msgid "Buy Price: %d %s"
 msgstr "Precio de compra: %d %s"
 
-#: ../../../src/ItemManager.cpp:1519 ../../../src/ItemManager.cpp:1531
+#: ../../../src/ItemManager.cpp:1589 ../../../src/ItemManager.cpp:1601
 #, c-format
 msgid "Buy Price: %d %s each"
 msgstr "Precio de compra: %d %s cada"
 
-#: ../../../src/ItemManager.cpp:1539
+#: ../../../src/ItemManager.cpp:1605
+msgid "Crafting requires:"
+msgstr ""
+
+#: ../../../src/ItemManager.cpp:1629
 #, c-format
 msgid "Sell Price: %d %s"
 msgstr "Precio de venta: %d %s"
 
-#: ../../../src/ItemManager.cpp:1541
+#: ../../../src/ItemManager.cpp:1631
 #, c-format
 msgid "Sell Price: %d %s each"
 msgstr "Precio de venta: %d %s cada"
 
-#: ../../../src/ItemManager.cpp:1552
+#: ../../../src/ItemManager.cpp:1642
 msgid "Set:"
 msgstr "Conjunto:"
 
-#: ../../../src/ItemManager.cpp:1584 ../../../src/MenuPowers.cpp:1376
+#: ../../../src/ItemManager.cpp:1674 ../../../src/MenuPowers.cpp:1407
 msgid "Tap icon again for more options"
 msgstr "Pulsa el icono de nuevo para más opciones"
 
-#: ../../../src/ItemManager.cpp:1616
+#: ../../../src/ItemManager.cpp:1691
 #, c-format
 msgid "Press [%s] to read"
 msgstr "Pulsa [%s] para leer"
 
-#: ../../../src/ItemManager.cpp:1619 ../../../src/MenuPowers.cpp:1406
+#: ../../../src/ItemManager.cpp:1694 ../../../src/MenuPowers.cpp:1420
 #, c-format
 msgid "Press [%s] to use"
 msgstr "Pulsa [%s] para usar"
 
-#: ../../../src/ItemManager.cpp:1623 ../../../src/MenuPowers.cpp:1410
+#: ../../../src/ItemManager.cpp:1698 ../../../src/MenuPowers.cpp:1424
 #, c-format
 msgid "Press [%s] for more options"
 msgstr "Pulsa [%s] para más opciones"
 
-#: ../../../src/ItemStorage.cpp:483
+#: ../../../src/ItemStorage.cpp:514
 msgid "Sort by: Type"
 msgstr ""
 
-#: ../../../src/ItemStorage.cpp:485
+#: ../../../src/ItemStorage.cpp:516
 msgid "Sort by: Quality"
 msgstr ""
 
-#: ../../../src/ItemStorage.cpp:487
+#: ../../../src/ItemStorage.cpp:518
 msgid "Sort by: Level"
 msgstr ""
 
-#: ../../../src/ItemStorage.cpp:489
+#: ../../../src/ItemStorage.cpp:520
 msgid "Sort by: Sell Price"
 msgstr ""
 
-#: ../../../src/LootManager.cpp:107 ../../../src/LootManager.cpp:109
-#: ../../../src/LootManager.cpp:111 ../../../src/MenuConfig.cpp:492
+#: ../../../src/LootManager.cpp:112 ../../../src/LootManager.cpp:114
+#: ../../../src/LootManager.cpp:116 ../../../src/MenuConfig.cpp:519
 msgid "Loot tooltip visibility"
 msgstr "Ayuda a la visibilidad del botín"
 
-#: ../../../src/LootManager.cpp:107 ../../../src/MenuConfig.cpp:356
-#: ../../../src/MenuConfig.cpp:361
+#: ../../../src/LootManager.cpp:112 ../../../src/MenuConfig.cpp:363
+#: ../../../src/MenuConfig.cpp:378
 msgid "Hidden"
 msgstr "Oculto"
 
-#: ../../../src/LootManager.cpp:109 ../../../src/MenuConfig.cpp:354
-#: ../../../src/MenuConfig.cpp:411
+#: ../../../src/LootManager.cpp:114 ../../../src/MenuConfig.cpp:361
+#: ../../../src/MenuConfig.cpp:428 ../../../src/MenuConfig.cpp:431
 msgid "Default"
 msgstr "Opción por defecto"
 
-#: ../../../src/LootManager.cpp:111
+#: ../../../src/LootManager.cpp:116
 msgid "Show All"
 msgstr "Mostrar todo"
 
-#: ../../../src/MapRenderer.cpp:1766
+#: ../../../src/LootManager.cpp:589
+#, c-format
+msgid "Pick up: %s"
+msgstr ""
+
+#: ../../../src/MapRenderer.cpp:1423
+msgid "Activate"
+msgstr ""
+
+#: ../../../src/MapRenderer.cpp:1771
 msgid "Map Legend"
 msgstr ""
 
-#: ../../../src/MapRenderer.cpp:1767
+#: ../../../src/MapRenderer.cpp:1772
 msgid "Start"
 msgstr ""
 
-#: ../../../src/MapRenderer.cpp:1768 ../../../src/SDLInputState.cpp:676
-#: ../../../src/SDLInputState.cpp:706
+#: ../../../src/MapRenderer.cpp:1773 ../../../src/SDLInputState.cpp:728
+#: ../../../src/SDLInputState.cpp:758
 msgid "End"
 msgstr "Fin"
 
-#: ../../../src/MapRenderer.cpp:1769
+#: ../../../src/MapRenderer.cpp:1774
 msgid "Door"
 msgstr ""
 
-#: ../../../src/MapRenderer.cpp:1770
+#: ../../../src/MapRenderer.cpp:1775
 msgid "Key"
 msgstr ""
 
-#: ../../../src/MenuActionBar.cpp:92 ../../../src/MenuCharacter.cpp:54
-#: ../../../src/SDLInputState.cpp:930
+#: ../../../src/MenuActionBar.cpp:94 ../../../src/MenuCharacter.cpp:55
+#: ../../../src/SDLInputState.cpp:1399
 msgid "Character"
 msgstr "Personaje"
 
-#: ../../../src/MenuActionBar.cpp:93 ../../../src/MenuInventory.cpp:180
-#: ../../../src/MenuVendor.cpp:58 ../../../src/SDLInputState.cpp:931
+#: ../../../src/MenuActionBar.cpp:95 ../../../src/MenuInventory.cpp:180
+#: ../../../src/MenuVendor.cpp:64 ../../../src/SDLInputState.cpp:1400
 msgid "Inventory"
 msgstr "Inventario"
 
-#: ../../../src/MenuActionBar.cpp:94 ../../../src/MenuPowers.cpp:160
-#: ../../../src/SDLInputState.cpp:932
+#: ../../../src/MenuActionBar.cpp:96 ../../../src/MenuPowers.cpp:174
+#: ../../../src/SDLInputState.cpp:1401
 msgid "Powers"
 msgstr "Poderes"
 
-#: ../../../src/MenuActionBar.cpp:95 ../../../src/MenuLog.cpp:72
-#: ../../../src/SDLInputState.cpp:933
+#: ../../../src/MenuActionBar.cpp:97 ../../../src/MenuLog.cpp:72
+#: ../../../src/SDLInputState.cpp:1402
 msgid "Log"
 msgstr "Registro"
 
-#: ../../../src/MenuActionBar.cpp:251 ../../../src/MenuActionBar.cpp:258
-#: ../../../src/MenuActionBar.cpp:261 ../../../src/MenuActionBar.cpp:267
+#: ../../../src/MenuActionBar.cpp:257 ../../../src/MenuActionBar.cpp:264
+#: ../../../src/MenuActionBar.cpp:267 ../../../src/MenuActionBar.cpp:273
 #, c-format
 msgid "Hotkey: %s"
 msgstr "Atajo: %s"
 
-#: ../../../src/MenuActionBar.cpp:668
+#: ../../../src/MenuActionBar.cpp:686
 msgid "Not enough MP."
 msgstr "PM insuficientes."
 
-#: ../../../src/MenuActiveEffects.cpp:230
+#: ../../../src/MenuActiveEffects.cpp:260
 msgid "Remaining:"
 msgstr "Restantes:"
 
-#: ../../../src/MenuCharacter.cpp:73 ../../../src/MenuCharacter.cpp:78
+#: ../../../src/MenuCharacter.cpp:74 ../../../src/MenuCharacter.cpp:79
 msgid "Name"
 msgstr "Nombre"
 
-#: ../../../src/MenuCharacter.cpp:74 ../../../src/MenuCharacter.cpp:79
+#: ../../../src/MenuCharacter.cpp:75 ../../../src/MenuCharacter.cpp:80
 msgid "Level"
 msgstr "Nivel"
 
-#: ../../../src/MenuCharacter.cpp:314
+#: ../../../src/MenuCharacter.cpp:315
 #, c-format
 msgid "Available stat points: %d"
 msgstr "Puntos de estadística: %d"
 
-#: ../../../src/MenuCharacter.cpp:326
+#: ../../../src/MenuCharacter.cpp:327
 msgid "Core Stats"
 msgstr ""
 
-#: ../../../src/MenuCharacter.cpp:360
+#: ../../../src/MenuCharacter.cpp:361
 msgid "Offensive Stats"
 msgstr ""
 
-#: ../../../src/MenuCharacter.cpp:375
+#: ../../../src/MenuCharacter.cpp:376
 #, c-format
 msgid "Elemental Damage (%s)"
 msgstr "Daño elemental (%s)"
 
-#: ../../../src/MenuCharacter.cpp:409
+#: ../../../src/MenuCharacter.cpp:410
 msgid "Defensive Stats"
 msgstr ""
 
-#: ../../../src/MenuCharacter.cpp:458
+#: ../../../src/MenuCharacter.cpp:459
 msgid "Miscellaneous Stats"
 msgstr ""
 
-#: ../../../src/MenuCharacter.cpp:478
+#: ../../../src/MenuCharacter.cpp:479
 msgid "Movement Speed"
 msgstr ""
 
-#: ../../../src/MenuCharacter.cpp:485
+#: ../../../src/MenuCharacter.cpp:486
 msgid "Attack Speed"
 msgstr ""
 
-#: ../../../src/MenuCharacter.cpp:496 ../../../src/MenuStatBar.cpp:179
+#: ../../../src/MenuCharacter.cpp:497 ../../../src/MenuStatBar.cpp:184
 #, c-format
 msgid "XP: %lu"
 msgstr "Experiencia: %lu"
 
-#: ../../../src/MenuCharacter.cpp:498
+#: ../../../src/MenuCharacter.cpp:499
 #, c-format
 msgid "Next: %lu"
 msgstr "Siguiente: %lu"
 
-#: ../../../src/MenuCharacter.cpp:526 ../../../src/MenuCharacter.cpp:541
-#: ../../../src/MenuCharacter.cpp:549 ../../../src/MenuCharacter.cpp:560
-#: ../../../src/MenuCharacter.cpp:574 ../../../src/MenuCharacter.cpp:586
+#: ../../../src/MenuCharacter.cpp:527 ../../../src/MenuCharacter.cpp:542
+#: ../../../src/MenuCharacter.cpp:550 ../../../src/MenuCharacter.cpp:561
+#: ../../../src/MenuCharacter.cpp:575 ../../../src/MenuCharacter.cpp:587
 msgid "Related stats:"
 msgstr "Atributos relacionadas:"
 
-#: ../../../src/MenuCharacter.cpp:611 ../../../src/MenuCharacter.cpp:615
+#: ../../../src/MenuCharacter.cpp:612 ../../../src/MenuCharacter.cpp:616
 #, c-format
 msgid "Each level grants %s."
 msgstr "Cada nivel otorga %s."
 
-#: ../../../src/MenuCharacter.cpp:627 ../../../src/MenuCharacter.cpp:634
+#: ../../../src/MenuCharacter.cpp:628 ../../../src/MenuCharacter.cpp:635
 #, c-format
 msgid "Each point of %s grants %s."
 msgstr "Cada punto de %s otorga %s."
 
-#: ../../../src/MenuCharacter.cpp:719
+#: ../../../src/MenuCharacter.cpp:720
 msgid "Reduces damage taken from attacks of this damage type."
 msgstr ""
 
-#: ../../../src/MenuCharacter.cpp:771
+#: ../../../src/MenuCharacter.cpp:938
 #, c-format
 msgid ""
 "Upgrade Stat: %s\n"
 "Uses 1 Stat Point"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:258 ../../../src/MenuConfig.cpp:1476
+#: ../../../src/MenuConfig.cpp:262 ../../../src/MenuConfig.cpp:1555
 msgid "Assign:"
 msgstr "Asignar:"
 
-#: ../../../src/MenuConfig.cpp:259
+#: ../../../src/MenuConfig.cpp:263
 msgid "New"
 msgstr "Nuevo"
 
-#: ../../../src/MenuConfig.cpp:260 ../../../src/MenuManager.cpp:1895
+#: ../../../src/MenuConfig.cpp:264 ../../../src/MenuManager.cpp:1933
 msgid "Clear"
 msgstr "Limpiar"
 
-#: ../../../src/MenuConfig.cpp:262
+#: ../../../src/MenuConfig.cpp:266
 msgid "Reset ALL settings?"
 msgstr "¿Restablecer TODOS los ajustes?"
 
-#: ../../../src/MenuConfig.cpp:273 ../../../src/MenuNumPicker.cpp:49
+#: ../../../src/MenuConfig.cpp:277 ../../../src/MenuNumPicker.cpp:49
 msgid "OK"
 msgstr "Aceptar"
 
-#: ../../../src/MenuConfig.cpp:274
+#: ../../../src/MenuConfig.cpp:278
 msgid "Defaults"
 msgstr "Por defecto"
 
-#: ../../../src/MenuConfig.cpp:277 ../../../src/MenuGameOver.cpp:73
+#: ../../../src/MenuConfig.cpp:281 ../../../src/MenuGameOver.cpp:73
 msgid "Continue"
 msgstr "Continuar"
 
-#: ../../../src/MenuConfig.cpp:279
+#: ../../../src/MenuConfig.cpp:283
 msgid "Save Game"
 msgstr "Guardar la partida"
 
-#: ../../../src/MenuConfig.cpp:333
+#: ../../../src/MenuConfig.cpp:340
 msgid "<unknown>"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:336
+#: ../../../src/MenuConfig.cpp:343
 msgid "All Mods"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:337
+#: ../../../src/MenuConfig.cpp:344
 msgid "All Core Mods"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:354
+#: ../../../src/MenuConfig.cpp:361
 msgid ""
 "Show all loot tooltips, except for those that would be obscured by the "
 "player or an enemy. Temporarily show all loot tooltips with 'Alt'."
@@ -633,18 +650,18 @@ msgstr ""
 "Mostrar información sobre el botín, exceptuando lo que esté oculto por el "
 "jugador o un enemigo. Para mostrar todo pulsa «Alt»."
 
-#: ../../../src/MenuConfig.cpp:355
+#: ../../../src/MenuConfig.cpp:362
 msgid "Show all"
 msgstr "Mostrar todos"
 
-#: ../../../src/MenuConfig.cpp:355
+#: ../../../src/MenuConfig.cpp:362
 msgid ""
 "Always show loot tooltips. Temporarily hide all loot tooltips with 'Alt'."
 msgstr ""
 "Mostrar siempre la información del botín. Oculta temporalmente toda la "
 "información del botín con «Alt»."
 
-#: ../../../src/MenuConfig.cpp:356
+#: ../../../src/MenuConfig.cpp:363
 msgid ""
 "Always hide loot tooltips, except for when a piece of loot is hovered with "
 "the mouse cursor. Temporarily show all loot tooltips with 'Alt'."
@@ -653,15 +670,47 @@ msgstr ""
 "tiene el cursor del ratón encima. Muestra temporalmente toda la información "
 "con «Alt»."
 
-#: ../../../src/MenuConfig.cpp:359
+#: ../../../src/MenuConfig.cpp:366
+msgid "Automatic"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:367
+msgid "Xbox"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:368
+msgid "PlayStation 3"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:369
+msgid "PlayStation 4"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:370
+msgid "PlayStation 5"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:371
+msgid "Nintendo Switch"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:372
+msgid "Steam Deck"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:373
+msgid "Steam Controller"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:376
 msgid "Visible"
 msgstr "Visible"
 
-#: ../../../src/MenuConfig.cpp:360
+#: ../../../src/MenuConfig.cpp:377
 msgid "Visible (2x zoom)"
 msgstr "Visible (aumento: 2x)"
 
-#: ../../../src/MenuConfig.cpp:364
+#: ../../../src/MenuConfig.cpp:381
 msgid ""
 "Controls the type of warning to be activated when the player is below the "
 "low health threshold."
@@ -669,51 +718,51 @@ msgstr ""
 "Controla el tipo de aviso que se activará cuando la salud del jugador esté "
 "por debajo del umbral de bajo nivel de salud."
 
-#: ../../../src/MenuConfig.cpp:365
+#: ../../../src/MenuConfig.cpp:382
 msgid "- Display a message"
 msgstr "- Muestra un mensaje"
 
-#: ../../../src/MenuConfig.cpp:366
+#: ../../../src/MenuConfig.cpp:383
 msgid "- Play a sound"
 msgstr "- Reproduce un sonido"
 
-#: ../../../src/MenuConfig.cpp:367
+#: ../../../src/MenuConfig.cpp:384
 msgid "- Change the cursor"
 msgstr "- Cambia el cursor"
 
-#: ../../../src/MenuConfig.cpp:369 ../../../src/MenuConfig.cpp:387
+#: ../../../src/MenuConfig.cpp:386 ../../../src/MenuConfig.cpp:404
 msgid "Disabled"
 msgstr "Deshabilitado"
 
-#: ../../../src/MenuConfig.cpp:370
+#: ../../../src/MenuConfig.cpp:387
 msgid "All"
 msgstr "Todos"
 
-#: ../../../src/MenuConfig.cpp:371
+#: ../../../src/MenuConfig.cpp:388
 msgid "Message & Cursor"
 msgstr "Mensaje y cursor"
 
-#: ../../../src/MenuConfig.cpp:372
+#: ../../../src/MenuConfig.cpp:389
 msgid "Message & Sound"
 msgstr "Mensaje y sonido"
 
-#: ../../../src/MenuConfig.cpp:373
+#: ../../../src/MenuConfig.cpp:390
 msgid "Sound & Cursor"
 msgstr "Sonido y cursor"
 
-#: ../../../src/MenuConfig.cpp:374
+#: ../../../src/MenuConfig.cpp:391
 msgid "Message"
 msgstr "Mensaje"
 
-#: ../../../src/MenuConfig.cpp:375
+#: ../../../src/MenuConfig.cpp:392
 msgid "Cursor"
 msgstr "Cursor"
 
-#: ../../../src/MenuConfig.cpp:376
+#: ../../../src/MenuConfig.cpp:393
 msgid "Sound"
 msgstr "Sonido"
 
-#: ../../../src/MenuConfig.cpp:382
+#: ../../../src/MenuConfig.cpp:399
 msgid ""
 "When the player's health drops below the given threshold, the low health "
 "notifications are triggered if one or more of them is enabled."
@@ -722,26 +771,33 @@ msgstr ""
 "notificaciones de baja saludo se activarán si al menos una de de ellas están"
 " activadas."
 
-#: ../../../src/MenuConfig.cpp:386
+#: ../../../src/MenuConfig.cpp:403
 msgid ""
 "When enabled, eligible loot will be picked up automatically when nearby."
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:388
+#: ../../../src/MenuConfig.cpp:405
 msgid "Enabled"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:389
+#: ../../../src/MenuConfig.cpp:406
 msgid "Only currency"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:406
+#: ../../../src/MenuConfig.cpp:423
 msgid "The maximum frame rate that the game will be allowed to run at."
 msgstr ""
 "La máxima velocidad de fotogramas por segundo a la que el juego se puede "
 "ejecutar."
 
-#: ../../../src/MenuConfig.cpp:410
+#: ../../../src/MenuConfig.cpp:427
+msgid ""
+"The render size refers to the height in pixels of the surface used to draw "
+"the game. Mods define the allowed render sizes, but this option allows "
+"overriding the minimum size."
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:430
 msgid ""
 "The render size refers to the height in pixels of the surface used to draw "
 "the game. Mods define the allowed render sizes, but this option allows "
@@ -751,200 +807,208 @@ msgstr ""
 "utilizada en el juego. Las modificaciones definen los tamaños de renderizado"
 " permitidos, pero esta opción permite superar el tamaño máximo."
 
-#: ../../../src/MenuConfig.cpp:436 ../../../src/MenuConfig.cpp:1957
+#: ../../../src/MenuConfig.cpp:462 ../../../src/MenuConfig.cpp:2044
 #: ../../../src/MenuGameOver.cpp:77 ../../../src/MenuGameOver.cpp:121
 msgid "Exit"
 msgstr "Salir"
 
-#: ../../../src/MenuConfig.cpp:437
+#: ../../../src/MenuConfig.cpp:463
 msgid "Video"
 msgstr "Vídeo"
 
-#: ../../../src/MenuConfig.cpp:438
+#: ../../../src/MenuConfig.cpp:464
 msgid "Audio"
 msgstr "Audio"
 
-#: ../../../src/MenuConfig.cpp:439
+#: ../../../src/MenuConfig.cpp:465
 msgid "Game"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:440
+#: ../../../src/MenuConfig.cpp:466
 msgid "Interface"
 msgstr "Interfaz"
 
-#: ../../../src/MenuConfig.cpp:441
+#: ../../../src/MenuConfig.cpp:467
 msgid "Input"
 msgstr "Entrada"
 
-#: ../../../src/MenuConfig.cpp:442
+#: ../../../src/MenuConfig.cpp:468
 msgid "Keybindings"
 msgstr "Teclas"
 
-#: ../../../src/MenuConfig.cpp:456
+#: ../../../src/MenuConfig.cpp:482
 msgid "Paused"
 msgstr "Pausado"
 
-#: ../../../src/MenuConfig.cpp:459
+#: ../../../src/MenuConfig.cpp:485
 msgid "Time Played"
 msgstr "Tiempo de juego"
 
-#: ../../../src/MenuConfig.cpp:465
+#: ../../../src/MenuConfig.cpp:491
 msgid "Renderer"
 msgstr "Renderizador"
 
-#: ../../../src/MenuConfig.cpp:466
+#: ../../../src/MenuConfig.cpp:492
 msgid "Full Screen Mode"
 msgstr "Modo de pantalla completa"
 
-#: ../../../src/MenuConfig.cpp:467
+#: ../../../src/MenuConfig.cpp:493
 msgid "Hardware surfaces"
 msgstr "Superficies de hardware"
 
-#: ../../../src/MenuConfig.cpp:468
+#: ../../../src/MenuConfig.cpp:494
 msgid "V-Sync"
 msgstr "V-Sync"
 
-#: ../../../src/MenuConfig.cpp:469
+#: ../../../src/MenuConfig.cpp:495
 msgid "Texture Filtering"
 msgstr "Filtro de textura"
 
-#: ../../../src/MenuConfig.cpp:470
+#: ../../../src/MenuConfig.cpp:496
 msgid "DPI scaling"
 msgstr "Escalado por PPP"
 
-#: ../../../src/MenuConfig.cpp:471
+#: ../../../src/MenuConfig.cpp:497
 msgid "Parallax Layers"
 msgstr "Capas de paralaje"
 
-#: ../../../src/MenuConfig.cpp:472
+#: ../../../src/MenuConfig.cpp:498
+msgid "Minimum Render Size"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:499
 msgid "Maximum Render Size"
 msgstr "Tamaño máximo de renderizado"
 
-#: ../../../src/MenuConfig.cpp:473
+#: ../../../src/MenuConfig.cpp:500
 msgid "Frame Limit"
 msgstr "Límite de FPS"
 
-#: ../../../src/MenuConfig.cpp:474
+#: ../../../src/MenuConfig.cpp:501
 msgid "Threaded Image Loading"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:475
+#: ../../../src/MenuConfig.cpp:502
 msgid "Show player behind walls"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:477
+#: ../../../src/MenuConfig.cpp:504
 msgid "Sound Volume"
 msgstr "Volumen de sonido"
 
-#: ../../../src/MenuConfig.cpp:478
+#: ../../../src/MenuConfig.cpp:505
 msgid "Music Volume"
 msgstr "Volumen de música"
 
-#: ../../../src/MenuConfig.cpp:479
+#: ../../../src/MenuConfig.cpp:506
 msgid "Mute audio when window loses focus"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:481
+#: ../../../src/MenuConfig.cpp:508
 msgid "Automatically equip items"
 msgstr "Automáticamente equipar con objetos"
 
-#: ../../../src/MenuConfig.cpp:482
+#: ../../../src/MenuConfig.cpp:509
 msgid "Automatically pick up loot"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:483
+#: ../../../src/MenuConfig.cpp:510
 msgid "Low health notification"
 msgstr "Notificación de salud baja"
 
-#: ../../../src/MenuConfig.cpp:484
+#: ../../../src/MenuConfig.cpp:511
 msgid "Low health threshold"
 msgstr "Notificación de salud baja"
 
-#: ../../../src/MenuConfig.cpp:487
+#: ../../../src/MenuConfig.cpp:514
 msgid "Show FPS"
 msgstr "Mostrar FPS"
 
-#: ../../../src/MenuConfig.cpp:488
+#: ../../../src/MenuConfig.cpp:515
 msgid "Use system mouse cursor"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:489
+#: ../../../src/MenuConfig.cpp:516
 msgid "Colorblind Mode"
 msgstr "Modo para daltónicos"
 
-#: ../../../src/MenuConfig.cpp:490
+#: ../../../src/MenuConfig.cpp:517
 msgid "Developer Mode"
 msgstr "Modo desarrollador"
 
-#: ../../../src/MenuConfig.cpp:491
+#: ../../../src/MenuConfig.cpp:518
 msgid "Subtitles"
 msgstr "Subtítulos"
 
-#: ../../../src/MenuConfig.cpp:493
+#: ../../../src/MenuConfig.cpp:520
 msgid "Mini-map mode"
 msgstr "Modo minimapa"
 
-#: ../../../src/MenuConfig.cpp:494
+#: ../../../src/MenuConfig.cpp:521
 msgid "Always show stat bar labels"
 msgstr "Mostrar etiquetas en las barra de atributos"
 
-#: ../../../src/MenuConfig.cpp:495
+#: ../../../src/MenuConfig.cpp:522
 msgid "Allow stat bar auto-hiding"
 msgstr "Permitir ocultar automáticamente la barra de estado"
 
-#: ../../../src/MenuConfig.cpp:496
+#: ../../../src/MenuConfig.cpp:523
 msgid "Show combat text"
 msgstr "Mostrar texto de combate"
 
-#: ../../../src/MenuConfig.cpp:497
+#: ../../../src/MenuConfig.cpp:524
 msgid "Show item comparison tooltips"
 msgstr "Mostrar información comparativos de objetos"
 
-#: ../../../src/MenuConfig.cpp:498
+#: ../../../src/MenuConfig.cpp:525
 msgid "Pause game when window loses focus"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:501
+#: ../../../src/MenuConfig.cpp:528
 msgid "Joystick"
 msgstr "Joystick"
 
-#: ../../../src/MenuConfig.cpp:502
+#: ../../../src/MenuConfig.cpp:529
 msgid "Move hero using mouse"
 msgstr "Mover héroe a través del ratón"
 
-#: ../../../src/MenuConfig.cpp:503
+#: ../../../src/MenuConfig.cpp:530
 msgid "Mouse aim"
 msgstr "Ratón para apuntar"
 
-#: ../../../src/MenuConfig.cpp:504
+#: ../../../src/MenuConfig.cpp:531
 msgid "Do not use mouse"
 msgstr "No usar ratón"
 
-#: ../../../src/MenuConfig.cpp:505
+#: ../../../src/MenuConfig.cpp:532
 msgid "Swap mouse movement button"
 msgstr "Intercambiar botón de movimiento de ratón"
 
-#: ../../../src/MenuConfig.cpp:506
+#: ../../../src/MenuConfig.cpp:533
 msgid "Attack with mouse movement"
 msgstr "Atacar con movimiento de ratón"
 
-#: ../../../src/MenuConfig.cpp:507
+#: ../../../src/MenuConfig.cpp:534
 msgid "Joystick Deadzone"
 msgstr "Zona sin joystick"
 
-#: ../../../src/MenuConfig.cpp:508
+#: ../../../src/MenuConfig.cpp:535
 msgid "Joystick Rumble"
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:509
+#: ../../../src/MenuConfig.cpp:536
+msgid "Joystick Prompts"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:537
 msgid "Touch Controls"
 msgstr "Controles táctiles"
 
-#: ../../../src/MenuConfig.cpp:510
+#: ../../../src/MenuConfig.cpp:538
 msgid "Touch Gamepad Scaling"
 msgstr "Tamaño del mando táctil"
 
-#: ../../../src/MenuConfig.cpp:635
+#: ../../../src/MenuConfig.cpp:663
 msgid ""
 "Will try to store surfaces in video memory versus system memory. The effect "
 "this has on performance depends on the renderer."
@@ -952,7 +1016,7 @@ msgstr ""
 "Intentará almacenar las superficies en la memoria de vídeo en vez de en la "
 "memoria del sistema. Esto afectará de forma distinta según el renderizador."
 
-#: ../../../src/MenuConfig.cpp:636
+#: ../../../src/MenuConfig.cpp:664
 msgid ""
 "Prevents screen tearing. Disable if you experience \"stuttering\" in "
 "windowed mode or input lag."
@@ -960,7 +1024,7 @@ msgstr ""
 "Evita que la pantalla se muestre rota. Se puede desactivar si se detectan "
 "\"parpadeos\" de imagen en el modo ventana o retraso en las entradas"
 
-#: ../../../src/MenuConfig.cpp:637
+#: ../../../src/MenuConfig.cpp:665
 msgid ""
 "When enabled, this uses the screen DPI in addition to the window dimensions "
 "to scale the rendering resolution. Otherwise, only the window dimensions are"
@@ -970,7 +1034,7 @@ msgstr ""
 "ventana para escalar la resolución. De lo contrario, solo se usarán las "
 "dimensiones de la ventana."
 
-#: ../../../src/MenuConfig.cpp:638
+#: ../../../src/MenuConfig.cpp:666
 msgid ""
 "This enables parallax (non-tile) layers. Disabling this setting can improve "
 "performance in some cases."
@@ -978,19 +1042,19 @@ msgstr ""
 "Activa las capas de paralaje (sin teselas). Desactivar esta opción puede "
 "mejorar el rendimiento en algunos casos."
 
-#: ../../../src/MenuConfig.cpp:639
+#: ../../../src/MenuConfig.cpp:667
 msgid ""
 "Use multiple CPU threads when loading some images. Try disabling this option"
 " if you experience instability during loading."
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:640
+#: ../../../src/MenuConfig.cpp:668
 msgid ""
 "Lowers the opacity of wall tiles that are covering the player. Disabling "
 "this option may improve performace in some circumstances."
 msgstr ""
 
-#: ../../../src/MenuConfig.cpp:641
+#: ../../../src/MenuConfig.cpp:669
 msgid ""
 "Provides additional text for information that is primarily conveyed through "
 "color."
@@ -998,7 +1062,7 @@ msgstr ""
 "Proporciona text adicional para la información que se muestra principalmente"
 " mediante colores."
 
-#: ../../../src/MenuConfig.cpp:642
+#: ../../../src/MenuConfig.cpp:670
 msgid ""
 "Some mods will automatically hide the stat bars when they are inactive. "
 "Disabling this option will keep them displayed at all times."
@@ -1006,7 +1070,7 @@ msgstr ""
 "Algunos mods ocultan automáticamente las barras de estado cuando no están "
 "activas. Desactivar esta opción hace que se muestren siempre."
 
-#: ../../../src/MenuConfig.cpp:643
+#: ../../../src/MenuConfig.cpp:671
 msgid ""
 "When enabled, empty equipment slots will be filled with applicable items "
 "when they are obtained."
@@ -1014,7 +1078,7 @@ msgstr ""
 "Cuando está activado, las ranuras de equipamiento libres se asignarán con "
 "elementos que se puedan usar en cuanto se obtengan."
 
-#: ../../../src/MenuConfig.cpp:644
+#: ../../../src/MenuConfig.cpp:672
 msgid ""
 "When enabled, tooltips for equipped items of the same type are shown next to"
 " standard item tooltips."
@@ -1022,7 +1086,7 @@ msgstr ""
 "Al activarse, se muestra información sobre los objetos equipados del mismo "
 "tipo junto a la información de objetos estándar."
 
-#: ../../../src/MenuConfig.cpp:645
+#: ../../../src/MenuConfig.cpp:673
 msgid ""
 "This allows the game to be controlled entirely with the keyboard (or "
 "joystick)."
@@ -1030,7 +1094,7 @@ msgstr ""
 "Esto permite controlar el juego por completo con el teclado (o con un "
 "joystick)."
 
-#: ../../../src/MenuConfig.cpp:646
+#: ../../../src/MenuConfig.cpp:674
 msgid ""
 "When 'Move hero using mouse' is enabled, this setting controls if 'Main1' or"
 " 'Main2' is used to move the hero. If enabled, 'Main2' will move the hero "
@@ -1040,7 +1104,7 @@ msgstr ""
 "si \"Principal1\" o \"Principal2\" se usan para moverlo. Si activado, se "
 "usará \"Principal2\" en vez de \"Principal1\"."
 
-#: ../../../src/MenuConfig.cpp:647
+#: ../../../src/MenuConfig.cpp:675
 msgid ""
 "When 'Move hero using mouse' is enabled, this setting controls if the Power "
 "assigned to the movement button can be used by targeting an enemy. If this "
@@ -1052,7 +1116,7 @@ msgstr ""
 " se apunta a un enemigo. Si esta opción está desactivada, se necesita usar "
 "el botón \"Mayús\" para acceder al Poder asignado al botón de movimiento."
 
-#: ../../../src/MenuConfig.cpp:648
+#: ../../../src/MenuConfig.cpp:676
 msgid ""
 "The player's attacks will be aimed in the direction of the mouse cursor when"
 " this is enabled."
@@ -1060,7 +1124,7 @@ msgstr ""
 "Los ataques del jugador se dirigirán a la dirección del cursor del ratón "
 "cuando esta opción esté activada."
 
-#: ../../../src/MenuConfig.cpp:649
+#: ../../../src/MenuConfig.cpp:677
 msgid ""
 "When enabled, a virtual gamepad will be added in-game. Other interactions, "
 "such as drag-and-drop behavior, are also altered to better suit touch input."
@@ -1069,140 +1133,148 @@ msgstr ""
 "la de arrastrar y soltar, también se alteran para adecuarse a la entrada "
 "táctil."
 
-#: ../../../src/MenuConfig.cpp:782
+#: ../../../src/MenuConfig.cpp:810
 msgid "Active Mods"
 msgstr "Mods Activos"
 
-#: ../../../src/MenuConfig.cpp:791
+#: ../../../src/MenuConfig.cpp:819
 msgid "Available Mods"
 msgstr "Mods Disponibles"
 
-#: ../../../src/MenuConfig.cpp:810
+#: ../../../src/MenuConfig.cpp:838
 msgid "<< Disable"
 msgstr "<< Inhabilitar"
 
-#: ../../../src/MenuConfig.cpp:816
+#: ../../../src/MenuConfig.cpp:844
 msgid "Enable >>"
 msgstr "Habilitar >>"
 
-#: ../../../src/MenuConfig.cpp:1063
+#: ../../../src/MenuConfig.cpp:911 ../../../src/Widget.cpp:81
+msgid "Back"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:917
+msgid "Switch navigation"
+msgstr ""
+
+#: ../../../src/MenuConfig.cpp:1117
 msgid "Bindings for:"
 msgstr "Asignaciones para:"
 
-#: ../../../src/MenuConfig.cpp:1795
+#: ../../../src/MenuConfig.cpp:1881
 msgid "Core mod"
 msgstr "Mod de núcleo"
 
-#: ../../../src/MenuConfig.cpp:1808
+#: ../../../src/MenuConfig.cpp:1894
 msgid "Version:"
 msgstr "Versión:"
 
-#: ../../../src/MenuConfig.cpp:1813
+#: ../../../src/MenuConfig.cpp:1899
 msgid "Game:"
 msgstr "Juego:"
 
-#: ../../../src/MenuConfig.cpp:1818
+#: ../../../src/MenuConfig.cpp:1904
 msgid "Engine version:"
 msgstr "Versión del motor de juego:"
 
-#: ../../../src/MenuConfig.cpp:1826
+#: ../../../src/MenuConfig.cpp:1912
 msgid "Requires mods:"
 msgstr "Mods requeridos:"
 
-#: ../../../src/MenuConfig.cpp:1875
+#: ../../../src/MenuConfig.cpp:1962
 msgid "Can not remove this binding."
 msgstr "No puedes eliminar esta asignación."
 
-#: ../../../src/MenuConfig.cpp:1940 ../../../src/SDLInputState.cpp:772
-#: ../../../src/SDLInputState.cpp:797
+#: ../../../src/MenuConfig.cpp:2027 ../../../src/SDLInputState.cpp:824
+#: ../../../src/SDLInputState.cpp:1266
 msgid "(none)"
 msgstr "(ninguno)"
 
-#: ../../../src/MenuConfig.cpp:1957 ../../../src/MenuGameOver.cpp:75
+#: ../../../src/MenuConfig.cpp:2044 ../../../src/MenuGameOver.cpp:75
 msgid "Save & Exit"
 msgstr "Guardar y salir"
 
-#: ../../../src/MenuDevConsole.cpp:202
+#: ../../../src/MenuDevConsole.cpp:203
 #, c-format
 msgid "Use '%s' to inspect with the cursor."
 msgstr "Usa '%s' para inspeccionar con el cursor."
 
-#: ../../../src/MenuDevConsole.cpp:207
+#: ../../../src/MenuDevConsole.cpp:208
 msgid "Arguments with spaces should be enclosed with double quotes. Example:"
 msgstr ""
 "Los argumentos con espacios deben estar entre comillas dobles. Ejemplo:"
 
-#: ../../../src/MenuDevConsole.cpp:208
+#: ../../../src/MenuDevConsole.cpp:209
 msgid "Type 'help' to get a list of commands."
 msgstr "Escriba 'help' para una lista de las órdenes disponibles."
 
-#: ../../../src/MenuDevConsole.cpp:211
+#: ../../../src/MenuDevConsole.cpp:212
 msgid "Developer Console"
 msgstr "Consola de desarrollador"
 
-#: ../../../src/MenuDevConsole.cpp:282 ../../../src/MenuDevConsole.cpp:286
+#: ../../../src/MenuDevConsole.cpp:283 ../../../src/MenuDevConsole.cpp:287
 msgid "px"
 msgstr "px"
 
-#: ../../../src/MenuDevConsole.cpp:297
+#: ../../../src/MenuDevConsole.cpp:298
 msgid "Distance"
 msgstr "Distancia"
 
-#: ../../../src/MenuDevConsole.cpp:312 ../../../src/MenuDevConsole.cpp:360
-#: ../../../src/MenuDevConsole.cpp:374
+#: ../../../src/MenuDevConsole.cpp:313 ../../../src/MenuDevConsole.cpp:361
+#: ../../../src/MenuDevConsole.cpp:375
 msgid "Entity"
 msgstr "Entidad"
 
-#: ../../../src/MenuDevConsole.cpp:334 ../../../src/MenuDevConsole.cpp:341
+#: ../../../src/MenuDevConsole.cpp:335 ../../../src/MenuDevConsole.cpp:342
 msgid "none"
 msgstr "ninguno"
 
-#: ../../../src/MenuDevConsole.cpp:335 ../../../src/MenuDevConsole.cpp:337
+#: ../../../src/MenuDevConsole.cpp:336 ../../../src/MenuDevConsole.cpp:338
 msgid "wall"
 msgstr "muro"
 
-#: ../../../src/MenuDevConsole.cpp:336 ../../../src/MenuDevConsole.cpp:338
+#: ../../../src/MenuDevConsole.cpp:337 ../../../src/MenuDevConsole.cpp:339
 msgid "short wall / pit"
 msgstr "muro bajo/pozo"
 
-#: ../../../src/MenuDevConsole.cpp:339
+#: ../../../src/MenuDevConsole.cpp:340
 msgid "entity"
 msgstr "entidad"
 
-#: ../../../src/MenuDevConsole.cpp:340
+#: ../../../src/MenuDevConsole.cpp:341
 msgid "entity, ally"
 msgstr "entidad, aliado"
 
-#: ../../../src/MenuDevConsole.cpp:347
+#: ../../../src/MenuDevConsole.cpp:348
 msgid "Tile"
 msgstr "Título"
 
-#: ../../../src/MenuDevConsole.cpp:449
+#: ../../../src/MenuDevConsole.cpp:450
 msgid "Shortcut saved."
 msgstr ""
 
-#: ../../../src/MenuDevConsole.cpp:476
+#: ../../../src/MenuDevConsole.cpp:477
 msgid "For procedural maps, prints a color-coded map."
 msgstr ""
 
-#: ../../../src/MenuDevConsole.cpp:477
+#: ../../../src/MenuDevConsole.cpp:478
 msgid "adds a power to the action bar"
 msgstr "añade poder a la barra de acción"
 
-#: ../../../src/MenuDevConsole.cpp:478
+#: ../../../src/MenuDevConsole.cpp:479
 msgid "turns on/off the display of the FPS counter"
 msgstr "enciende/apaga el contador de FPS"
 
-#: ../../../src/MenuDevConsole.cpp:479
+#: ../../../src/MenuDevConsole.cpp:480
 msgid "turns on/off all of the HUD elements"
 msgstr "Activa/Desactiva todos los elementos con información en pantalla"
 
-#: ../../../src/MenuDevConsole.cpp:480
+#: ../../../src/MenuDevConsole.cpp:481
 msgid "turns on/off the developer hud"
 msgstr ""
 "Activa/Desactiva todos la información en pantalla para desarrolladores"
 
-#: ../../../src/MenuDevConsole.cpp:481
+#: ../../../src/MenuDevConsole.cpp:482
 msgid ""
 "Prints a list of powers that match a search term. No search term will list "
 "all items"
@@ -1210,11 +1282,11 @@ msgstr ""
 "Muestra una lista de poderes que se emparejan con un término de búsqueda. Si"
 " no hay ningún término, se listarán todos los elementos"
 
-#: ../../../src/MenuDevConsole.cpp:482
+#: ../../../src/MenuDevConsole.cpp:483
 msgid "Prints out all the map filenames located in the \"maps/\" directory."
 msgstr "Muestra todos los ficheros de mapa del directorio \"maps/\"."
 
-#: ../../../src/MenuDevConsole.cpp:483
+#: ../../../src/MenuDevConsole.cpp:484
 msgid ""
 "Prints out the active campaign statuses that match a search term. No search "
 "term will list all active statuses"
@@ -1222,7 +1294,7 @@ msgstr ""
 "Muestra los estados de la campaña activa que emparejan con un término de "
 "búsqueda. Si no hay ningún término, se listarán todos los estados activos"
 
-#: ../../../src/MenuDevConsole.cpp:484
+#: ../../../src/MenuDevConsole.cpp:485
 msgid ""
 "Prints a list of items that match a search term. No search term will list "
 "all items"
@@ -1230,115 +1302,115 @@ msgstr ""
 "Muestra una lista de todos los objetos que emparejan con un término de "
 "búsqueda. Si no hay ningún término de búsqueda, listará todos los objetos"
 
-#: ../../../src/MenuDevConsole.cpp:485
+#: ../../../src/MenuDevConsole.cpp:486
 msgid "Assign a console command to a shortcut key."
 msgstr ""
 
-#: ../../../src/MenuDevConsole.cpp:486 ../../../src/MenuDevConsole.cpp:487
+#: ../../../src/MenuDevConsole.cpp:487 ../../../src/MenuDevConsole.cpp:488
 msgid ""
 "parses a series of event components and executes them as a single event"
 msgstr ""
 "analiza una serie de componentes de eventos y los ejecuta como un solo "
 "evento"
 
-#: ../../../src/MenuDevConsole.cpp:488
+#: ../../../src/MenuDevConsole.cpp:489
 msgid "clears the command history"
 msgstr "limpia el histórico de órdenes"
 
-#: ../../../src/MenuDevConsole.cpp:489
+#: ../../../src/MenuDevConsole.cpp:490
 msgid "displays this text"
 msgstr "muestra este texto"
 
-#: ../../../src/MenuDevConsole.cpp:496
+#: ../../../src/MenuDevConsole.cpp:497
 msgid "Toggled the developer hud"
 msgstr "Activar/Desactivar información para desarrolladores"
 
-#: ../../../src/MenuDevConsole.cpp:500
+#: ../../../src/MenuDevConsole.cpp:501
 msgid "Toggled the hud"
 msgstr "Estado de información en pantalla cambiado"
 
-#: ../../../src/MenuDevConsole.cpp:504
+#: ../../../src/MenuDevConsole.cpp:505
 msgid "Toggled the FPS counter"
 msgstr "Conmutador del contador de FPS"
 
-#: ../../../src/MenuDevConsole.cpp:654
+#: ../../../src/MenuDevConsole.cpp:663
 msgid "ERROR: Incorrect number of arguments"
 msgstr "ERROR: número de argumentos incorrecto"
 
-#: ../../../src/MenuDevConsole.cpp:656 ../../../src/MenuDevConsole.cpp:669
-#: ../../../src/MenuDevConsole.cpp:715
+#: ../../../src/MenuDevConsole.cpp:665 ../../../src/MenuDevConsole.cpp:678
+#: ../../../src/MenuDevConsole.cpp:724
 msgid "HINT:"
 msgstr "CONSEJO:"
 
-#: ../../../src/MenuDevConsole.cpp:656
+#: ../../../src/MenuDevConsole.cpp:665
 msgid "<id>"
 msgstr "<id>"
 
-#: ../../../src/MenuDevConsole.cpp:664
+#: ../../../src/MenuDevConsole.cpp:673
 #, c-format
 msgid "3 | <%s> | %s"
 msgstr ""
 
-#: ../../../src/MenuDevConsole.cpp:665
+#: ../../../src/MenuDevConsole.cpp:674
 #, c-format
 msgid "2 | <%s> | %s"
 msgstr ""
 
-#: ../../../src/MenuDevConsole.cpp:666
+#: ../../../src/MenuDevConsole.cpp:675
 #, c-format
 msgid "1 | <%s> | %s"
 msgstr ""
 
-#: ../../../src/MenuDevConsole.cpp:667
+#: ../../../src/MenuDevConsole.cpp:676
 msgid "Current shortcuts:"
 msgstr ""
 
-#: ../../../src/MenuDevConsole.cpp:676
+#: ../../../src/MenuDevConsole.cpp:685
 #, c-format
 msgid "Enter the command you wish to save to slot %d."
 msgstr ""
 
-#: ../../../src/MenuDevConsole.cpp:680
+#: ../../../src/MenuDevConsole.cpp:689
 msgid "ERROR: Not a valid shortcut slot."
 msgstr ""
 
-#: ../../../src/MenuDevConsole.cpp:686
+#: ../../../src/MenuDevConsole.cpp:695
 msgid ""
 "Procedural chunk maps are only available for generated maps. This map is "
 "either not a procedural map, or the chunk data is corrupt."
 msgstr ""
 
-#: ../../../src/MenuDevConsole.cpp:703
+#: ../../../src/MenuDevConsole.cpp:712
 #, c-format
 msgid "ERROR: '%s' is not a valid event key"
 msgstr "ERROR: '%s' no es una clave válida de evento"
 
-#: ../../../src/MenuDevConsole.cpp:713
+#: ../../../src/MenuDevConsole.cpp:722
 msgid "ERROR: Too few arguments"
 msgstr "ERROR: muy pocos argumentos"
 
-#: ../../../src/MenuDevConsole.cpp:715
+#: ../../../src/MenuDevConsole.cpp:724
 msgid "<key>=<val> <key>=<val> ..."
 msgstr "<key>=<val> <key>=<val> ..."
 
-#: ../../../src/MenuDevConsole.cpp:720
+#: ../../../src/MenuDevConsole.cpp:729
 msgid "ERROR: Unknown command"
 msgstr "ERROR: orden desconocida"
 
-#: ../../../src/MenuDevConsole.cpp:722
+#: ../../../src/MenuDevConsole.cpp:731
 msgid "HINT: Type help"
 msgstr "CONSEJO: escribe help"
 
-#: ../../../src/MenuEnemy.cpp:167
+#: ../../../src/MenuEnemy.cpp:173
 #, c-format
 msgid "%s level %d"
 msgstr "%s nivel%d"
 
-#: ../../../src/MenuEnemy.cpp:191
+#: ../../../src/MenuEnemy.cpp:197
 msgid "Dead"
 msgstr "Muerto"
 
-#: ../../../src/MenuEnemy.cpp:193
+#: ../../../src/MenuEnemy.cpp:199
 msgid "Destroyed"
 msgstr "Destruido"
 
@@ -1366,62 +1438,66 @@ msgstr "Perdió %s%% del nivel de PX actual."
 msgid "Lost %s."
 msgstr "Perdió %s."
 
-#: ../../../src/MenuInventory.cpp:453 ../../../src/MenuStash.cpp:308
+#: ../../../src/MenuInventory.cpp:456 ../../../src/MenuStash.cpp:308
 #, c-format
 msgid "%d %s"
 msgstr "%d %s"
 
-#: ../../../src/MenuInventory.cpp:502
+#: ../../../src/MenuInventory.cpp:505
 msgid "Pick up item(s):"
 msgstr "Coger objeto/s:"
 
-#: ../../../src/MenuInventory.cpp:503
+#: ../../../src/MenuInventory.cpp:506
 msgid "Use or equip item:"
 msgstr "Usar o equiparse con objeto:"
 
-#: ../../../src/MenuInventory.cpp:504
+#: ../../../src/MenuInventory.cpp:507
 #, c-format
 msgid "%s modifiers"
 msgstr "modificadores %s"
 
-#: ../../../src/MenuInventory.cpp:505
+#: ../../../src/MenuInventory.cpp:508
 msgid "Select a quantity of item:"
 msgstr "Selecciona la cantidad de elementos:"
 
-#: ../../../src/MenuInventory.cpp:508
+#: ../../../src/MenuInventory.cpp:511
 msgid "Stash item stack:"
 msgstr "Devolver un objeto al almacén:"
 
-#: ../../../src/MenuInventory.cpp:510
+#: ../../../src/MenuInventory.cpp:513
 msgid "Sell item stack:"
 msgstr "Vender pila de objetos:"
 
-#: ../../../src/MenuInventory.cpp:788
+#: ../../../src/MenuInventory.cpp:791
 msgid "You don't have enough of the required item."
 msgstr "No tienes suficiente del objeto requerido."
 
-#: ../../../src/MenuInventory.cpp:800
+#: ../../../src/MenuInventory.cpp:803
 msgid "You can't use this item right now."
 msgstr "Ahora no puedes usar este objeto."
 
-#: ../../../src/MenuInventory.cpp:825
+#: ../../../src/MenuInventory.cpp:828
 msgid "This item can only be used from the action bar."
 msgstr "Este elemento sólo se puede utilizar en la barra de acción."
 
-#: ../../../src/MenuInventory.cpp:946
+#: ../../../src/MenuInventory.cpp:949
 msgid "Inventory is full."
 msgstr "El inventario esta completo."
 
-#: ../../../src/MenuInventory.cpp:1074
+#: ../../../src/MenuInventory.cpp:1127
+msgid "You do not have the required items to craft."
+msgstr ""
+
+#: ../../../src/MenuInventory.cpp:1129
 #, c-format
 msgid "Not enough %s."
 msgstr "No hay suficientes %s."
 
-#: ../../../src/MenuInventory.cpp:1094 ../../../src/MenuInventory.cpp:1101
+#: ../../../src/MenuInventory.cpp:1150 ../../../src/MenuInventory.cpp:1157
 msgid "This item can not be sold."
 msgstr "Este objeto no se puede vender."
 
-#: ../../../src/MenuInventory.cpp:1399
+#: ../../../src/MenuInventory.cpp:1459
 #, c-format
 msgid "Equipped set %d."
 msgstr "Set %d equipado."
@@ -1438,48 +1514,50 @@ msgstr "Notas"
 msgid "Choose an action:"
 msgstr "Elige una acción:"
 
-#: ../../../src/MenuManager.cpp:539 ../../../src/MenuManager.cpp:1220
+#: ../../../src/MenuManager.cpp:551 ../../../src/MenuManager.cpp:1267
 msgid "This item can not be dropped."
 msgstr "Este objeto no se puede soltar."
 
-#: ../../../src/MenuManager.cpp:1824 ../../../src/MenuManager.cpp:1841
+#: ../../../src/MenuManager.cpp:1862 ../../../src/MenuManager.cpp:1879
 msgid "Equipped"
 msgstr "Equipado"
 
-#: ../../../src/MenuManager.cpp:1888 ../../../src/MenuManager.cpp:1939
+#: ../../../src/MenuManager.cpp:1926 ../../../src/MenuManager.cpp:1977
+#: ../../../src/WidgetSlot.cpp:345
 msgid "Use"
 msgstr "Usar"
 
-#: ../../../src/MenuManager.cpp:1892 ../../../src/MenuManager.cpp:1935
-#: ../../../src/MenuManager.cpp:1973
+#: ../../../src/MenuManager.cpp:1930 ../../../src/MenuManager.cpp:1973
+#: ../../../src/MenuManager.cpp:2011
 msgid "Move"
 msgstr "Mover"
 
-#: ../../../src/MenuManager.cpp:1908 ../../../src/MenuManager.cpp:1943
+#: ../../../src/MenuManager.cpp:1946 ../../../src/MenuManager.cpp:1981
+#: ../../../src/WidgetSlot.cpp:347
 msgid "Equip"
 msgstr "Equipar"
 
-#: ../../../src/MenuManager.cpp:1912
+#: ../../../src/MenuManager.cpp:1950
 msgid "Upgrade"
 msgstr "Mejorar"
 
-#: ../../../src/MenuManager.cpp:1927 ../../../src/MenuManager.cpp:1958
+#: ../../../src/MenuManager.cpp:1965 ../../../src/MenuManager.cpp:1996
 msgid "Sell"
 msgstr "Vender"
 
-#: ../../../src/MenuManager.cpp:1931 ../../../src/MenuManager.cpp:1976
+#: ../../../src/MenuManager.cpp:1969 ../../../src/MenuManager.cpp:2014
 msgid "Transfer"
 msgstr "Transferir"
 
-#: ../../../src/MenuManager.cpp:1949
+#: ../../../src/MenuManager.cpp:1987
 msgid "Add to bar"
 msgstr ""
 
-#: ../../../src/MenuManager.cpp:1954
+#: ../../../src/MenuManager.cpp:1992
 msgid "Drop"
 msgstr "Soltar"
 
-#: ../../../src/MenuManager.cpp:1990
+#: ../../../src/MenuManager.cpp:2028
 msgid "Buy"
 msgstr "Comprar"
 
@@ -1487,140 +1565,140 @@ msgstr "Comprar"
 msgid "Enter amount:"
 msgstr "Introduce cantidad:"
 
-#: ../../../src/MenuPowers.cpp:968
+#: ../../../src/MenuPowers.cpp:126
+msgid "Magical Shield"
+msgstr "Armadura mágica"
+
+#: ../../../src/MenuPowers.cpp:127
+msgid "Healing"
+msgstr "Sanación"
+
+#: ../../../src/MenuPowers.cpp:992
 msgid "Passive"
 msgstr "Pasivo"
 
-#: ../../../src/MenuPowers.cpp:975
+#: ../../../src/MenuPowers.cpp:999
 #, c-format
 msgid "Costs %s MP"
 msgstr "Costos %s PM"
 
-#: ../../../src/MenuPowers.cpp:979
+#: ../../../src/MenuPowers.cpp:1003
 #, c-format
 msgid "Costs %s HP"
 msgstr "Costos %s HP"
 
-#: ../../../src/MenuPowers.cpp:989
+#: ../../../src/MenuPowers.cpp:1013
 msgid "Cooldown:"
 msgstr "Enfriar:"
 
-#: ../../../src/MenuPowers.cpp:1097 ../../../src/MenuPowers.cpp:1100
+#: ../../../src/MenuPowers.cpp:1121 ../../../src/MenuPowers.cpp:1127
 msgid "Damage per second"
 msgstr "Daño por segundo"
 
-#: ../../../src/MenuPowers.cpp:1103 ../../../src/MenuPowers.cpp:1106
+#: ../../../src/MenuPowers.cpp:1133 ../../../src/MenuPowers.cpp:1136
 msgid "HP per second"
 msgstr "PV por segundo"
 
-#: ../../../src/MenuPowers.cpp:1109 ../../../src/MenuPowers.cpp:1112
+#: ../../../src/MenuPowers.cpp:1139 ../../../src/MenuPowers.cpp:1142
 msgid "MP per second"
 msgstr "PM por segundo"
 
-#: ../../../src/MenuPowers.cpp:1116
+#: ../../../src/MenuPowers.cpp:1146
 msgid "Immobilize"
 msgstr "Inmovilizar"
 
-#: ../../../src/MenuPowers.cpp:1124
+#: ../../../src/MenuPowers.cpp:1154
 msgid "Resist All Negative Effects"
 msgstr ""
 
-#: ../../../src/MenuPowers.cpp:1128
+#: ../../../src/MenuPowers.cpp:1158
 msgid "Stun"
 msgstr "Aturdir"
 
-#: ../../../src/MenuPowers.cpp:1131
+#: ../../../src/MenuPowers.cpp:1161
 msgid "Automatic revive on death"
 msgstr "Revivir automáticamente al morir"
 
-#: ../../../src/MenuPowers.cpp:1134
+#: ../../../src/MenuPowers.cpp:1164
 msgid "Convert"
 msgstr "Convertir"
 
-#: ../../../src/MenuPowers.cpp:1137
+#: ../../../src/MenuPowers.cpp:1167
 msgid "Fear"
 msgstr "Miedo"
 
-#: ../../../src/MenuPowers.cpp:1140
+#: ../../../src/MenuPowers.cpp:1170
 msgid "Lifespan"
 msgstr "Vida"
 
-#: ../../../src/MenuPowers.cpp:1164
-msgid "Magical Shield"
-msgstr "Armadura mágica"
-
-#: ../../../src/MenuPowers.cpp:1193
-msgid "Healing"
-msgstr "Sanación"
-
-#: ../../../src/MenuPowers.cpp:1196
+#: ../../../src/MenuPowers.cpp:1229
 msgid "Knockback"
 msgstr "Contragolpe"
 
-#: ../../../src/MenuPowers.cpp:1220
+#: ../../../src/MenuPowers.cpp:1253
 #, c-format
 msgid "%s%% chance"
 msgstr "%s%% probabilidad "
 
-#: ../../../src/MenuPowers.cpp:1244
+#: ../../../src/MenuPowers.cpp:1277
 msgid "Base Accuracy"
 msgstr "Exactitud base"
 
-#: ../../../src/MenuPowers.cpp:1264
+#: ../../../src/MenuPowers.cpp:1297
 msgid "Base Critical Chance"
 msgstr "Probabilidad base de crítico"
 
-#: ../../../src/MenuPowers.cpp:1272
+#: ../../../src/MenuPowers.cpp:1305
 msgid "Ignores Absorption"
 msgstr ""
 
-#: ../../../src/MenuPowers.cpp:1277
+#: ../../../src/MenuPowers.cpp:1310
 msgid "Ignores Avoidance"
 msgstr "Ignora evitación"
 
-#: ../../../src/MenuPowers.cpp:1282
+#: ../../../src/MenuPowers.cpp:1315
 #, c-format
 msgid "%s%% Chance to crit slowed targets"
 msgstr "%s%% Probabilidad de crítico en objetivos lentos"
 
-#: ../../../src/MenuPowers.cpp:1287
+#: ../../../src/MenuPowers.cpp:1320
 #, c-format
 msgid "Damage dealt as: %s"
 msgstr ""
 
-#: ../../../src/MenuPowers.cpp:1299
+#: ../../../src/MenuPowers.cpp:1332
 #, c-format
 msgid "Spawn limit: %d"
 msgstr ""
 
-#: ../../../src/MenuPowers.cpp:1306
+#: ../../../src/MenuPowers.cpp:1339
 #, c-format
 msgid "Requires a %s"
 msgstr "Requiere un/a %s"
 
-#: ../../../src/MenuPowers.cpp:1344 ../../../src/MenuPowers.cpp:1347
+#: ../../../src/MenuPowers.cpp:1375 ../../../src/MenuPowers.cpp:1378
 #, c-format
 msgid "Requires Power: %s"
 msgstr "Requiere Poder: %s"
 
-#: ../../../src/MenuPowers.cpp:1356
+#: ../../../src/MenuPowers.cpp:1387
 msgid "Click to Unlock (uses 1 Skill Point)"
 msgstr "Pulsa para desbloquear (usa 1 punto de habilidad)"
 
-#: ../../../src/MenuPowers.cpp:1360 ../../../src/MenuPowers.cpp:1362
+#: ../../../src/MenuPowers.cpp:1391 ../../../src/MenuPowers.cpp:1393
 msgid "Requires 1 Skill Point"
 msgstr "Requiere 1 punto de habilidad"
 
-#: ../../../src/MenuPowers.cpp:1605
+#: ../../../src/MenuPowers.cpp:1621
 #, c-format
 msgid "Available skill points: %d"
 msgstr "Puntos de habilidad disponibles: %d"
 
-#: ../../../src/MenuPowers.cpp:1637
+#: ../../../src/MenuPowers.cpp:1653
 msgid "Next Level:"
 msgstr "Siguiente nivel:"
 
-#: ../../../src/MenuPowers.cpp:1648
+#: ../../../src/MenuPowers.cpp:1664
 #, c-format
 msgid ""
 "Upgrade to: %s (Level %d)\n"
@@ -1652,520 +1730,538 @@ msgstr "Almacén lleno."
 msgid "Can not store item in stash: %s"
 msgstr "No se puede guardar objeto en el amacén: %s"
 
-#: ../../../src/MenuStatBar.cpp:182
+#: ../../../src/MenuStatBar.cpp:187
 #, c-format
 msgid "XP: %lu/%lu"
 msgstr "Experiencia: %lu/%lu"
 
-#: ../../../src/MenuTalker.cpp:475
+#: ../../../src/MenuTalker.cpp:224
+msgid "Next"
+msgstr ""
+
+#: ../../../src/MenuTalker.cpp:481
 #, c-format
 msgid "<dialog node %d>"
 msgstr "<dialog node %d>"
 
-#: ../../../src/MenuTalker.cpp:483
+#: ../../../src/MenuTalker.cpp:489
 msgid "Trade"
 msgstr "Comerciar"
 
-#: ../../../src/MenuVendor.cpp:59
+#: ../../../src/MenuVendor.cpp:65
 msgid "Buyback"
 msgstr "Recompra"
 
-#: ../../../src/MenuVendor.cpp:288
+#: ../../../src/MenuVendor.cpp:66
+msgid "Craft"
+msgstr ""
+
+#: ../../../src/MenuVendor.cpp:346
 msgid "Vendor"
 msgstr "Vendedor"
 
-#: ../../../src/PowerManager.cpp:1565
+#: ../../../src/PowerManager.cpp:1628
 #, c-format
 msgid "+%s Shield"
 msgstr "+%s Escudo"
 
-#: ../../../src/PowerManager.cpp:1862
+#: ../../../src/PowerManager.cpp:1940
 msgid "You are already transformed, untransform first."
 msgstr "Usted ya está transformado, destransformase primero."
 
-#: ../../../src/PowerManager.cpp:1874
+#: ../../../src/PowerManager.cpp:1952
 msgid "Could not untransform at this position."
 msgstr "No se puede quitar la transformación en esta posición."
 
-#: ../../../src/QuestLog.cpp:215
+#: ../../../src/QuestLog.cpp:242
 msgid "Completed Quests"
 msgstr "Gestas completadas"
 
-#: ../../../src/SaveLoad.cpp:272 ../../../src/SaveLoad.cpp:273
+#: ../../../src/SaveLoad.cpp:273 ../../../src/SaveLoad.cpp:274
 msgid "Game saved."
 msgstr "Partida guardada."
 
-#: ../../../src/SDLInputState.cpp:98
+#: ../../../src/SDLInputState.cpp:99
 #, c-format
 msgid "Can not bind: %s"
 msgstr "No se puede vincular: %s"
 
-#: ../../../src/SDLInputState.cpp:107
+#: ../../../src/SDLInputState.cpp:108
 #, c-format
 msgid "'%s' is no longer bound to:"
 msgstr "'%s' no está ligado más a:"
 
-#: ../../../src/SDLInputState.cpp:672
+#: ../../../src/SDLInputState.cpp:724
 msgid "BkSp"
 msgstr "Retroceso"
 
-#: ../../../src/SDLInputState.cpp:673
+#: ../../../src/SDLInputState.cpp:725
 msgid "Caps"
 msgstr "BloqMayús"
 
-#: ../../../src/SDLInputState.cpp:674
+#: ../../../src/SDLInputState.cpp:726
 msgid "Del"
 msgstr "Suprimir"
 
-#: ../../../src/SDLInputState.cpp:675 ../../../src/SDLInputState.cpp:705
-#: ../../../src/SDLInputState.cpp:917
+#: ../../../src/SDLInputState.cpp:727 ../../../src/SDLInputState.cpp:757
+#: ../../../src/SDLInputState.cpp:1386
 msgid "Down"
 msgstr "Abajo"
 
-#: ../../../src/SDLInputState.cpp:677
+#: ../../../src/SDLInputState.cpp:729
 msgid "Esc"
 msgstr "Esc"
 
-#: ../../../src/SDLInputState.cpp:678 ../../../src/SDLInputState.cpp:708
+#: ../../../src/SDLInputState.cpp:730 ../../../src/SDLInputState.cpp:760
 msgid "Home"
 msgstr "Inicio"
 
-#: ../../../src/SDLInputState.cpp:679
+#: ../../../src/SDLInputState.cpp:731
 msgid "Ins"
 msgstr "Ins"
 
-#: ../../../src/SDLInputState.cpp:680
+#: ../../../src/SDLInputState.cpp:732
 msgid "LAlt"
 msgstr "AltIzq"
 
-#: ../../../src/SDLInputState.cpp:681
+#: ../../../src/SDLInputState.cpp:733
 msgid "LCtrl"
 msgstr "CtrlIzq"
 
-#: ../../../src/SDLInputState.cpp:682 ../../../src/SDLInputState.cpp:712
-#: ../../../src/SDLInputState.cpp:918
+#: ../../../src/SDLInputState.cpp:734 ../../../src/SDLInputState.cpp:764
+#: ../../../src/SDLInputState.cpp:1387
 msgid "Left"
 msgstr "Izquierda"
 
-#: ../../../src/SDLInputState.cpp:683
+#: ../../../src/SDLInputState.cpp:735
 msgid "LShft"
 msgstr "MayúsIzq"
 
-#: ../../../src/SDLInputState.cpp:684
+#: ../../../src/SDLInputState.cpp:736
 msgid "Num"
 msgstr "BloqNum"
 
-#: ../../../src/SDLInputState.cpp:685
+#: ../../../src/SDLInputState.cpp:737
 msgid "PgDn"
 msgstr "AvPág"
 
-#: ../../../src/SDLInputState.cpp:686
+#: ../../../src/SDLInputState.cpp:738
 msgid "PgUp"
 msgstr "RePág"
 
-#: ../../../src/SDLInputState.cpp:687 ../../../src/SDLInputState.cpp:717
+#: ../../../src/SDLInputState.cpp:739 ../../../src/SDLInputState.cpp:769
 msgid "Pause"
 msgstr "Pausar"
 
-#: ../../../src/SDLInputState.cpp:688
+#: ../../../src/SDLInputState.cpp:740
 msgid "Print"
 msgstr "Impr"
 
-#: ../../../src/SDLInputState.cpp:689
+#: ../../../src/SDLInputState.cpp:741
 msgid "RAlt"
 msgstr "AltDch"
 
-#: ../../../src/SDLInputState.cpp:690
+#: ../../../src/SDLInputState.cpp:742
 msgid "RCtrl"
 msgstr "CtrlDch"
 
-#: ../../../src/SDLInputState.cpp:691
+#: ../../../src/SDLInputState.cpp:743
 msgid "Ret"
 msgstr "Intro"
 
-#: ../../../src/SDLInputState.cpp:692 ../../../src/SDLInputState.cpp:722
-#: ../../../src/SDLInputState.cpp:919
+#: ../../../src/SDLInputState.cpp:744 ../../../src/SDLInputState.cpp:774
+#: ../../../src/SDLInputState.cpp:1388
 msgid "Right"
 msgstr "Derecha"
 
-#: ../../../src/SDLInputState.cpp:693
+#: ../../../src/SDLInputState.cpp:745
 msgid "RShft"
 msgstr "MayúsDch"
 
-#: ../../../src/SDLInputState.cpp:694
+#: ../../../src/SDLInputState.cpp:746
 msgid "SLock"
 msgstr "BloqDespl"
 
-#: ../../../src/SDLInputState.cpp:695
+#: ../../../src/SDLInputState.cpp:747
 msgid "Spc"
 msgstr "Esp"
 
-#: ../../../src/SDLInputState.cpp:696 ../../../src/SDLInputState.cpp:726
+#: ../../../src/SDLInputState.cpp:748 ../../../src/SDLInputState.cpp:778
 msgid "Tab"
 msgstr "Tabulador"
 
-#: ../../../src/SDLInputState.cpp:697 ../../../src/SDLInputState.cpp:727
-#: ../../../src/SDLInputState.cpp:916
+#: ../../../src/SDLInputState.cpp:749 ../../../src/SDLInputState.cpp:779
+#: ../../../src/SDLInputState.cpp:1385
 msgid "Up"
 msgstr "Arriba"
 
-#: ../../../src/SDLInputState.cpp:702
+#: ../../../src/SDLInputState.cpp:754
 msgid "Backspace"
 msgstr "Retroceso"
 
-#: ../../../src/SDLInputState.cpp:703
+#: ../../../src/SDLInputState.cpp:755
 msgid "CapsLock"
 msgstr "BloqMayús"
 
-#: ../../../src/SDLInputState.cpp:704 ../../../src/SDLInputState.cpp:957
+#: ../../../src/SDLInputState.cpp:756 ../../../src/SDLInputState.cpp:1426
 msgid "Delete"
 msgstr "Suprimir"
 
-#: ../../../src/SDLInputState.cpp:707
+#: ../../../src/SDLInputState.cpp:759
 msgid "Escape"
 msgstr "Escape"
 
-#: ../../../src/SDLInputState.cpp:709
+#: ../../../src/SDLInputState.cpp:761
 msgid "Insert"
 msgstr "Insertar"
 
-#: ../../../src/SDLInputState.cpp:710
+#: ../../../src/SDLInputState.cpp:762
 msgid "Left Alt"
 msgstr "Alt Izquierdo"
 
-#: ../../../src/SDLInputState.cpp:711
+#: ../../../src/SDLInputState.cpp:763
 msgid "Left Ctrl"
 msgstr "Ctrl Izquierdo"
 
-#: ../../../src/SDLInputState.cpp:713
+#: ../../../src/SDLInputState.cpp:765
 msgid "Left Shift"
 msgstr "Mayús Izquierdo"
 
-#: ../../../src/SDLInputState.cpp:714
+#: ../../../src/SDLInputState.cpp:766
 msgid "NumLock"
 msgstr "BloqueoDeNúmeros"
 
-#: ../../../src/SDLInputState.cpp:715
+#: ../../../src/SDLInputState.cpp:767
 msgid "PageDown"
 msgstr "Avanzar Página"
 
-#: ../../../src/SDLInputState.cpp:716
+#: ../../../src/SDLInputState.cpp:768
 msgid "PageUp"
 msgstr "Retroceder Página"
 
-#: ../../../src/SDLInputState.cpp:718
+#: ../../../src/SDLInputState.cpp:770
 msgid "PrintScreen"
 msgstr "Imprimir Pantalla"
 
-#: ../../../src/SDLInputState.cpp:719
+#: ../../../src/SDLInputState.cpp:771
 msgid "Right Alt"
 msgstr "Alt Derecho"
 
-#: ../../../src/SDLInputState.cpp:720
+#: ../../../src/SDLInputState.cpp:772
 msgid "Right Ctrl"
 msgstr "Ctrl Derecho"
 
-#: ../../../src/SDLInputState.cpp:721
+#: ../../../src/SDLInputState.cpp:773
 msgid "Return"
 msgstr "Retorno"
 
-#: ../../../src/SDLInputState.cpp:723
+#: ../../../src/SDLInputState.cpp:775
 msgid "Right Shift"
 msgstr "Mayús. derecho"
 
-#: ../../../src/SDLInputState.cpp:724
+#: ../../../src/SDLInputState.cpp:776
 msgid "ScrollLock"
 msgstr "BloqDesplazamiento"
 
-#: ../../../src/SDLInputState.cpp:725
+#: ../../../src/SDLInputState.cpp:777
 msgid "Space"
 msgstr "Espacio"
 
-#: ../../../src/SDLInputState.cpp:737
+#: ../../../src/SDLInputState.cpp:789
 #, c-format
 msgid "M%d"
 msgstr "M%d"
 
-#: ../../../src/SDLInputState.cpp:743
+#: ../../../src/SDLInputState.cpp:795
 #, c-format
 msgid "Mouse %d"
 msgstr "Ratón %d"
 
-#: ../../../src/SDLInputState.cpp:752 ../../../src/SDLInputState.cpp:761
+#: ../../../src/SDLInputState.cpp:804 ../../../src/SDLInputState.cpp:813
 msgid "(unknown)"
 msgstr "(desconocido)"
 
-#: ../../../src/SDLInputState.cpp:817
+#: ../../../src/SDLInputState.cpp:1286
 msgid "Touch control D-Pad"
 msgstr "Cruceta direccional"
 
-#: ../../../src/SDLInputState.cpp:843
+#: ../../../src/SDLInputState.cpp:1312
 msgid "Touch control buttons"
 msgstr "Botones de control táctiles"
 
-#: ../../../src/SDLInputState.cpp:915
+#: ../../../src/SDLInputState.cpp:1384
 msgid "Accept"
 msgstr "Aceptar"
 
-#: ../../../src/SDLInputState.cpp:920
+#: ../../../src/SDLInputState.cpp:1389
 msgid "Bar1"
 msgstr "Bar1"
 
-#: ../../../src/SDLInputState.cpp:921
+#: ../../../src/SDLInputState.cpp:1390
 msgid "Bar2"
 msgstr "Bar2"
 
-#: ../../../src/SDLInputState.cpp:922
+#: ../../../src/SDLInputState.cpp:1391
 msgid "Bar3"
 msgstr "Bar3"
 
-#: ../../../src/SDLInputState.cpp:923
+#: ../../../src/SDLInputState.cpp:1392
 msgid "Bar4"
 msgstr "Bar4"
 
-#: ../../../src/SDLInputState.cpp:924
+#: ../../../src/SDLInputState.cpp:1393
 msgid "Bar5"
 msgstr "Bar5"
 
-#: ../../../src/SDLInputState.cpp:925
+#: ../../../src/SDLInputState.cpp:1394
 msgid "Bar6"
 msgstr "Bar6"
 
-#: ../../../src/SDLInputState.cpp:926
+#: ../../../src/SDLInputState.cpp:1395
 msgid "Bar7"
 msgstr "Bar7"
 
-#: ../../../src/SDLInputState.cpp:927
+#: ../../../src/SDLInputState.cpp:1396
 msgid "Bar8"
 msgstr "Bar8"
 
-#: ../../../src/SDLInputState.cpp:928
+#: ../../../src/SDLInputState.cpp:1397
 msgid "Bar9"
 msgstr "Bar9"
 
-#: ../../../src/SDLInputState.cpp:929
+#: ../../../src/SDLInputState.cpp:1398
 msgid "Bar0"
 msgstr "Bar0"
 
-#: ../../../src/SDLInputState.cpp:934
+#: ../../../src/SDLInputState.cpp:1403
 msgid "Main1"
 msgstr "Principal1"
 
-#: ../../../src/SDLInputState.cpp:935
+#: ../../../src/SDLInputState.cpp:1404
 msgid "Main2"
 msgstr "Principal2"
 
-#: ../../../src/SDLInputState.cpp:936
+#: ../../../src/SDLInputState.cpp:1405
 msgid "Next Equip Set"
 msgstr "Sig. set de equipo"
 
-#: ../../../src/SDLInputState.cpp:937
+#: ../../../src/SDLInputState.cpp:1406
 msgid "Previous Equip Set"
 msgstr "Ant. set de equipo"
 
-#: ../../../src/SDLInputState.cpp:938
+#: ../../../src/SDLInputState.cpp:1407
 msgid "Mini-map Mode"
 msgstr "Modo minimapa"
 
-#: ../../../src/SDLInputState.cpp:939
+#: ../../../src/SDLInputState.cpp:1408
 msgid "Loot Tooltip Mode"
 msgstr "Modo de información de botín"
 
-#: ../../../src/SDLInputState.cpp:940
+#: ../../../src/SDLInputState.cpp:1409
 msgid "Action Bar Edit"
 msgstr ""
 
-#: ../../../src/SDLInputState.cpp:941
+#: ../../../src/SDLInputState.cpp:1410 ../../../src/WidgetTabControl.cpp:288
 msgid "Menu: Next Page"
 msgstr "Menú: Siguiente página"
 
-#: ../../../src/SDLInputState.cpp:942
+#: ../../../src/SDLInputState.cpp:1411 ../../../src/WidgetTabControl.cpp:290
 msgid "Menu: Previous Page"
 msgstr "Menú: Página anterior"
 
-#: ../../../src/SDLInputState.cpp:943
+#: ../../../src/SDLInputState.cpp:1412
 msgid "Menu: Activate"
 msgstr "Menú: Activar"
 
-#: ../../../src/SDLInputState.cpp:944
+#: ../../../src/SDLInputState.cpp:1413
 msgid "Pause Game"
 msgstr ""
 
-#: ../../../src/SDLInputState.cpp:945
+#: ../../../src/SDLInputState.cpp:1414
 msgid "Cycle Menus"
 msgstr ""
 
-#: ../../../src/SDLInputState.cpp:946
+#: ../../../src/SDLInputState.cpp:1415
 msgid "Aim Up"
 msgstr "Apuntar arriba"
 
-#: ../../../src/SDLInputState.cpp:947
+#: ../../../src/SDLInputState.cpp:1416
 msgid "Aim Down"
 msgstr "Apuntar abajo"
 
-#: ../../../src/SDLInputState.cpp:948
+#: ../../../src/SDLInputState.cpp:1417
 msgid "Aim Left"
 msgstr "Apuntar a izquierda"
 
-#: ../../../src/SDLInputState.cpp:949
+#: ../../../src/SDLInputState.cpp:1418
 msgid "Aim Right"
 msgstr "Apuntar a derecha"
 
-#: ../../../src/SDLInputState.cpp:950
+#: ../../../src/SDLInputState.cpp:1419
 msgid "Developer Menu"
 msgstr "Menú de desarrolladores"
 
-#: ../../../src/SDLInputState.cpp:951
+#: ../../../src/SDLInputState.cpp:1420
 msgid "Developer Command 1"
 msgstr ""
 
-#: ../../../src/SDLInputState.cpp:952
+#: ../../../src/SDLInputState.cpp:1421
 msgid "Developer Command 2"
 msgstr ""
 
-#: ../../../src/SDLInputState.cpp:953
+#: ../../../src/SDLInputState.cpp:1422
 msgid "Developer Command 3"
 msgstr ""
 
-#: ../../../src/SDLInputState.cpp:954
+#: ../../../src/SDLInputState.cpp:1423
 msgid "Ctrl"
 msgstr "Ctrl"
 
-#: ../../../src/SDLInputState.cpp:955
+#: ../../../src/SDLInputState.cpp:1424
 msgid "Shift"
 msgstr "Shift"
 
-#: ../../../src/SDLInputState.cpp:956
+#: ../../../src/SDLInputState.cpp:1425
 msgid "Alt"
 msgstr "Alt"
 
-#: ../../../src/SDLInputState.cpp:959
+#: ../../../src/SDLInputState.cpp:1428
 msgid "Left Mouse"
 msgstr "Botón izquierdo del ratón"
 
-#: ../../../src/SDLInputState.cpp:960
+#: ../../../src/SDLInputState.cpp:1429
 msgid "Middle Mouse"
 msgstr "Botón central del ratón"
 
-#: ../../../src/SDLInputState.cpp:961
+#: ../../../src/SDLInputState.cpp:1430
 msgid "Right Mouse"
 msgstr "Botón derecho del ratón"
 
-#: ../../../src/SDLInputState.cpp:962
+#: ../../../src/SDLInputState.cpp:1431
 msgid "Wheel Up"
 msgstr "Rueda hacia arriba"
 
-#: ../../../src/SDLInputState.cpp:963
+#: ../../../src/SDLInputState.cpp:1432
 msgid "Wheel Down"
 msgstr "Rueda hacia abajo"
 
-#: ../../../src/SDLInputState.cpp:964
+#: ../../../src/SDLInputState.cpp:1433
 msgid "Mouse X1"
 msgstr "Ratón X1"
 
-#: ../../../src/SDLInputState.cpp:965
+#: ../../../src/SDLInputState.cpp:1434
 msgid "Mouse X2"
 msgstr "Ratón X2"
 
-#: ../../../src/SDLInputState.cpp:967
+#: ../../../src/SDLInputState.cpp:1436
 msgid "X360: A"
 msgstr "X360: A"
 
-#: ../../../src/SDLInputState.cpp:968
+#: ../../../src/SDLInputState.cpp:1437
 msgid "X360: B"
 msgstr "X360: B"
 
-#: ../../../src/SDLInputState.cpp:969
+#: ../../../src/SDLInputState.cpp:1438
 msgid "X360: X"
 msgstr "X360: X"
 
-#: ../../../src/SDLInputState.cpp:970
+#: ../../../src/SDLInputState.cpp:1439
 msgid "X360: Y"
 msgstr "X360: Y"
 
-#: ../../../src/SDLInputState.cpp:971
+#: ../../../src/SDLInputState.cpp:1440
 msgid "X360: Back"
 msgstr "X360: Atrás"
 
-#: ../../../src/SDLInputState.cpp:972
+#: ../../../src/SDLInputState.cpp:1441
 msgid "X360: Guide"
 msgstr "X360: Guía"
 
-#: ../../../src/SDLInputState.cpp:973
+#: ../../../src/SDLInputState.cpp:1442
 msgid "X360: Start"
 msgstr "X360: Start"
 
-#: ../../../src/SDLInputState.cpp:974
+#: ../../../src/SDLInputState.cpp:1443
 msgid "X360: L3"
 msgstr "X360: L3"
 
-#: ../../../src/SDLInputState.cpp:975
+#: ../../../src/SDLInputState.cpp:1444
 msgid "X360: R3"
 msgstr "X360: R3"
 
-#: ../../../src/SDLInputState.cpp:976
+#: ../../../src/SDLInputState.cpp:1445
 msgid "X360: L1"
 msgstr "X360: L1"
 
-#: ../../../src/SDLInputState.cpp:977
+#: ../../../src/SDLInputState.cpp:1446
 msgid "X360: R1"
 msgstr "X360: R1"
 
-#: ../../../src/SDLInputState.cpp:978
+#: ../../../src/SDLInputState.cpp:1447
 msgid "X360: D-Up"
 msgstr "X360: Cruceta arriba"
 
-#: ../../../src/SDLInputState.cpp:979
+#: ../../../src/SDLInputState.cpp:1448
 msgid "X360: D-Down"
 msgstr "X360: Cruceta abajo"
 
-#: ../../../src/SDLInputState.cpp:980
+#: ../../../src/SDLInputState.cpp:1449
 msgid "X360: D-Left"
 msgstr "X360: Cruceta izquierda"
 
-#: ../../../src/SDLInputState.cpp:981
+#: ../../../src/SDLInputState.cpp:1450
 msgid "X360: D-Right"
 msgstr "X360: Cruceta derecha"
 
-#: ../../../src/SDLInputState.cpp:983
+#: ../../../src/SDLInputState.cpp:1452
 msgid "X360: Left X+"
 msgstr "X360: Eje X+ izq."
 
-#: ../../../src/SDLInputState.cpp:984
+#: ../../../src/SDLInputState.cpp:1453
 msgid "X360: Left X-"
 msgstr "X360: Eje X- izq."
 
-#: ../../../src/SDLInputState.cpp:985
+#: ../../../src/SDLInputState.cpp:1454
 msgid "X360: Left Y+"
 msgstr "X360: Eje Y+ izq."
 
-#: ../../../src/SDLInputState.cpp:986
+#: ../../../src/SDLInputState.cpp:1455
 msgid "X360: Left Y-"
 msgstr "X360: Eje Y- izq."
 
-#: ../../../src/SDLInputState.cpp:987
+#: ../../../src/SDLInputState.cpp:1456
 msgid "X360: Right X+"
 msgstr "X360: Eje X+ der."
 
-#: ../../../src/SDLInputState.cpp:988
+#: ../../../src/SDLInputState.cpp:1457
 msgid "X360: Right X-"
 msgstr "X360: Eje X- der."
 
-#: ../../../src/SDLInputState.cpp:989
+#: ../../../src/SDLInputState.cpp:1458
 msgid "X360: Right Y+"
 msgstr "X360: Eje Y+ der."
 
-#: ../../../src/SDLInputState.cpp:990
+#: ../../../src/SDLInputState.cpp:1459
 msgid "X360: Right Y-"
 msgstr "X360: Eje Y- der."
 
-#: ../../../src/SDLInputState.cpp:991
+#: ../../../src/SDLInputState.cpp:1460
 msgid "X360: L2"
 msgstr "X360: L2"
 
-#: ../../../src/SDLInputState.cpp:992
+#: ../../../src/SDLInputState.cpp:1461
 msgid "X360: R2"
 msgstr "X360: R2"
+
+#: ../../../src/StatBlock.cpp:1243 ../../../src/StatBlock.cpp:1253
+#, c-format
+msgid "%s HP"
+msgstr ""
+
+#: ../../../src/StatBlock.cpp:1263 ../../../src/StatBlock.cpp:1273
+#, c-format
+msgid "%s MP"
+msgstr ""
 
 #: ../../../src/Stats.cpp:39
 msgid "Max HP"
@@ -2375,16 +2471,21 @@ msgstr ""
 msgid "Percentage chance that MP steal will be negated."
 msgstr "Porcentaje de probabilidad de anular el robo de maná."
 
-#: ../../../src/Utils.cpp:375
+#: ../../../src/TooltipManager.cpp:112
+#, c-format
+msgid "[%s] %s"
+msgstr ""
+
+#: ../../../src/Utils.cpp:384
 msgid "k"
 msgstr "k"
 
-#: ../../../src/Utils.cpp:668
+#: ../../../src/Utils.cpp:677
 #, c-format
 msgid "%s second"
 msgstr "%s segundo"
 
-#: ../../../src/Utils.cpp:671
+#: ../../../src/Utils.cpp:680
 #, c-format
 msgid "%s seconds"
 msgstr "%s segundos"
@@ -2397,6 +2498,23 @@ msgstr "o más nuevo"
 msgid "or older"
 msgstr "o más viejo"
 
+#: ../../../src/WidgetButton.cpp:255 ../../../src/WidgetHorizontalList.cpp:390
+#: ../../../src/WidgetListBox.cpp:638 ../../../src/WidgetSlot.cpp:332
+msgid "Select"
+msgstr ""
+
+#: ../../../src/WidgetCheckBox.cpp:171
+msgid "Toggle"
+msgstr ""
+
+#: ../../../src/WidgetListBox.cpp:652
+msgid "Details"
+msgstr ""
+
 #: ../../../src/WidgetLog.cpp:108
 msgid "ERROR: Text output too large"
+msgstr ""
+
+#: ../../../src/WidgetSlot.cpp:346
+msgid "Read"
 msgstr ""
