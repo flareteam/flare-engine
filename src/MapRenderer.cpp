@@ -792,7 +792,7 @@ do_last_NE_tile:
 			}
 
 			// draw the north-east tile
-			if (draw_NE_tile && !draw_tile && !drawn_tiles[i][j]) {
+			if (draw_NE_tile && !draw_tile && i >= 0 && i < w && j >= 0 && j < h && !drawn_tiles[i][j]) {
 				if (const uint_fast16_t current_tile = current_layer[i][j]) {
 					const Tile_Def &tile = tset.tiles[current_tile];
 					if (tile.tile) {
