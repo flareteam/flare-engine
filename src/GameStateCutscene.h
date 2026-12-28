@@ -39,16 +39,38 @@ public:
 
 class SceneComponent {
 public:
-	std::string type;
+	enum {
+		NONE = 0,
+		CAPTION,
+		IMAGE,
+		SOUNDFX,
+		PAUSE,
+		ZOOMPAN,
+		SCENE_COMPONENT_COUNT,
+	};
+
+	enum {
+		ZOOMPAN_START_ZOOM = 0,
+		ZOOMPAN_END_ZOOM,
+		ZOOMPAN_START_PAN_X,
+		ZOOMPAN_START_PAN_Y,
+		ZOOMPAN_END_PAN_X,
+		ZOOMPAN_END_PAN_Y,
+		ZOOMPAN_DURATION,
+	};
+
+	static const size_t DATA_COUNT = 8;
+
+	union SCData {
+		int Int;
+		float Float;
+	};
+
+	int type;
 	std::string s;
-	int x,y,z;
-	SceneComponent()
-		: type("")
-		, s("")
-		, x(0)
-		, y(0)
-		, z(0) {
-	}
+	SCData data[DATA_COUNT];
+
+	SceneComponent();
 };
 
 class VScrollComponent {
@@ -88,6 +110,8 @@ private:
 	Sprite *art_scaled;
 	int art_scale_type;
 	Point art_size;
+	Point scaled_art_size;
+	Point art_dest_pos;
 	SoundID sid;
 	WidgetScrollBox *caption_box;
 	WidgetButton *button_prev;
@@ -98,6 +122,15 @@ private:
 	float vscroll_y;
 	size_t sub_index;
 	size_t prev_sub_index;
+
+	// zoom/pan animation state
+	bool has_zoompan;
+	float zoompan_start_zoom;
+	float zoompan_end_zoom;
+	FPoint zoompan_start_pan;
+	FPoint zoompan_end_pan;
+	Timer zoompan_timer;
+	int zoompan_frame;
 
 public:
 	// logic() return state
@@ -124,6 +157,8 @@ public:
 	std::vector<size_t> subscenes;
 	std::vector<SceneComponent> components;
 	std::vector<VScrollComponent> vscroll_components;
+
+	void setZoomPan(const SceneComponent& sc);
 
 	enum {
 		CUTSCENE_SCALE_NONE = 0,

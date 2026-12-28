@@ -484,6 +484,12 @@ int SDLHardwareRenderDevice::render(Sprite *r) {
 	m_dest.w = m_clip.w;
 	m_dest.h = m_clip.h;
 
+	// Allow scaling via display_size if set
+	if (r->display_size.x > 0 && r->display_size.y > 0) {
+		m_dest.w = r->display_size.x;
+		m_dest.h = r->display_size.y;
+	}
+
     SDL_Rect src = m_clip;
     SDL_Rect dest = m_dest;
 	SDL_SetRenderTarget(renderer, texture);

@@ -396,6 +396,18 @@ int SDLSoftwareRenderDevice::render(Sprite *r) {
 	SDL_Rect src = m_clip;
 	SDL_Rect dest = m_dest;
 
+	// Allow scaling via display_size if set
+	if (r->display_size.x > 0 && r->display_size.y > 0) {
+		dest.w = r->display_size.x;
+		dest.h = r->display_size.y;
+
+		SDL_Surface *surface = static_cast<SDLSoftwareImage *>(r->getGraphics())->surface;
+		SDL_SetSurfaceColorMod(surface, r->color_mod.r, r->color_mod.g, r->color_mod.b);
+		SDL_SetSurfaceAlphaMod(surface, r->alpha_mod);
+
+		return SDL_BlitScaled(surface, &src, screen, &dest);
+	}
+
 	SDL_Surface *surface = static_cast<SDLSoftwareImage *>(r->getGraphics())->surface;
 	SDL_SetSurfaceColorMod(surface, r->color_mod.r, r->color_mod.g, r->color_mod.b);
 	SDL_SetSurfaceAlphaMod(surface, r->alpha_mod);

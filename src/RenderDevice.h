@@ -55,6 +55,7 @@ public:
 	Rect local_frame;
 	Color color_mod;
 	uint8_t alpha_mod;
+	Point display_size;
 
 	Image * getGraphics();
 	void setOffset(const Point& _offset);

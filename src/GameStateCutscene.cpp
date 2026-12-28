@@ -41,6 +41,15 @@ CutsceneSettings::CutsceneSettings()
 	, vscroll_speed_fast(vscroll_speed * 16)
 {}
 
+SceneComponent::SceneComponent()
+	: type(NONE)
+	, s("")
+{
+	for (size_t i = 0; i < DATA_COUNT; ++i) {
+		data[i].Int = 0;
+	}
+}
+
 Scene::Scene(const CutsceneSettings& _settings, short _cutscene_type)
 	: cutscene_settings(_settings)
 	, frame_counter(0)
@@ -49,6 +58,7 @@ Scene::Scene(const CutsceneSettings& _settings, short _cutscene_type)
 	, art(NULL)
 	, art_scaled(NULL)
 	, art_scale_type(CUTSCENE_SCALE_NONE)
+	, art_dest_pos(Point(0, 0))
 	, sid(-1)
 	, caption_box(NULL)
 	, button_prev(new WidgetButton(WidgetButton::DIR_LEFT_FILE))
@@ -59,6 +69,13 @@ Scene::Scene(const CutsceneSettings& _settings, short _cutscene_type)
 	, vscroll_y(0)
 	, sub_index(0)
 	, prev_sub_index(0)
+	, has_zoompan(false)
+	, zoompan_start_zoom(1.0f)
+	, zoompan_end_zoom(1.0f)
+	, zoompan_start_pan(0.5f, 0.5f)
+	, zoompan_end_pan(0.5f, 0.5f)
+	, zoompan_timer(0)
+	, zoompan_frame(0)
 	, cutscene_type(_cutscene_type)
 	, is_first_scene(false)
 	, is_last_scene(false)
@@ -80,6 +97,9 @@ Scene& Scene::operator=(const Scene& other) {
 	art = NULL;
 	art_scaled = NULL;
 	art_scale_type = other.art_scale_type;
+	art_size = other.art_size;
+	scaled_art_size = other.scaled_art_size;
+	art_dest_pos = other.art_dest_pos;
 	sid = other.sid;
 	caption_box = NULL;
 	button_prev = new WidgetButton(WidgetButton::DIR_LEFT_FILE);
@@ -90,6 +110,13 @@ Scene& Scene::operator=(const Scene& other) {
 	vscroll_y = other.vscroll_y;
 	sub_index = other.sub_index;
 	prev_sub_index = other.prev_sub_index;
+	has_zoompan = other.has_zoompan;
+	zoompan_start_zoom = other.zoompan_start_zoom;
+	zoompan_end_zoom = other.zoompan_end_zoom;
+	zoompan_start_pan = other.zoompan_start_pan;
+	zoompan_end_pan = other.zoompan_end_pan;
+	zoompan_timer = other.zoompan_timer;
+	zoompan_frame = other.zoompan_frame;
 	cutscene_type = other.cutscene_type;
 	is_first_scene = other.is_first_scene;
 	is_last_scene = other.is_last_scene;
@@ -120,6 +147,8 @@ void Scene::clearArt() {
 	art_scaled = NULL;
 
 	art_size = Point(0, 0);
+	scaled_art_size = Point(0, 0);
+	art_dest_pos = Point(0, 0);
 }
 
 void Scene::clearSound() {
@@ -127,6 +156,17 @@ void Scene::clearSound() {
 		snd->unload(sid);
 	}
 	sid = 0;
+}
+
+void Scene::setZoomPan(const SceneComponent& sc) {
+	has_zoompan = true;
+	zoompan_start_zoom = sc.data[SceneComponent::ZOOMPAN_START_ZOOM].Float;
+	zoompan_end_zoom = sc.data[SceneComponent::ZOOMPAN_END_ZOOM].Float;
+	zoompan_start_pan = FPoint(sc.data[SceneComponent::ZOOMPAN_START_PAN_X].Float, sc.data[SceneComponent::ZOOMPAN_START_PAN_Y].Float);
+	zoompan_end_pan = FPoint(sc.data[SceneComponent::ZOOMPAN_END_PAN_X].Float, sc.data[SceneComponent::ZOOMPAN_END_PAN_Y].Float);
+	zoompan_timer.setDuration(sc.data[SceneComponent::ZOOMPAN_DURATION].Int);
+	zoompan_timer.reset(Timer::BEGIN);
+	zoompan_frame = 0;
 }
 
 void Scene::reset() {
@@ -139,6 +179,8 @@ void Scene::reset() {
 	caption_box = NULL;
 	vscroll_offset = 0;
 	vscroll_y = 0;
+	zoompan_timer.reset(Timer::BEGIN);
+	zoompan_frame = 0;
 	for (size_t i = 0; i < vscroll_components.size(); ++i) {
 		if (vscroll_components[i].image)
 			delete vscroll_components[i].image;
@@ -157,6 +199,12 @@ void Scene::reset() {
 }
 
 int Scene::logic() {
+	// advance zoom/pan animation - must happen before any early returns
+	if (has_zoompan) {
+		zoompan_timer.tick();
+		++zoompan_frame;
+	}
+
 	button_prev->enabled = !(is_first_scene && sub_index == 0);
 
 	if (is_last_scene && (cutscene_type == CUTSCENE_VSCROLL || sub_index+1 >= subscenes.size()))
@@ -229,28 +277,33 @@ int Scene::logic() {
 
 		std::string image_filename;
 		std::string sfx_filename;
+		bool found_zoompan = false;
 
 		// parse scene components until next pause
 		if (sub_index < subscenes.size()) {
 			for (size_t i = subscenes[sub_index]; i < components.size(); ++i) {
-				if (components[i].type == "caption") {
+				if (components[i].type == SceneComponent::CAPTION) {
 					caption = components[i].s;
 				}
-				else if (components[i].type == "image") {
+				else if (components[i].type == SceneComponent::IMAGE) {
 					image_filename = components[i].s;
-					art_scale_type = components[i].x;
+					art_scale_type = components[i].data[0].Int;
 				}
-				else if (components[i].type == "soundfx") {
+				else if (components[i].type == SceneComponent::SOUNDFX) {
 					sfx_filename = components[i].s;
 				}
-				else if (components[i].type == "pause") {
+				else if (components[i].type == SceneComponent::ZOOMPAN) {
+					found_zoompan = true;
+					setZoomPan(components[i]);
+				}
+				else if (components[i].type == SceneComponent::PAUSE) {
 					if (sub_index < prev_sub_index) {
 						// if the prev_sub_index > 0, we skip pauses until the sub_index catches up
 						sub_index++;
 					}
 					else {
 						// set the pause counter
-						pause_frames = components[i].x;
+						pause_frames = components[i].data[0].Int;
 						frame_counter = 0;
 						break;
 					}
@@ -272,7 +325,15 @@ int Scene::logic() {
 				art = graphics->createSprite();
 				art_size.x = art->getGraphicsWidth();
 				art_size.y = art->getGraphicsHeight();
+				scaled_art_size = art_size;  // initialize scaled size to same as original
 				graphics->unref();
+			}
+
+			// Reset zoom/pan if no zoompan component was found for this sub-scene
+			if (!found_zoompan) {
+				has_zoompan = false;
+				zoompan_frame = 0;
+				zoompan_timer.setDuration(0);
 			}
 		}
 
@@ -300,7 +361,7 @@ int Scene::logic() {
 			// populate the list of text/images from config file data
 			int next_y = 0;
 			for (size_t i = 0; i < components.size(); ++i) {
-				if (components[i].type == "text") {
+				if (components[i].type == SceneComponent::CAPTION) {
 					VScrollComponent vsc;
 					vsc.pos.x = settings->view_w/2;
 					vsc.pos.y = settings->view_h/2 + next_y;
@@ -316,7 +377,7 @@ int Scene::logic() {
 
 					vscroll_components.push_back(vsc);
 				}
-				else if (components[i].type == "image") {
+				else if (components[i].type == SceneComponent::IMAGE) {
 					VScrollComponent vsc;
 
 					Image *graphics = render_device->loadImage(components[i].s, RenderDevice::ERROR_NORMAL);
@@ -336,10 +397,10 @@ int Scene::logic() {
 						graphics->unref();
 					}
 				}
-				else if (components[i].type == "separator") {
+				else if (components[i].type == SceneComponent::NONE) {
 					VScrollComponent vsc;
-					vsc.pos.y = settings->view_h/2 + next_y + components[i].x/2;
-					next_y += components[i].x;
+					vsc.pos.y = settings->view_h/2 + next_y + components[i].data[0].Int/2;
+					next_y += components[i].data[0].Int;
 
 					vscroll_components.push_back(vsc);
 				}
@@ -424,10 +485,12 @@ void Scene::refreshWidgets() {
 					}
 					art_scaled = resized->createSprite();
 					resized->unref();
+					scaled_art_size = Point(art_dest.w, art_dest.h);
 				}
 
 				if (art_scaled)
 					art_scaled->setDestFromRect(art_dest);
+				art_dest_pos = Point(art_dest.x, art_dest.y);
 			}
 			else {
 				art_dest.w = art_size.x;
@@ -435,6 +498,8 @@ void Scene::refreshWidgets() {
 
 				Utils::alignToScreenEdge(Utils::ALIGN_CENTER, &art_dest);
 				art->setDestFromRect(art_dest);
+				scaled_art_size = art_size;
+				art_dest_pos = Point(art_dest.x, art_dest.y);
 			}
 		}
 	}
@@ -465,18 +530,74 @@ void Scene::render() {
 		refreshWidgets();
 
 	if (cutscene_type == CUTSCENE_STATIC) {
+		bool zoompan_rendered = false;
+		if (art && has_zoompan && zoompan_timer.getDuration() > 0) {
+			float t = 1.0f - (static_cast<float>(zoompan_timer.getCurrent()) / static_cast<float>(zoompan_timer.getDuration()));
+			if (t > 1.0f) t = 1.0f;
+			if (t < 0.0f) t = 0.0f;
+
+			float zoom = zoompan_start_zoom + (zoompan_end_zoom - zoompan_start_zoom) * t;
+			float pan_x = zoompan_start_pan.x + (zoompan_end_pan.x - zoompan_start_pan.x) * t;
+			float pan_y = zoompan_start_pan.y + (zoompan_end_pan.y - zoompan_start_pan.y) * t;
+
+			// Use scaled_art_size as the base (the area where art is displayed, respecting letterboxing)
+			int base_w = scaled_art_size.x;
+			int base_h = scaled_art_size.y;
+			if (base_w <= 0) base_w = settings->view_w;
+			if (base_h <= 0) base_h = settings->view_h;
+
+			// As zoom increases, we show a smaller portion of the source image
+			// The display size stays constant at base_w x base_h
+			int clip_w = static_cast<int>(static_cast<float>(base_w) / zoom);
+			int clip_h = static_cast<int>(static_cast<float>(base_h) / zoom);
+			if (clip_w < 1) clip_w = 1;
+			if (clip_h < 1) clip_h = 1;
+
+			Sprite* zoom_sprite = art->getGraphics()->createSprite();
+
+			int center_x = static_cast<int>(pan_x * static_cast<float>(art->getGraphics()->getWidth()));
+			int center_y = static_cast<int>(pan_y * static_cast<float>(art->getGraphics()->getHeight()));
+
+			int src_x = center_x - clip_w / 2;
+			int src_y = center_y - clip_h / 2;
+
+			int img_w = art->getGraphics()->getWidth();
+			int img_h = art->getGraphics()->getHeight();
+
+			if (src_x < 0) src_x = 0;
+			if (src_y < 0) src_y = 0;
+			if (src_x + clip_w > img_w) src_x = img_w - clip_w;
+			if (src_y + clip_h > img_h) src_y = img_h - clip_h;
+			if (src_x < 0) src_x = 0;
+			if (src_y < 0) src_y = 0;
+
+			zoom_sprite->setClip(src_x, src_y, clip_w, clip_h);
+			zoom_sprite->setDest(art_dest_pos.x, art_dest_pos.y);
+			zoom_sprite->display_size = Point(base_w, base_h);
+
+			render_device->render(zoom_sprite);
+
+			delete zoom_sprite;
+
+			zoompan_rendered = true;
+		}
+
+	if (!zoompan_rendered) {
 		if (art_scaled) {
 			render_device->render(art_scaled);
 		}
 		else if (art) {
 			render_device->render(art);
 		}
-
-		if (caption_box && caption != "") {
-			caption_box->render();
-		}
 	}
-	else if (cutscene_type == CUTSCENE_VSCROLL) {
+
+	// Render captions for static cutscenes (always, regardless of zoom/pan)
+	if (caption_box && caption != "") {
+		caption_box->render();
+	}
+	} // end if (cutscene_type == CUTSCENE_STATIC)
+
+	if (cutscene_type == CUTSCENE_VSCROLL) {
 		// Color color = font->getColor("widget_normal");
 
 		for (size_t i = 0; i < vscroll_components.size(); ++i) {
@@ -636,40 +757,52 @@ bool GameStateCutscene::load(const std::string& filename) {
 
 			if (infile.key == "caption") {
 				// @ATTR scene.caption|string|A caption that will be shown.
-				sc.type = infile.key;
+				sc.type = SceneComponent::CAPTION;
 				sc.s = msg->get(infile.val);
 			}
 			else if (infile.key == "image") {
 				// @ATTR scene.image|filename, int : Filename, Scaling type|Filename of an image that will be shown. The scaling type is a value between 0-2, corresponding to: none, fit height, fit screen.
-				sc.type = infile.key;
+				sc.type = SceneComponent::IMAGE;
 				sc.s = Parse::popFirstString(infile.val);
-				sc.x = Parse::popFirstInt(infile.val);
-				if (sc.x < Scene::CUTSCENE_SCALE_NONE || sc.x > Scene::CUTSCENE_SCALE_SCREEN) {
-					infile.error("GameStateCutscene: '%d' is not a valid scaling type.", sc.x);
-					sc.x = Scene::CUTSCENE_SCALE_NONE;
+				sc.data[0].Int = Parse::popFirstInt(infile.val);
+				if (sc.data[0].Int < Scene::CUTSCENE_SCALE_NONE || sc.data[0].Int > Scene::CUTSCENE_SCALE_SCREEN) {
+					infile.error("GameStateCutscene: '%d' is not a valid scaling type.", sc.data[0].Int);
+					sc.data[0].Int = Scene::CUTSCENE_SCALE_NONE;
 				}
 			}
 			else if (infile.key == "pause") {
 				// @ATTR scene.pause|duration|Pause before next component in 'ms' or 's'. A value of '-1' may be used to pause indefinitely.
-				sc.type = infile.key;
+				sc.type = SceneComponent::PAUSE;
 				std::string temp = Parse::popFirstString(infile.val);
 				if (temp == "-1")
-					sc.x = -1;
+					sc.data[0].Int = -1;
 				else
-					sc.x = Parse::toDuration(temp);
+					sc.data[0].Int = Parse::toDuration(temp);
 				// next subscene starts on the component after this pause
 				scenes.back()->subscenes.push_back(scenes.back()->components.size() + 1);
 			}
 			else if (infile.key == "soundfx") {
 				// @ATTR scene.soundfx|filename|Filename of a sound that will be played
-				sc.type = infile.key;
+				sc.type = SceneComponent::SOUNDFX;
 				sc.s = infile.val;
+			}
+			else if (infile.key == "zoompan") {
+				// @ATTR scene.zoompan|float, float, float, float, float, float, duration : Start zoom, End zoom, Start pan X, Start pan Y, End pan X, End pan Y, Duration|Enables zoom/pan animation on the scene image. Zoom values are multipliers (1.0 = native). Pan values are 0.0-1.0 representing the viewport center as a fraction of image dimensions.
+				sc.type = SceneComponent::ZOOMPAN;
+				std::string val = infile.val;
+				sc.data[SceneComponent::ZOOMPAN_START_ZOOM].Float = Parse::popFirstFloat(val);
+				sc.data[SceneComponent::ZOOMPAN_END_ZOOM].Float = Parse::popFirstFloat(val);
+				sc.data[SceneComponent::ZOOMPAN_START_PAN_X].Float = Parse::popFirstFloat(val);
+				sc.data[SceneComponent::ZOOMPAN_START_PAN_Y].Float = Parse::popFirstFloat(val);
+				sc.data[SceneComponent::ZOOMPAN_END_PAN_X].Float = Parse::popFirstFloat(val);
+				sc.data[SceneComponent::ZOOMPAN_END_PAN_Y].Float = Parse::popFirstFloat(val);
+				sc.data[SceneComponent::ZOOMPAN_DURATION].Int = Parse::toDuration(Parse::popFirstString(val));
 			}
 			else {
 				infile.error("GameStateCutscene: '%s' is not a valid key.", infile.key.c_str());
 			}
 
-			if (sc.type != "")
+			if (sc.type != SceneComponent::NONE)
 				scenes.back()->components.push_back(sc);
 
 		}
@@ -678,24 +811,24 @@ bool GameStateCutscene::load(const std::string& filename) {
 
 			if (infile.key == "text") {
 				// @ATTR vscroll.text|string|A single, non-wrapping line of text.
-				sc.type = infile.key;
+				sc.type = SceneComponent::CAPTION;
 				sc.s = msg->get(infile.val);
 			}
 			else if (infile.key == "image") {
 				// @ATTR vscroll.image|filename|Filename of an image that will be shown.
-				sc.type = infile.key;
+				sc.type = SceneComponent::IMAGE;
 				sc.s = infile.val;
 			}
 			else if (infile.key == "separator") {
 				// @ATTR vscroll.separator|int|Places an invisible gap of a specified height between elements.
-				sc.type = infile.key;
-				sc.x = Parse::toInt(infile.val);
+				sc.type = SceneComponent::NONE;
+				sc.data[0].Int = Parse::toInt(infile.val);
 			}
 			else {
 				infile.error("GameStateCutscene: '%s' is not a valid key.", infile.key.c_str());
 			}
 
-			if (sc.type != "")
+			if (sc.type != SceneComponent::NONE || sc.data[0].Int != 0)
 				scenes.back()->components.push_back(sc);
 
 		}
@@ -712,7 +845,7 @@ bool GameStateCutscene::load(const std::string& filename) {
 		return false;
 	}
 	else {
-		if (scenes.back()->components.back().type == "pause") {
+		if (scenes.back()->components.back().type == SceneComponent::PAUSE) {
 			scenes.back()->subscenes.pop_back();
 		}
 
