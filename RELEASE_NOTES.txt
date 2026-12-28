@@ -122,6 +122,8 @@ Game updates:
 
 * Fixed missing collision in Iron Labyrinth's "warp room".
 * Added potion descriptions to Alchemy window crafting output.
+* Added a World Map, purchasable from most vendors.
+* Added zoom/pan to the "Arrival" and "Ending" cutscenes.
 
 Translation updates:
 
