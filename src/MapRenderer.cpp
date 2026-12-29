@@ -589,7 +589,7 @@ void MapRenderer::renderIsoFrontObjects(std::vector<Renderable> &r) {
 			tiles_width = static_cast<int_fast16_t>(tiles_width + d);
 			i = static_cast<int_fast16_t>(i + d);
 		}
-		const int_fast16_t j_end = std::max(static_cast<int_fast16_t>(j+i-w+1), std::max(static_cast<int_fast16_t>(j - max_tiles_width), static_cast<int_fast16_t>(0)));
+		const int_fast16_t j_end = std::max(static_cast<int_fast16_t>(j+i-w+1), std::max(static_cast<int_fast16_t>(j - max_tiles_width - 2), static_cast<int_fast16_t>(0)));
 
 		// draw one horizontal line
 		Point p = Utils::mapToScreen(float(i), float(j), cam.shake.x, cam.shake.y);
