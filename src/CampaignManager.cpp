@@ -166,9 +166,9 @@ bool CampaignManager::checkCurrency(int quantity) {
 	return menu->inv->inventory[MenuInventory::CARRIED].contain(eset->misc.currency_id, quantity);
 }
 
-bool CampaignManager::checkItem(ItemStack istack) {
-	int carried = menu->inv->inventory[MenuInventory::CARRIED].count(istack.item);
-	int equipped = menu->inv->inventory[MenuInventory::EQUIPMENT].count(istack.item);
+bool CampaignManager::checkItem(ItemStack istack, bool include_extended) {
+	int carried = menu->inv->inventory[MenuInventory::CARRIED].count(istack.item, include_extended);
+	int equipped = menu->inv->inventory[MenuInventory::EQUIPMENT].count(istack.item, include_extended);
 	return (carried + equipped >= istack.quantity);
 }
 
@@ -310,11 +310,11 @@ bool CampaignManager::checkAllRequirements(const EventComponent& ec) {
 			return true;
 	}
 	else if (ec.type == EventComponent::REQUIRES_ITEM) {
-		if (checkItem(ItemStack(ec.id, ec.data[0].Int)))
+		if (checkItem(ItemStack(ec.id, ec.data[0].Int), ItemStorage::INCLUDE_EXTENDED))
 			return true;
 	}
 	else if (ec.type == EventComponent::REQUIRES_NOT_ITEM) {
-		if (!checkItem(ItemStack(ec.id, ec.data[0].Int)))
+		if (!checkItem(ItemStack(ec.id, ec.data[0].Int), ItemStorage::INCLUDE_EXTENDED))
 			return true;
 	}
 	else if (ec.type == EventComponent::REQUIRES_LEVEL) {

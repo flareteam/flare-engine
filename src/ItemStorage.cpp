@@ -451,10 +451,11 @@ bool ItemStorage::full(ItemStack stack) {
 /**
  * Get the number of the specified item carried (not equipped)
  */
-int ItemStorage::count(ItemID item) {
+int ItemStorage::count(ItemID item, bool include_extended) {
 	int item_count=0;
 	for (int i=0; i<slot_number; i++) {
-		if (storage[i].item == item) {
+		// include_extended also counts generated items that are based on this item (e.g. randomized loot)
+		if (storage[i].item == item || (include_extended && item > 0 && items->isValid(storage[i].item) && items->items[storage[i].item]->parent == item)) {
 			item_count += storage[i].quantity;
 		}
 	}
