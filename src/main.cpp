@@ -118,7 +118,7 @@ static void init(const CmdLineArgs& cmd_line_args) {
 		Utils::logError("A copy of the default mod is in the \"mods\" directory of the flare-engine repo.");
 		Utils::logError("The repo is located at: https://github.com/flareteam/flare-engine");
 		Utils::logError("Try again after copying the default mod to one of the above directories. Exiting.");
-		Utils::logErrorDialog("main: Could not find the 'default' mod in the following locations:\n\n%smods/\n\n%smods/", settings->path_user.c_str(), settings->path_data.c_str());
+		Utils::logErrorDialog("main: Could not find the 'default' mod in the following locations:\n\n%smods/\n\n%smods/\n\nFlare needs game data to run. A copy of the default mod is in the \"mods\" directory of the flare-engine repo:\nhttps://github.com/flareteam/flare-engine\n\nTry again after copying the default mod to one of the above directories.", settings->path_user.c_str(), settings->path_data.c_str());
 #if __ANDROID__
 		PlatformAndroid::dialogInstallHint();
 #endif
