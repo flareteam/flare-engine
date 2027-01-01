@@ -48,7 +48,6 @@ jobs:
 
   build-macos:
     runs-on: macos-latest
-    continue-on-error: true
 
     steps:
       - uses: actions/checkout@v7.0.1
