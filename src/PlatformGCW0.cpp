@@ -30,6 +30,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 
 #include <stdio.h>
 #include <errno.h>
+#include <signal.h>
 #include <unistd.h>
 #include <sys/stat.h>
 
@@ -196,6 +197,15 @@ bool Platform::dirCreate(const std::string& path) {
 		return false;
 	}
 	return true;
+}
+
+int Platform::getProcessID() {
+	return static_cast<int>(getpid());
+}
+
+bool Platform::isProcessRunning(int pid) {
+	// signal 0 only checks if the process exists; EPERM means it exists, but belongs to another user
+	return (kill(static_cast<pid_t>(pid), 0) == 0 || errno == EPERM);
 }
 
 bool Platform::dirRemove(const std::string& path) {

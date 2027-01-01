@@ -39,7 +39,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include <locale>
 #include <string.h>
 
-int Utils::LOCK_INDEX = 0;
+std::vector<int> Utils::LOCK_PIDS;
 
 bool Utils::LOG_FILE_INIT = false;
 bool Utils::LOG_FILE_CREATED = false;
@@ -812,6 +812,8 @@ void Utils::lockFileRead() {
 	if (!platform.has_lock_file)
 		return;
 
+	LOCK_PIDS.clear();
+
 	std::string lock_file_path = Filesystem::convertSlashes(settings->path_conf + "flare_lock");
 
 	std::ifstream infile;
@@ -820,17 +822,22 @@ void Utils::lockFileRead() {
 	while (infile.good()) {
 		std::string line = Parse::getLine(infile);
 
+		// lock files from older versions hold a count instead of process IDs, so ignore them
+		if (line == "# Flare lock file. Counts instances of Flare")
+			break;
+
 		if (line.length() == 0 || line.at(0) == '#')
 			continue;
 
-		LOCK_INDEX = Parse::toInt(line);
+		// only keep copies of Flare that are still running
+		// if a copy crashed, it could not remove its ID, so it is dropped here
+		int pid = Parse::toInt(line);
+		if (pid > 0 && pid != platform.getProcessID() && platform.isProcessRunning(pid))
+			LOCK_PIDS.push_back(pid);
 	}
 
 	infile.close();
 	infile.clear();
-
-	if (LOCK_INDEX < 0)
-		LOCK_INDEX = 0;
 }
 
 void Utils::lockFileWrite(int increment) {
@@ -840,19 +847,20 @@ void Utils::lockFileWrite(int increment) {
 	std::string lock_file_path = settings->path_conf + "flare_lock";
 
 	if (increment < 0) {
-		if (LOCK_INDEX == 0)
-			return;
-
-		// refresh LOCK_INDEX in case any other instances were closed while this instance was running
+		// refresh LOCK_PIDS in case any other instances were started or closed while this instance was running
+		// this instance is not included, so writing the list removes it
 		lockFileRead();
 	}
 
 	std::ofstream outfile;
 	outfile.open(lock_file_path.c_str(), std::ios::out);
 	if (outfile.is_open()) {
-		LOCK_INDEX += increment;
-		outfile << "# Flare lock file. Counts instances of Flare" << std::endl;
-		outfile << LOCK_INDEX << std::endl;
+		if (increment > 0)
+			LOCK_PIDS.push_back(platform.getProcessID());
+
+		outfile << "# Flare lock file. Lists the process IDs of running instances of Flare" << std::endl;
+		for (size_t i = 0; i < LOCK_PIDS.size(); ++i)
+			outfile << LOCK_PIDS[i] << std::endl;
 		outfile.close();
 		outfile.clear();
 	}
@@ -862,11 +870,9 @@ void Utils::lockFileCheck() {
 	if (!platform.has_lock_file)
 		return;
 
-	LOCK_INDEX = 0;
-
 	lockFileRead();
 
-	if (LOCK_INDEX > 0){
+	if (!LOCK_PIDS.empty()) {
 		const SDL_MessageBoxButtonData buttons[] = {
 			{ SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT|SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 0, "Quit" },
 			{ 0, 1, "Continue" },
@@ -889,10 +895,10 @@ void Utils::lockFileCheck() {
 			Exit(1);
 		}
 		else if (buttonid == 2) {
-			LOCK_INDEX = 0;
+			LOCK_PIDS.clear();
 		}
 		else if (buttonid == 3) {
-			LOCK_INDEX = 0;
+			LOCK_PIDS.clear();
 			settings->safe_video = true;
 		}
 	}
