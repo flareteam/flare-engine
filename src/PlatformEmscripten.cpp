@@ -181,5 +181,9 @@ void Platform::setFullscreen(bool enable) {
 		emscripten_async_run_script("parentDocument.exitFullscreen();", 0);
 }
 
+// no lock file on this platform
+int Platform::getProcessID() { return 0; }
+bool Platform::isProcessRunning(int) { return false; }
+
 #endif // PLATFORM_CPP
 #endif // PLATFORM_CPP_INCLUDE

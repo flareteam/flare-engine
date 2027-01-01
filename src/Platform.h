@@ -130,6 +130,9 @@ public:
 	void setScreenSize();
 	void setFullscreen(bool enable);
 
+	int getProcessID();
+	bool isProcessRunning(int pid);
+
 	bool has_exit_button;
 	bool is_mobile_device;
 	bool force_hardware_cursor;

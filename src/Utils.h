@@ -32,6 +32,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include <stdint.h>
 #include <string>
 #include <queue>
+#include <vector>
 
 typedef unsigned long SoundID;
 typedef unsigned long StatusID;
@@ -137,7 +138,7 @@ namespace Utils {
 		ALIGN_FRAME_BOTTOMRIGHT = 17
 	};
 
-	extern int LOCK_INDEX;
+	extern std::vector<int> LOCK_PIDS;
 	extern bool LOG_FILE_INIT;
 	extern bool LOG_FILE_CREATED;
 	extern std::string LOG_PATH;

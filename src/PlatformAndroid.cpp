@@ -293,5 +293,9 @@ void Platform::FSCommit() {}
 void Platform::setScreenSize() {}
 void Platform::setFullscreen(bool) {}
 
+// no lock file on this platform
+int Platform::getProcessID() { return 0; }
+bool Platform::isProcessRunning(int) { return false; }
+
 #endif // PLATFORM_CPP
 #endif // PLATFORM_CPP_INCLUDE

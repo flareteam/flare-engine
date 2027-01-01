@@ -28,6 +28,14 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 
 #include <direct.h>
 
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+
 Platform platform;
 
 Platform::Platform()
@@ -90,6 +98,22 @@ bool Platform::dirCreate(const std::string& path) {
 		return false;
 	}
 	return true;
+}
+
+int Platform::getProcessID() {
+	return static_cast<int>(GetCurrentProcessId());
+}
+
+bool Platform::isProcessRunning(int pid) {
+	HANDLE process = OpenProcess(SYNCHRONIZE, FALSE, static_cast<DWORD>(pid));
+	if (process == NULL) {
+		// access denied means the process exists, but we can't open it
+		return (GetLastError() == ERROR_ACCESS_DENIED);
+	}
+
+	bool is_running = (WaitForSingleObject(process, 0) == WAIT_TIMEOUT);
+	CloseHandle(process);
+	return is_running;
 }
 
 bool Platform::dirRemove(const std::string& path) {
