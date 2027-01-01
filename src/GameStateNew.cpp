@@ -82,7 +82,7 @@ GameStateNew::GameStateNew()
 	button_randomize->setLabel(msg->get("Randomize"));
 
 	input_name = new WidgetInput(WidgetInput::DEFAULT_FILE);
-	input_name->max_length = 20;
+	input_name->max_length = NAME_MAX_LENGTH;
 
 	button_permadeath = new WidgetCheckBox(WidgetCheckBox::DEFAULT_FILE);
 	if (eset->death_penalty.permadeath) {

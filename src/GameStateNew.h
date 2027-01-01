@@ -58,6 +58,8 @@ private:
 		OPTION_RANDOM = 3
 	};
 
+	static const int NAME_MAX_LENGTH = 256;
+
 	void loadGraphics();
 	void loadPortrait(const std::string& portrait_filename);
 	void loadOptions(const std::string& option_filename);
