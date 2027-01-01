@@ -165,7 +165,9 @@ bool WidgetInput::logicAt(int x, int y) {
 		if (inpt->inkeys != "") {
 			// handle text input
 			// only_numbers will restrict our input to 0-9 characters
-			if (!only_numbers || (inpt->inkeys[0] >= 48 && inpt->inkeys[0] <= 57)) {
+			// max_length will prevent adding text past the given number of bytes (0 means no limit)
+			bool is_too_long = (max_length > 0 && text.length() + inpt->inkeys.length() > max_length);
+			if (!is_too_long && (!only_numbers || (inpt->inkeys[0] >= 48 && inpt->inkeys[0] <= 57))) {
 				text.insert(cursor_pos, inpt->inkeys);
 				cursor_pos += inpt->inkeys.length();
 				trimText();
