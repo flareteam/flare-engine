@@ -1907,6 +1907,17 @@ bool PowerManager::spawn(PowerID power_index, StatBlock *src_stats, const FPoint
 	espawn.hero_ally = src_stats->hero || src_stats->hero_ally;
 	espawn.enemy_ally = !src_stats->hero;
 
+	// the power's source_type overrides the caster's side, the same way it does for hazards
+	// this allows powers cast from events/scripts to spawn allies of the hero
+	if (power->source_type == Power::SOURCE_TYPE_HERO) {
+		espawn.hero_ally = true;
+		espawn.enemy_ally = false;
+	}
+	else if (power->source_type == Power::SOURCE_TYPE_ENEMY) {
+		espawn.hero_ally = false;
+		espawn.enemy_ally = true;
+	}
+
 	collider->block(espawn.pos.x, espawn.pos.y, espawn.hero_ally);
 
 	for (int i=0; i < power->count; i++) {
