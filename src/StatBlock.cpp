@@ -603,6 +603,7 @@ bool StatBlock::isNPCStat(FileParser *infile) {
 	else if (infile->key == "vendor") return true;
 	else if (infile->key == "vendor_requires_status") return true;
 	else if (infile->key == "vendor_requires_not_status") return true;
+	else if (infile->key == "vendor_ratio_buy" || infile->key == "vendor_ratio_sell" || infile->key == "vendor_ratio_sell_old") return true;
 	else if (infile->key == "constant_stock") return true;
 	else if (infile->key == "status_stock") return true;
 	else if (infile->key == "random_stock") return true;
