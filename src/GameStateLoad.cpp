@@ -482,7 +482,8 @@ void GameStateLoad::readGameSlots() {
 
 			std::string stash_filename = save_root + save_dirs[i] + "/" + stash_tabs[j].filename;
 
-			if (!infile.open(stash_filename, !FileParser::MOD_FILE, FileParser::ERROR_NORMAL)) continue;
+			// private stash files only exist once the player has stored something, so a missing file is not an error
+			if (!infile.open(stash_filename, !FileParser::MOD_FILE, FileParser::ERROR_NONE)) continue;
 
 			while (infile.next()) {
 				if (infile.key == "item") {

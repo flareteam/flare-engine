@@ -347,7 +347,8 @@ int Map::load(const std::string& fname, bool load_procgen_cache) {
 		// load the fog-of-war data from disk cache, unless this map was just procedurally generated
 		if (save_fogofwar && procgen_regions.empty()) {
 			std::string fow_filename = getFOWFilename();
-			if (infile.open(fow_filename, !FileParser::MOD_FILE, FileParser::ERROR_NORMAL)) {
+			// the cache does not exist until fog of war is first saved, so a missing file is not an error
+			if (infile.open(fow_filename, !FileParser::MOD_FILE, FileParser::ERROR_NONE)) {
 				while (infile.next()) {
 					if (infile.section == "layer") {
 						if (!loadLayer(infile, !EXIT_ON_FAIL)) {

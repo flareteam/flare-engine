@@ -35,7 +35,8 @@ public:
 	Menu();
 	virtual ~Menu();
 
-	void setBackground(const std::string& background_image);
+	// optional: a missing image is not logged as an error and no background is drawn
+	void setBackground(const std::string& background_image, bool optional = false);
 	void setBackgroundDest(const Rect &dest);
 	void setBackgroundClip(const Rect &clip);
 	void setBackgroundColor(const Color &color);
