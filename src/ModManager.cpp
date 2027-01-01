@@ -73,6 +73,7 @@ Mod& Mod::operator=(const Mod &mod) {
 	*engine_min_version = *mod.engine_min_version;
 	*engine_max_version = *mod.engine_max_version;
 	depends = mod.depends;
+	conflicts = mod.conflicts;
 
 	for (size_t i = 0; i < depends_min.size(); ++i) {
 		delete depends_min[i];
@@ -406,6 +407,14 @@ Mod ModManager::loadMod(const std::string& name) {
 					assert(mod.depends.size() == mod.depends_max.size());
 				}
 			}
+			else if (key == "conflicts") {
+				// @ATTR conflicts|list(string)|A comma-separated list of mods that may not work correctly when enabled together with this mod. A warning is shown on the title screen if any of them are enabled.
+				std::string conflict;
+				val = val + ',';
+				while ((conflict = Parse::popFirstString(val)) != "") {
+					mod.conflicts.push_back(conflict);
+				}
+			}
 			else if (key == "game") {
 				// @ATTR game|string|The game which this mod belongs to (e.g. flare-game).
 				mod.game = val;
@@ -554,6 +563,30 @@ void ModManager::applyDepends() {
 bool ModManager::haveFallbackMod() {
 	for (unsigned i=0; i<mod_list.size(); ++i) {
 		if (mod_list[i].name == FALLBACK_MOD)
+			return true;
+	}
+	return false;
+}
+
+/**
+ * Fills conflict_list with the enabled mods that list the given mod as a conflict
+ */
+void ModManager::getConflicts(const std::string& name, std::vector<std::string>& conflict_list) {
+	conflict_list.clear();
+	for (size_t i = 0; i < mod_list.size(); ++i) {
+		if (std::find(mod_list[i].conflicts.begin(), mod_list[i].conflicts.end(), name) != mod_list[i].conflicts.end())
+			conflict_list.push_back(mod_list[i].name);
+	}
+}
+
+/**
+ * Returns true if any enabled mod lists another enabled mod as a conflict
+ */
+bool ModManager::haveConflicts() {
+	std::vector<std::string> conflict_list;
+	for (size_t i = 0; i < mod_list.size(); ++i) {
+		getConflicts(mod_list[i].name, conflict_list);
+		if (!conflict_list.empty())
 			return true;
 	}
 	return false;

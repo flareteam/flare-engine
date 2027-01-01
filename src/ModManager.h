@@ -52,6 +52,7 @@ public:
 	std::vector<std::string> depends;
 	std::vector<Version*> depends_min;
 	std::vector<Version*> depends_max;
+	std::vector<std::string> conflicts;
 };
 
 class ModManager {
@@ -75,6 +76,8 @@ public:
 	Mod loadMod(const std::string& name);
 	void applyDepends();
 	bool haveFallbackMod();
+	void getConflicts(const std::string& name, std::vector<std::string>& conflict_list);
+	bool haveConflicts();
 	void saveMods();
 	void resetModConfig();
 

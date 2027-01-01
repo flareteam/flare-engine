@@ -1920,6 +1920,20 @@ std::string MenuConfig::createModTooltip(Mod *mod) {
 			}
 		}
 
+		std::vector<std::string> conflict_list;
+		mods->getConflicts(mod->name, conflict_list);
+		if (!conflict_list.empty()) {
+			if (!mod->depends.empty())
+				ret += '\n';
+			ret += '\n';
+			ret += msg->get("Potential conflict with:") + '\n';
+			for (size_t i=0; i<conflict_list.size(); ++i) {
+				ret += "-  " + conflict_list[i];
+				if (i < conflict_list.size()-1)
+					ret += '\n';
+			}
+		}
+
 		if (!ret.empty() && ret[ret.size() - 1] == '\n')
 			ret.erase(ret.begin() + ret.size() - 1);
 	}
