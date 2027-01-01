@@ -87,6 +87,7 @@ Engine fixes:
 	- Fixed repeater powers not respecting the 'starting_pos' property.
 	- Fixed the player being able to use movement powers when their movement was locked by NPC dialog.
 	- Support negative values for HP/MP/resource over-time effects.
+	- Spawn powers now respect the source_type property. (Max Uland)
 
 * UI
 	- Fixed bug where player could change equipment mid-attack. Trying to switch equipment while attacking now simply resets the player to the 'stance' state.
@@ -105,7 +106,7 @@ Engine fixes:
 	- Fixed unintentional power activation when trying to interact with menus via a gamepad.
 	- Improved WidgetListBox behavior with gamepads: press 'Activate' to toggle the ability to scroll the list.
 	- Added pagination to WidgetLog for when the internal buffer can't be created due to size constraints.
-	- Capped player name input to 256 bytes. (go2max)
+	- Capped player name input to 256 bytes. (Max Uland)
 
 * Sound
 	- Fix menu close sound effect not playing when closing Char/Inv/Pow/Log menu with the Cancel key.
@@ -117,7 +118,7 @@ Engine fixes:
 	- Fixed bug where charge_speed / knockback could cause tiles to become blocked.
 	- Fixed a rendering bug that occured when trying to render objects outside of the map.
 	- Fixed mod-specific keybinds being overwritten when changing mods.
-	- Switched to PID tracking to prevent lock file dialog from appearing after a crash. (go2max)
+	- Switched to PID tracking to prevent lock file dialog from appearing after a crash. (Max Uland)
 	- Android: Fixed default mobile settings not being loaded on first launch.
 
 Game updates:
