@@ -340,7 +340,7 @@ void SaveLoad::saveExtendedItems(bool save_storage_items) {
 			}
 
 			if (item->price_sell.randomized) {
-				outfile << "price=" << item->price_sell.serialize(false) << std::endl;
+				outfile << "price_sell=" << item->price_sell.serialize(false) << std::endl;
 			}
 
 			if (item->base_abs.min.randomized) {
