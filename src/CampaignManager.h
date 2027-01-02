@@ -79,7 +79,7 @@ public:
 	void resetAllStatuses();
 	void getSetStatusStrings(std::vector<std::string>& status_strings);
 	bool checkCurrency(int quantity);
-	bool checkItem(ItemStack istack);
+	bool checkItem(ItemStack istack, bool include_extended = false);
 	void removeCurrency(int quantity);
 	void removeItem(ItemStack istack);
 	void rewardItem(ItemStack istack);

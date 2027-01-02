@@ -37,6 +37,7 @@ protected:
 
 public:
 	static const int NO_SLOT = -1;
+	static const bool INCLUDE_EXTENDED = true;
 
 	enum {
 		SORT_NONE = 0,
@@ -77,7 +78,7 @@ public:
 	bool empty();
 
 	bool full(ItemStack stack);
-	int count(ItemID item);
+	int count(ItemID item, bool include_extended = false);
 	bool contain(ItemID item, int quantity);
 
 	void refreshSortTooltip();
