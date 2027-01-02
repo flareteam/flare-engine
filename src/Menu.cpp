@@ -44,7 +44,7 @@ Menu::~Menu() {
 	if (background) delete background;
 }
 
-void Menu::setBackground(const std::string& background_image, bool optional) {
+void Menu::setBackground(const std::string& background_image, bool fallback_background) {
 	Image *graphics;
 
 	if (background) {
@@ -52,7 +52,7 @@ void Menu::setBackground(const std::string& background_image, bool optional) {
 		background = NULL;
 	}
 
-	graphics = render_device->loadImage(background_image, optional ? RenderDevice::ERROR_NONE : RenderDevice::ERROR_NORMAL);
+	graphics = render_device->loadImage(background_image, fallback_background ? RenderDevice::ERROR_NONE : RenderDevice::ERROR_NORMAL);
 	if (graphics) {
 		background = graphics->createSprite();
 		background->setClip(0, 0, window_area.w, window_area.h);

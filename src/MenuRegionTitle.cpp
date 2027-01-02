@@ -72,9 +72,6 @@ MenuRegionTitle::MenuRegionTitle()
 	label.setText("");
 	label.setColor(font->getColor(FontEngine::COLOR_MENU_NORMAL));
 
-	if (!background)
-		setBackground("images/menus/game_over.png", true);
-
 	align();
 
 	visible = false;

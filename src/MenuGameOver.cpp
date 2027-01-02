@@ -80,7 +80,7 @@ MenuGameOver::MenuGameOver()
 	tablist.add(button_exit);
 
 	if (!background)
-		setBackground("images/menus/game_over.png", true);
+		setBackground("images/menus/game_over.png", Menu::FALLBACK_BACKGROUND);
 
 	align();
 
