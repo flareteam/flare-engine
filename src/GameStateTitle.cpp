@@ -135,7 +135,7 @@ GameStateTitle::GameStateTitle()
 
 	if (mods->haveConflicts()) {
 		label_mod_conflict->setJustify(FontEngine::JUSTIFY_RIGHT);
-		label_mod_conflict->setText(msg->get("Potential mod conflict detected."));
+		label_mod_conflict->setText(msg->get("Potential mod conflict detected"));
 		label_mod_conflict->setColor(font->getColor(FontEngine::COLOR_MENU_PENALTY));
 	}
 

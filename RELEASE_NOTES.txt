@@ -61,6 +61,7 @@ Engine features:
 	- Added --ignore-data-path command line flag for temporarily bypassing any saved data path.
 	- Better stand-alone game support through game.txt file. When used, user settings get stored in a game-specific directory, and the Mods configuration page is filtered to match the current game.
 	- Added 'min_fps' property to engine/misc.txt.
+	- Added 'conflicts' property to mod settings.txt to support flagging of incompatible mods. (Max Uland)
 
 Engine fixes:
 
