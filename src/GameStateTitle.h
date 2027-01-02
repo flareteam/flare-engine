@@ -46,6 +46,7 @@ private:
 	WidgetButton *button_cfg;
 	WidgetButton *button_credits;
 	WidgetLabel *label_version;
+	WidgetLabel *label_mod_conflict;
 	MenuConfirm *menu_language;
 	MenuConfirm *menu_movement_type;
 	MenuConfirm *prompt_select_mods; // Nag dialogue when core mod is not selected

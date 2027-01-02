@@ -31,6 +31,7 @@ FLARE.  If not, see http://www.gnu.org/licenses/
 #include "MenuConfig.h"
 #include "MenuConfirm.h"
 #include "MessageEngine.h"
+#include "ModManager.h"
 #include "Platform.h"
 #include "RenderDevice.h"
 #include "Settings.h"
@@ -53,6 +54,7 @@ GameStateTitle::GameStateTitle()
 	, button_cfg(new WidgetButton(WidgetButton::DEFAULT_FILE))
 	, button_credits(new WidgetButton(WidgetButton::DEFAULT_FILE))
 	, label_version(new WidgetLabel())
+	, label_mod_conflict(new WidgetLabel())
 	, menu_language(NULL)
 	, menu_movement_type(NULL)
 	, align_logo(Utils::ALIGN_CENTER)
@@ -130,6 +132,12 @@ GameStateTitle::GameStateTitle()
 	label_version->setJustify(FontEngine::JUSTIFY_RIGHT);
 	label_version->setText(VersionInfo::createVersionStringFull());
 	label_version->setColor(font->getColor(FontEngine::COLOR_MENU_NORMAL));
+
+	if (mods->haveConflicts()) {
+		label_mod_conflict->setJustify(FontEngine::JUSTIFY_RIGHT);
+		label_mod_conflict->setText(msg->get("Potential mod conflict detected."));
+		label_mod_conflict->setColor(font->getColor(FontEngine::COLOR_MENU_PENALTY));
+	}
 
 	// Setup tab order
 	tablist.add(button_play);
@@ -364,6 +372,7 @@ void GameStateTitle::refreshWidgets() {
 	button_exit->setPos(0, 0);
 
 	label_version->setPos(settings->view_w, 0);
+	label_mod_conflict->setPos(settings->view_w, font->getLineHeight());
 
 	if (menu_movement_type)
 		menu_movement_type->align();
@@ -396,6 +405,7 @@ void GameStateTitle::render() {
 
 	// version number
 	label_version->render();
+	label_mod_conflict->render();
 }
 
 GameStateTitle::~GameStateTitle() {
@@ -405,6 +415,7 @@ GameStateTitle::~GameStateTitle() {
 	delete button_credits;
 	delete button_exit;
 	delete label_version;
+	delete label_mod_conflict;
 	delete menu_language;
 	delete menu_movement_type;
 	if (prompt_select_mods) delete prompt_select_mods;
