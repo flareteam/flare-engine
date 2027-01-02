@@ -262,8 +262,17 @@ void SDLSoundManager::play(SoundID sid, const std::string& channel, const FPoint
 	Mix_ChannelFinished(&channel_finished);
 	int c = Mix_PlayChannel(-1, it->second->chunk, (loop ? -1 : 0));
 
-	if (c == -1)
+	if (c == -1) {
 		Utils::logError("SoundManager: Failed to play sound, no more channels available.");
+
+		// nothing is playing: give back the reference taken above, or the sound can never be unloaded.
+		// Also drop the virtual channel entry, since there is no channel to track.
+		if (!loop)
+			it->second->refCnt--;
+		if (vcit != channels.end())
+			channels.erase(vcit);
+		return;
+	}
 
 	// precalculate mixing volume if sound has a location
 	Uint8 d = 0;
